@@ -1,7 +1,7 @@
 {
   "space": {
     "part": "tunnel",
-    "zoom": 1.17
+    "zoom": 0.912
   },
   "warps": [
     {
@@ -32,8 +32,8 @@
     "part": "clouds",
     "join": "add",
     "scale": 1.5,
-    "layers": 3,
-    "cover": 0.4,
+    "layers": 2,
+    "cover": 0.3,
     "soft": 0.3
   },
   "colour": {
