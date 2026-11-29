@@ -1,4 +1,4 @@
-// Ghost Line Whisper  Seamless Sweep
+// Ghost Line Whisper  thin ember thread
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0100.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
@@ -13,9 +13,9 @@ const float P_w3_speed = 0.6;
 const float P_a_scale = 2.5;
 const float P_a_edge = 0.07;
 const float P_b_scale = 1.5;
-const float P_b_layers = 3.0;
-const float P_b_cover = 0.4;
-const float P_s_zoom = 1.17;
+const float P_b_layers = 2.0;
+const float P_b_cover = 0.3;
+const float P_s_zoom = 0.912;
 const float P_shift = 0.07;
 const float P_spread = 1.0;
 const float P_glow = 0.7;
