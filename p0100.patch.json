@@ -1,16 +1,16 @@
 {
   "space": {
     "part": "tunnel",
-    "zoom": 0.912
+    "zoom": 1.229
   },
   "warps": [
     {
       "part": "repeat",
-      "cell": 2.5
+      "cell": 2
     },
     {
       "part": "breathe",
-      "amount": 0.18,
+      "amount": 0.2,
       "size": 1.2
     },
     {
