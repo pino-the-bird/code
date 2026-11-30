@@ -1,7 +1,8 @@
 {
   "space": {
-    "part": "tunnel",
-    "zoom": 0.916
+    "part": "polar",
+    "zoom": 1.7,
+    "arms": 2.564
   },
   "warps": [
     {
