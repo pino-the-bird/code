@@ -1,4 +1,4 @@
-// Ghost Line Whisper  masked repeat
+// Ghost Line Whisper  Thin Ember Pulse
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0100.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
@@ -15,8 +15,8 @@ const float P_a_edge = 0.4;
 const float P_b_scale = 1.0;
 const float P_b_layers = 2.0;
 const float P_b_cover = 0.4;
-const float P_s_zoom = 1.7;
-const float P_s_arms = 2.564;
+const float P_s_zoom = 0.5;
+const float P_s_arms = 5.01;
 const float P_shift = 0.1;
 const float P_spread = 0.9;
 const float P_glow = 0.66;
