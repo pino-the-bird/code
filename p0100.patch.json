@@ -1,8 +1,7 @@
 {
   "space": {
-    "part": "polar",
-    "zoom": 3.168,
-    "arms": 1.011
+    "part": "tunnel",
+    "zoom": 0.916
   },
   "warps": [
     {
@@ -26,7 +25,7 @@
   ],
   "form": {
     "part": "cells",
-    "scale": 2.5,
+    "scale": 0.5,
     "edge": 0.4
   },
   "with": {
