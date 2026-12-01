@@ -1,26 +1,28 @@
-// Ghost Line Flicker
+// Ghost Line Whisper  masked repeat
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0100.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 2.779;
-const float P_w1_amount = 0.154;
-const float P_w1_size = 1.2;
-const float P_w2_amount = 0.26;
-const float P_w2_size = 2.405;
-const float P_w3_speed = 0.459;
-const float P_a_scale = 2.206;
+const float P_w0_cell = 2.132;
+const float P_w1_amount = 0.255;
+const float P_w1_size = 0.996;
+const float P_w2_amount = 0.25;
+const float P_w2_size = 2.0;
+const float P_w3_speed = 0.6;
+const float P_a_scale = 2.837;
 const float P_a_edge = 0.144;
-const float P_s_slices = 3.0;
-const float P_s_zoom = 2.0;
-const float P_shift = 0.099;
-const float P_spread = 0.9;
-const float P_glow = 0.87;
-const float P_exposure = 1.107;
-const float P_grain = 0.02;
-const float P_vignette = 0.0;
-const float P_speed = 0.439;
+const float P_b_cell = 0.385;
+const float P_b_thickness = 0.109;
+const float P_s_slices = 9.567;
+const float P_s_zoom = 1.328;
+const float P_shift = 0.0;
+const float P_spread = 0.863;
+const float P_glow = 0.959;
+const float P_exposure = 1.158;
+const float P_grain = 0.022;
+const float P_vignette = 0.116;
+const float P_speed = 0.634;
 
 float PAL_T = 0.0;
 
@@ -75,6 +77,10 @@ float formA(vec3 p) {
   vec2 g = p.xy * P_a_scale; vec2 i = floor(g); vec2 f = fract(g); float a = 8.0; float b = 8.0; for (int y = -1; y <= 1; y++) { for (int x = -1; x <= 1; x++) { vec2 o = vec2(float(x), float(y)); vec2 c = o + vec2(hash(i + o), hash(i + o + 19.7)); float e = length(c - f); if (e < a) { b = a; a = e; } else if (e < b) { b = e; } } } return (P_a_edge - (b - a)) / P_a_scale;
 }
 
+float formB(vec3 p) {
+  vec3 q = abs(mod(p + 0.5 * P_b_cell, P_b_cell) - 0.5 * P_b_cell); return min(min(max(q.x, q.y), max(q.y, q.z)), max(q.z, q.x)) - P_b_thickness;
+}
+
 float field(vec3 p, float t) {
   vec3 q = p;
   p = warp0(p, t);
@@ -82,6 +88,8 @@ float field(vec3 p, float t) {
   p = warp2(p, t);
   p = warp3(p, t);
   float a = formA(p);
+  float b = formB(p);
+  a = max(a, -b);
   return a;
 }
 
