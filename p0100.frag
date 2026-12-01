@@ -1,29 +1,26 @@
-// Ghost Line Whisper  Thin Ember Pulse
+// Ghost Line Flicker
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0100.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 2.5;
-const float P_w1_amount = 0.18;
+const float P_w0_cell = 2.779;
+const float P_w1_amount = 0.154;
 const float P_w1_size = 1.2;
-const float P_w2_amount = 0.25;
-const float P_w2_size = 2.0;
-const float P_w3_speed = 0.6;
-const float P_a_scale = 0.5;
-const float P_a_edge = 0.4;
-const float P_b_scale = 1.0;
-const float P_b_layers = 2.0;
-const float P_b_cover = 0.4;
-const float P_s_zoom = 0.5;
-const float P_s_arms = 5.01;
-const float P_shift = 0.1;
+const float P_w2_amount = 0.26;
+const float P_w2_size = 2.405;
+const float P_w3_speed = 0.459;
+const float P_a_scale = 2.206;
+const float P_a_edge = 0.144;
+const float P_s_slices = 3.0;
+const float P_s_zoom = 2.0;
+const float P_shift = 0.099;
 const float P_spread = 0.9;
-const float P_glow = 0.66;
-const float P_exposure = 1.0;
+const float P_glow = 0.87;
+const float P_exposure = 1.107;
 const float P_grain = 0.02;
-const float P_vignette = 0.06;
-const float P_speed = 0.45;
+const float P_vignette = 0.0;
+const float P_speed = 0.439;
 
 float PAL_T = 0.0;
 
@@ -78,10 +75,6 @@ float formA(vec3 p) {
   vec2 g = p.xy * P_a_scale; vec2 i = floor(g); vec2 f = fract(g); float a = 8.0; float b = 8.0; for (int y = -1; y <= 1; y++) { for (int x = -1; x <= 1; x++) { vec2 o = vec2(float(x), float(y)); vec2 c = o + vec2(hash(i + o), hash(i + o + 19.7)); float e = length(c - f); if (e < a) { b = a; a = e; } else if (e < b) { b = e; } } } return (P_a_edge - (b - a)) / P_a_scale;
 }
 
-float formB(vec3 p) {
-  return (fbm(p * P_b_scale, P_b_layers) - P_b_cover) / P_b_scale;
-}
-
 float field(vec3 p, float t) {
   vec3 q = p;
   p = warp0(p, t);
@@ -89,22 +82,19 @@ float field(vec3 p, float t) {
   p = warp2(p, t);
   p = warp3(p, t);
   float a = formA(p);
-  float b = formB(p);
-  a = min(a, b);
   return a;
 }
 
 vec3 look(vec2 uv, float t) {
-  float r = max(length(uv), 1e-4);
-  // (tiled, so a form recurs all the way in and round: one form at the middle was missed by nearly every pixel)
-  // (and each tile the mirror of the next, so they meet: cut off at the edge of each, his fourth from the engine, p0029,
-  // went up with a hard line out to the right and a ring at every tile)
-  vec3 p = vec3(abs(mod(log(r) * P_s_zoom - t * 0.3 + 2.0, 4.0) - 2.0) - 1.0, abs(mod(atan(uv.y, uv.x) / 3.14159 * floor(P_s_arms) + 2.0, 4.0) - 2.0) - 1.0, 0.0) * 1.5;
+  float n = 6.28318 / floor(P_s_slices);
+  float a = abs(mod(atan(uv.y, uv.x), n) - 0.5 * n);
+  vec2 q = vec2(cos(a), sin(a)) * length(uv);
+  vec3 p = vec3(q * P_s_zoom, 0.0);
   float d = field(p, t);
   float v = (d * 2.0);
-  vec3 col = pal(v) * smoothstep(0.02, -0.02, d);
-  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 4.0);
-  return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.15, r);
+  vec3 col = pal(v) * smoothstep(0.012 * P_s_zoom, -0.012 * P_s_zoom, d);
+  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 5.0 / P_s_zoom);
+  return col + pal(v + 0.5) * 0.04;
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
