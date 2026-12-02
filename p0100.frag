@@ -1,26 +1,25 @@
-// Ghost Ember Line
+// Ghost Line Whisper  Full Ghosted Tile
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0100.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 2.5;
-const float P_w1_amount = 0.18;
+const float P_w0_cell = 2.554;
+const float P_w1_amount = 0.211;
 const float P_w1_size = 1.2;
 const float P_w2_amount = 0.25;
-const float P_w2_size = 2.0;
-const float P_a_scale = 1.14;
-const float P_a_thickness = 0.2;
-const float P_b_cell = 0.4;
-const float P_b_thickness = 0.08;
-const float P_s_zoom = 1.539;
-const float P_s_arms = 3.389;
+const float P_w2_size = 1.469;
+const float P_a_scale = 1.048;
+const float P_a_thickness = 0.189;
+const float P_b_size = 1.131;
+const float P_b_thickness = 0.24;
+const float P_s_zoom = 3.347;
 const float P_shift = 0.12;
-const float P_spread = 0.86;
+const float P_spread = 0.948;
 const float P_glow = 0.77;
 const float P_exposure = 1.4;
-const float P_grain = 0.02;
-const float P_vignette = 0.19;
+const float P_grain = 0.021;
+const float P_vignette = 0.22;
 const float P_speed = 0.6;
 
 float PAL_T = 0.0;
@@ -72,7 +71,7 @@ float formA(vec3 p) {
 }
 
 float formB(vec3 p) {
-  vec3 q = abs(mod(p + 0.5 * P_b_cell, P_b_cell) - 0.5 * P_b_cell); return min(min(max(q.x, q.y), max(q.y, q.z)), max(q.z, q.x)) - P_b_thickness;
+  vec2 q = vec2(length(p.xz) - P_b_size, p.y); return length(q) - P_b_thickness;
 }
 
 float field(vec3 p, float t) {
@@ -82,21 +81,17 @@ float field(vec3 p, float t) {
   p = warp2(p, t);
   float a = formA(p);
   float b = formB(p);
-  a = max(a, -b);
+  a = mix(a, b, 0.5);
   return a;
 }
 
 vec3 look(vec2 uv, float t) {
-  float r = max(length(uv), 1e-4);
-  // (tiled, so a form recurs all the way in and round: one form at the middle was missed by nearly every pixel)
-  // (and each tile the mirror of the next, so they meet: cut off at the edge of each, his fourth from the engine, p0029,
-  // went up with a hard line out to the right and a ring at every tile)
-  vec3 p = vec3(abs(mod(log(r) * P_s_zoom - t * 0.3 + 2.0, 4.0) - 2.0) - 1.0, abs(mod(atan(uv.y, uv.x) / 3.14159 * floor(P_s_arms) + 2.0, 4.0) - 2.0) - 1.0, 0.0) * 1.5;
+  vec3 p = vec3(uv * P_s_zoom, 0.0);
   float d = field(p, t);
   float v = (d * 2.0);
-  vec3 col = pal(v) * smoothstep(0.02, -0.02, d);
-  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 4.0);
-  return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.15, r);
+  vec3 col = pal(v) * smoothstep(0.012 * P_s_zoom, -0.012 * P_s_zoom, d);
+  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 5.0 / P_s_zoom);
+  return col + pal(v + 0.5) * 0.04;
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
