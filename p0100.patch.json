@@ -6,17 +6,17 @@
   "warps": [
     {
       "part": "repeat",
-      "cell": 2.678
+      "cell": 2.5
     },
     {
       "part": "breathe",
-      "amount": 0.235,
-      "size": 1.455
+      "amount": 0.18,
+      "size": 1.2
     },
     {
       "part": "ripple",
-      "amount": 0.287,
-      "size": 1.958
+      "amount": 0.25,
+      "size": 2
     }
   ],
   "form": {
