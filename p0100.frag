@@ -1,14 +1,14 @@
-// Ghost Line Whisper  single breath
+// Ghost Line Whisper  bound and breathing
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0100.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 2.678;
-const float P_w1_amount = 0.235;
-const float P_w1_size = 1.455;
-const float P_w2_amount = 0.287;
-const float P_w2_size = 1.958;
+const float P_w0_cell = 2.5;
+const float P_w1_amount = 0.18;
+const float P_w1_size = 1.2;
+const float P_w2_amount = 0.25;
+const float P_w2_size = 2.0;
 const float P_a_scale = 1.0;
 const float P_a_thickness = 0.137;
 const float P_b_size = 1.083;
