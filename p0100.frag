@@ -1,4 +1,4 @@
-// Ghost Line Whisper  single pulse line
+// Ghost Line Whisper  single pulse
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0100.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
@@ -12,9 +12,9 @@ const float P_w2_size = 2.0;
 const float P_a_scale = 1.5;
 const float P_a_layers = 2.0;
 const float P_a_cover = 0.4;
-const float P_s_distance = 2.73;
-const float P_s_steps = 41.492;
-const float P_s_density = 0.297;
+const float P_s_distance = 4.267;
+const float P_s_steps = 37.157;
+const float P_s_density = 1.176;
 const float P_shift = 0.1;
 const float P_spread = 0.99;
 const float P_glow = 0.8;
