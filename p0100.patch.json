@@ -1,9 +1,9 @@
 {
   "space": {
     "part": "cloud",
-    "distance": 2,
-    "steps": 17,
-    "density": 0.544
+    "distance": 2.978,
+    "steps": 33.475,
+    "density": 1.007
   },
   "warps": [
     {
