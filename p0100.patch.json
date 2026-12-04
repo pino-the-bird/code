@@ -1,9 +1,7 @@
 {
   "space": {
-    "part": "cloud",
-    "distance": 4.267,
-    "steps": 37.157,
-    "density": 1.176
+    "part": "tunnel",
+    "zoom": 1
   },
   "warps": [
     {
@@ -12,8 +10,8 @@
     },
     {
       "part": "breathe",
-      "amount": 0.18,
-      "size": 1.2
+      "amount": 0.15,
+      "size": 1
     },
     {
       "part": "ripple",
@@ -22,10 +20,17 @@
     }
   ],
   "form": {
+    "part": "gyroid",
+    "scale": 2,
+    "thickness": 0.1
+  },
+  "with": {
     "part": "clouds",
+    "join": "melt",
     "scale": 1.5,
-    "layers": 2,
-    "cover": 0.4
+    "layers": 4,
+    "cover": 0.5,
+    "soft": 0.3
   },
   "colour": {
     "palette": "ember",
