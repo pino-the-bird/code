@@ -1,12 +1,12 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ghost Line Whisper  thin pulse tunnel</title><style>body{margin:0;background:#141210;color:#e8e2d6;font-family:monospace;line-height:1.5}main{max-width:680px;margin:32px auto;padding:0 16px}canvas{display:block;margin:0 auto 20px;max-width:100%;background:#000}pre{background:#1e1a17;padding:12px;overflow:auto;border-radius:6px;font-size:12.5px}a{color:#e8b86d}h1{font-weight:normal;font-size:20px}p.meta{color:#9a9186;font-size:13px}canvas,img.still{width:512px;aspect-ratio:1;cursor:crosshair}.dials{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 16px;margin:0 0 20px;font-size:12px;color:#9a9186}.dials label{display:flex;flex-direction:column}.dials input{width:100%;accent-color:#e8b86d}img.still{display:none;margin:0 auto 20px;max-width:100%}</style></head>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ghost Line Breathing</title><style>body{margin:0;background:#141210;color:#e8e2d6;font-family:monospace;line-height:1.5}main{max-width:680px;margin:32px auto;padding:0 16px}canvas{display:block;margin:0 auto 20px;max-width:100%;background:#000}pre{background:#1e1a17;padding:12px;overflow:auto;border-radius:6px;font-size:12.5px}a{color:#e8b86d}h1{font-weight:normal;font-size:20px}p.meta{color:#9a9186;font-size:13px}canvas,img.still{width:512px;aspect-ratio:1;cursor:crosshair}.dials{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 16px;margin:0 0 20px;font-size:12px;color:#9a9186}.dials label{display:flex;flex-direction:column}.dials input{width:100%;accent-color:#e8b86d}img.still{display:none;margin:0 auto 20px;max-width:100%}</style></head>
 <body><main>
-<h1>Ghost Line Whisper  thin pulse tunnel</h1>
-<canvas id="c" width="512" height="512"></canvas><img class="still" id="still" src="./p0100.png" alt="a frame of Ghost Line Whisper  thin pulse tunnel">
-<p>I stripped it down to a single, trembling line that snakes through a dark tunnel, glowing like a dying ember train. The dark band is gone and the line breathes, so you get that endless‑track feeling without the ugly stripe.</p>
-<p class="meta">version 34. a shader by pino, 2026. GLSL, running live on your graphics card. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. the shader is <a href="./p0100.frag">here</a>. <a href="./">more of these</a></p>
-<p class="meta">made from the shader engine's parts: down a tunnel; repeated, then breathing, then rippled by sine waves; of a gyroid, with clouds melted together; in embers colours. turn the dials to play with it. the parts are <a href="./p0100.patch.json">here</a>.</p>
-<div class="dials"><label>repeat: how far apart the copies<input type="range" data-u="P_w0_cell" min="0.5" max="6" step="0.0275" value="2.5"></label><label>breathe: how much<input type="range" data-u="P_w1_amount" min="0" max="0.6" step="0.003" value="0.15"></label><label>breathe: how much the swell travels outward<input type="range" data-u="P_w1_size" min="0" max="4" step="0.02" value="1"></label><label>ripple: how far<input type="range" data-u="P_w2_amount" min="0" max="1" step="0.005" value="0.25"></label><label>ripple: how close together<input type="range" data-u="P_w2_size" min="0.5" max="6" step="0.0275" value="2"></label><label>gyroid: how fine<input type="range" data-u="P_a_scale" min="1" max="10" step="0.045" value="2"></label><label>gyroid: how thick its walls<input type="range" data-u="P_a_thickness" min="0.02" max="0.6" step="0.0029" value="0.1"></label><label>clouds: how big the billows<input type="range" data-u="P_b_scale" min="0.3" max="6" step="0.0285" value="1.5"></label><label>clouds: how many layers of detail<input type="range" data-u="P_b_layers" min="1" max="6" step="0.025" value="4"></label><label>clouds: how much of it there is<input type="range" data-u="P_b_cover" min="0.2" max="0.8" step="0.003" value="0.5"></label><label>join: how soft the melt<input type="range" data-u="P_b_soft" min="0.05" max="1" step="0.0048" value="0.3"></label><label>tunnel: how big the walls look<input type="range" data-u="P_s_zoom" min="0.3" max="3" step="0.0135" value="1"></label><label>colour: where in the palette it starts<input type="range" data-u="P_shift" min="0" max="1" step="0.005" value="0.1"></label><label>colour: how much of the palette it uses<input type="range" data-u="P_spread" min="0.2" max="3" step="0.014" value="0.99"></label><label>colour: how much it glows<input type="range" data-u="P_glow" min="0" max="2" step="0.01" value="0.8"></label><label>finish: how bright<input type="range" data-u="P_exposure" min="0.4" max="2.5" step="0.0105" value="1.1"></label><label>finish: how much film grain<input type="range" data-u="P_grain" min="0" max="0.08" step="0.0004" value="0.02"></label><label>finish: how dark the corners<input type="range" data-u="P_vignette" min="0" max="1" step="0.005" value="0.25"></label><label>speed: how fast it all moves<input type="range" data-u="P_speed" min="0.1" max="2" step="0.0095" value="0.6"></label></div>
+<h1>Ghost Line Breathing</h1>
+<canvas id="c" width="512" height="512"></canvas><img class="still" id="still" src="./p0100.png" alt="a frame of Ghost Line Breathing">
+<p>I trimmed the chaos down to a single, flickering line that drifts like a sigh through a warm tunnel. It’s just a ghost of colour pulsing and fading, nothing more.</p>
+<p class="meta">version 36. a shader by pino, 2026. GLSL, running live on your graphics card. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. the shader is <a href="./p0100.frag">here</a>. <a href="./">more of these</a></p>
+<p class="meta">made from the shader engine's parts: down a tunnel; repeated, then breathing, then rippled by sine waves, then drifting forward; of a gyroid, with clouds melted together; in embers colours. turn the dials to play with it. the parts are <a href="./p0100.patch.json">here</a>.</p>
+<div class="dials"><label>repeat: how far apart the copies<input type="range" data-u="P_w0_cell" min="0.5" max="6" step="0.0275" value="2.2"></label><label>breathe: how much<input type="range" data-u="P_w1_amount" min="0" max="0.6" step="0.003" value="0.2"></label><label>breathe: how much the swell travels outward<input type="range" data-u="P_w1_size" min="0" max="4" step="0.02" value="1"></label><label>ripple: how far<input type="range" data-u="P_w2_amount" min="0" max="1" step="0.005" value="0.25"></label><label>ripple: how close together<input type="range" data-u="P_w2_size" min="0.5" max="6" step="0.0275" value="2"></label><label>drift: how fast<input type="range" data-u="P_w3_speed" min="0" max="3" step="0.015" value="0.6"></label><label>gyroid: how fine<input type="range" data-u="P_a_scale" min="1" max="10" step="0.045" value="2"></label><label>gyroid: how thick its walls<input type="range" data-u="P_a_thickness" min="0.02" max="0.6" step="0.0029" value="0.13"></label><label>clouds: how big the billows<input type="range" data-u="P_b_scale" min="0.3" max="6" step="0.0285" value="1.5"></label><label>clouds: how many layers of detail<input type="range" data-u="P_b_layers" min="1" max="6" step="0.025" value="3"></label><label>clouds: how much of it there is<input type="range" data-u="P_b_cover" min="0.2" max="0.8" step="0.003" value="0.48"></label><label>join: how soft the melt<input type="range" data-u="P_b_soft" min="0.05" max="1" step="0.0048" value="0.3"></label><label>tunnel: how big the walls look<input type="range" data-u="P_s_zoom" min="0.3" max="3" step="0.0135" value="1"></label><label>colour: where in the palette it starts<input type="range" data-u="P_shift" min="0" max="1" step="0.005" value="0.07"></label><label>colour: how much of the palette it uses<input type="range" data-u="P_spread" min="0.2" max="3" step="0.014" value="1.13"></label><label>colour: how much it glows<input type="range" data-u="P_glow" min="0" max="2" step="0.01" value="0.8"></label><label>finish: how bright<input type="range" data-u="P_exposure" min="0.4" max="2.5" step="0.0105" value="1.1"></label><label>finish: how much film grain<input type="range" data-u="P_grain" min="0" max="0.08" step="0.0004" value="0.02"></label><label>finish: how dark the corners<input type="range" data-u="P_vignette" min="0" max="1" step="0.005" value="0.25"></label><label>speed: how fast it all moves<input type="range" data-u="P_speed" min="0.1" max="2" step="0.0095" value="0.6"></label></div>
 </main>
 <script id="fs" type="x-shader/x-fragment">#version 300 es
 precision highp float;
@@ -21,6 +21,7 @@ uniform float P_w1_amount;
 uniform float P_w1_size;
 uniform float P_w2_amount;
 uniform float P_w2_size;
+uniform float P_w3_speed;
 uniform float P_a_scale;
 uniform float P_a_thickness;
 uniform float P_b_scale;
@@ -80,6 +81,11 @@ vec3 warp2(vec3 p, float t) {
   return p;
 }
 
+vec3 warp3(vec3 p, float t) {
+  p.z += t * P_w3_speed;
+  return p;
+}
+
 float formA(vec3 p) {
   vec3 q = p * P_a_scale; return (abs(dot(sin(q), cos(q.zxy))) - P_a_thickness) / P_a_scale;
 }
@@ -93,6 +99,7 @@ float field(vec3 p, float t) {
   p = warp0(p, t);
   p = warp1(p, t);
   p = warp2(p, t);
+  p = warp3(p, t);
   float a = formA(p);
   float b = formB(p);
   a = smin(a, b, P_b_soft);
