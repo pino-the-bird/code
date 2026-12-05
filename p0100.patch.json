@@ -1,13 +1,14 @@
 {
   "space": {
-    "part": "tunnel",
-    "zoom": 1.054
+    "part": "kaleidoscope",
+    "zoom": 2,
+    "slices": 4
   },
   "warps": [
     {
       "part": "breathe",
-      "amount": 0.164,
-      "size": 0.654
+      "amount": 0.2,
+      "size": 1.2
     },
     {
       "part": "ripple",
@@ -16,7 +17,7 @@
     },
     {
       "part": "repeat",
-      "cell": 2.2
+      "cell": 2.5
     },
     {
       "part": "drift",
