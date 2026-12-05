@@ -6,44 +6,44 @@
   "warps": [
     {
       "part": "breathe",
-      "amount": 0.234,
-      "size": 0.806
+      "amount": 0.22,
+      "size": 0.918
     },
     {
       "part": "ripple",
       "amount": 0.18,
-      "size": 2.679
+      "size": 2.609
     },
     {
       "part": "drift",
-      "speed": 0.464
+      "speed": 0.222
     }
   ],
   "form": {
-    "part": "gyroid",
-    "scale": 2.26,
-    "thickness": 0.116
+    "part": "lattice",
+    "cell": 0.386,
+    "thickness": 0.057
   },
   "with": {
     "part": "weave",
     "join": "mix",
-    "scale": 1.2,
-    "cover": 0.4,
-    "soft": 0.2
+    "scale": 1.024,
+    "cover": 0.332,
+    "soft": 0.157
   },
   "colour": {
     "palette": "ember",
     "by": "field",
     "shift": 0,
-    "spread": 1,
-    "glow": 0.791
+    "spread": 0.854,
+    "glow": 1.036
   },
   "finish": {
     "tone": "filmic",
-    "exposure": 1.156,
-    "grain": 0.013,
-    "vignette": 0.197
+    "exposure": 1,
+    "grain": 0.01,
+    "vignette": 0.168
   },
-  "speed": 0.6,
+  "speed": 0.67,
   "samples": 1
 }
