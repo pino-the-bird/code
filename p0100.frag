@@ -1,23 +1,24 @@
-// Ghost Line Whisper  thin pulse tunnel
+// Ghost Line Breathing
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0100.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 2.5;
-const float P_w1_amount = 0.15;
+const float P_w0_cell = 2.2;
+const float P_w1_amount = 0.2;
 const float P_w1_size = 1.0;
 const float P_w2_amount = 0.25;
 const float P_w2_size = 2.0;
+const float P_w3_speed = 0.6;
 const float P_a_scale = 2.0;
-const float P_a_thickness = 0.1;
+const float P_a_thickness = 0.13;
 const float P_b_scale = 1.5;
-const float P_b_layers = 4.0;
-const float P_b_cover = 0.5;
+const float P_b_layers = 3.0;
+const float P_b_cover = 0.48;
 const float P_b_soft = 0.3;
 const float P_s_zoom = 1.0;
-const float P_shift = 0.1;
-const float P_spread = 0.99;
+const float P_shift = 0.07;
+const float P_spread = 1.13;
 const float P_glow = 0.8;
 const float P_exposure = 1.1;
 const float P_grain = 0.02;
@@ -68,6 +69,11 @@ vec3 warp2(vec3 p, float t) {
   return p;
 }
 
+vec3 warp3(vec3 p, float t) {
+  p.z += t * P_w3_speed;
+  return p;
+}
+
 float formA(vec3 p) {
   vec3 q = p * P_a_scale; return (abs(dot(sin(q), cos(q.zxy))) - P_a_thickness) / P_a_scale;
 }
@@ -81,6 +87,7 @@ float field(vec3 p, float t) {
   p = warp0(p, t);
   p = warp1(p, t);
   p = warp2(p, t);
+  p = warp3(p, t);
   float a = formA(p);
   float b = formB(p);
   a = smin(a, b, P_b_soft);
