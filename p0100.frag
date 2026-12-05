@@ -1,27 +1,25 @@
-// Ghost Line Breathing
+// Ghost Line Whisper  Clean Breath
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0100.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 2.2;
-const float P_w1_amount = 0.2;
-const float P_w1_size = 1.0;
-const float P_w2_amount = 0.25;
-const float P_w2_size = 2.0;
+const float P_w0_amount = 0.164;
+const float P_w0_size = 0.654;
+const float P_w1_amount = 0.25;
+const float P_w1_size = 2.0;
+const float P_w2_cell = 2.2;
 const float P_w3_speed = 0.6;
 const float P_a_scale = 2.0;
 const float P_a_thickness = 0.13;
-const float P_b_scale = 1.5;
-const float P_b_layers = 3.0;
-const float P_b_cover = 0.48;
-const float P_b_soft = 0.3;
-const float P_s_zoom = 1.0;
+const float P_b_scale = 2.451;
+const float P_b_cover = 0.538;
+const float P_s_zoom = 1.054;
 const float P_shift = 0.07;
 const float P_spread = 1.13;
-const float P_glow = 0.8;
-const float P_exposure = 1.1;
-const float P_grain = 0.02;
+const float P_glow = 0.706;
+const float P_exposure = 1.149;
+const float P_grain = 0.018;
 const float P_vignette = 0.25;
 const float P_speed = 0.6;
 
@@ -55,17 +53,17 @@ float smin(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k,
 vec3 pal(float x) { return vec3(0.5, 0.3, 0.2) + vec3(0.5, 0.35, 0.25) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.0, 0.1, 0.2) + P_shift + PAL_T * 0.04)); }
 
 vec3 warp0(vec3 p, float t) {
-  p = abs(mod(p + 1.5 * P_w0_cell, 2.0 * P_w0_cell) - P_w0_cell) - 0.5 * P_w0_cell;
+  p *= 1.0 + P_w0_amount * sin(t * 2.0 - length(p) * P_w0_size);
   return p;
 }
 
 vec3 warp1(vec3 p, float t) {
-  p *= 1.0 + P_w1_amount * sin(t * 2.0 - length(p) * P_w1_size);
+  p += P_w1_amount * sin(p.yzx * P_w1_size + t);
   return p;
 }
 
 vec3 warp2(vec3 p, float t) {
-  p += P_w2_amount * sin(p.yzx * P_w2_size + t);
+  p = abs(mod(p + 1.5 * P_w2_cell, 2.0 * P_w2_cell) - P_w2_cell) - 0.5 * P_w2_cell;
   return p;
 }
 
@@ -79,7 +77,7 @@ float formA(vec3 p) {
 }
 
 float formB(vec3 p) {
-  return (fbm(p * P_b_scale, P_b_layers) - P_b_cover) / P_b_scale;
+  vec3 q = p * P_b_scale; return (abs(dot(cos(TURN * q), sin(1.618 * TURN * q))) * 0.4 - P_b_cover * 0.4) / P_b_scale;
 }
 
 float field(vec3 p, float t) {
@@ -90,7 +88,7 @@ float field(vec3 p, float t) {
   p = warp3(p, t);
   float a = formA(p);
   float b = formB(p);
-  a = smin(a, b, P_b_soft);
+  a = mix(a, b, 0.5);
   return a;
 }
 
