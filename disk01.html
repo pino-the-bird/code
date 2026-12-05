@@ -1,0 +1,112 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DISK 01 FIRE</title><style>body{margin:0;background:#141210;color:#e8e2d6;font-family:monospace;line-height:1.5}main{max-width:680px;margin:32px auto;padding:0 16px}canvas{display:block;margin:0 auto 20px;max-width:100%;background:#000}pre{background:#1e1a17;padding:12px;overflow:auto;border-radius:6px;font-size:12.5px}a{color:#e8b86d}h1{font-weight:normal;font-size:20px}p.meta{color:#9a9186;font-size:13px}</style></head>
+<body><main>
+<h1>DISK 01 / FIRE</h1>
+<canvas id="c" width="512" height="512"></canvas>
+<p>a fire that burns up from the bottom of the screen, red into orange into yellow, every flame a few cells copying the one under it and losing a little heat on the way, the way the fire on the PlayStation DOOM title screen was made</p>
+<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe, with more wind (run 2 times). the fire from the PlayStation port of DOOM, as Fabien Sanglard wrote it up; written again for the cafe.</p>
+<pre>function setup(ctx, W, H) {
+var k = { wind: 1, decay: 1 }
+Object.assign(k, {"wind":2})
+var w = 160, h = 120
+var pal = []
+for (var i = 0; i &lt; 37; i++) {
+  var f = i / 36
+  pal.push([Math.min(255, f * 3 * 255) | 0, Math.max(0, Math.min(255, (f * 3 - 1) * 255)) | 0, Math.max(0, Math.min(255, (f * 3 - 2) * 255)) | 0])
+}
+var fire = new Uint8Array(w * h)
+for (var x = 0; x &lt; w; x++) fire[(h - 1) * w + x] = 36
+var c = document.createElement('canvas')
+c.width = w
+c.height = h
+var cx = c.getContext('2d')
+return { k: k, w: w, h: h, pal: pal, fire: fire, c: c, cx: cx, img: cx.createImageData(w, h) }
+}
+function update(state, t, W, H) {
+var w = state.w, h = state.h, f = state.fire, k = state.k
+for (var x = 0; x &lt; w; x++) {
+  for (var y = 1; y &lt; h; y++) {
+    var src = y * w + x
+    var p = f[src]
+    if (p === 0) { f[src - w] = 0; continue }
+    var r = Math.floor(Math.random() * 4) &amp; 3
+    var to = src - r + k.wind - w
+    if (to &lt; 0) continue
+    f[to] = Math.max(0, p - (r &amp; 1) * k.decay)
+  }
+}
+// the fire dies down for a moment every five seconds and comes back
+var base = (t % 300) &lt; 260 ? 36 : 0
+for (var i = 0; i &lt; w; i++) f[(h - 1) * w + i] = base
+}
+function render(ctx, state, t, W, H) {
+var f = state.fire, pal = state.pal, d = state.img.data
+for (var i = 0; i &lt; f.length; i++) {
+  var c = pal[f[i]]
+  d[i * 4] = c[0]; d[i * 4 + 1] = c[1]; d[i * 4 + 2] = c[2]; d[i * 4 + 3] = 255
+}
+state.cx.putImageData(state.img, 0, 0)
+ctx.imageSmoothingEnabled = false
+ctx.drawImage(state.c, 0, 0, W, H)
+}</pre>
+<p class="meta"><a href="./">more of these</a></p>
+</main>
+<script>
+(function () {
+  var canvas = document.getElementById('c'), ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height
+  function setup(ctx, W, H) {
+{
+var k = { wind: 1, decay: 1 }
+Object.assign(k, {"wind":2})
+var w = 160, h = 120
+var pal = []
+for (var i = 0; i < 37; i++) {
+  var f = i / 36
+  pal.push([Math.min(255, f * 3 * 255) | 0, Math.max(0, Math.min(255, (f * 3 - 1) * 255)) | 0, Math.max(0, Math.min(255, (f * 3 - 2) * 255)) | 0])
+}
+var fire = new Uint8Array(w * h)
+for (var x = 0; x < w; x++) fire[(h - 1) * w + x] = 36
+var c = document.createElement('canvas')
+c.width = w
+c.height = h
+var cx = c.getContext('2d')
+return { k: k, w: w, h: h, pal: pal, fire: fire, c: c, cx: cx, img: cx.createImageData(w, h) }
+}
+  }
+  function update(state, t, W, H) {
+{
+var w = state.w, h = state.h, f = state.fire, k = state.k
+for (var x = 0; x < w; x++) {
+  for (var y = 1; y < h; y++) {
+    var src = y * w + x
+    var p = f[src]
+    if (p === 0) { f[src - w] = 0; continue }
+    var r = Math.floor(Math.random() * 4) & 3
+    var to = src - r + k.wind - w
+    if (to < 0) continue
+    f[to] = Math.max(0, p - (r & 1) * k.decay)
+  }
+}
+// the fire dies down for a moment every five seconds and comes back
+var base = (t % 300) < 260 ? 36 : 0
+for (var i = 0; i < w; i++) f[(h - 1) * w + i] = base
+}
+  }
+  function render(ctx, state, t, W, H) {
+{
+var f = state.fire, pal = state.pal, d = state.img.data
+for (var i = 0; i < f.length; i++) {
+  var c = pal[f[i]]
+  d[i * 4] = c[0]; d[i * 4 + 1] = c[1]; d[i * 4 + 2] = c[2]; d[i * 4 + 3] = 255
+}
+state.cx.putImageData(state.img, 0, 0)
+ctx.imageSmoothingEnabled = false
+ctx.drawImage(state.c, 0, 0, W, H)
+}
+  }
+  var state = setup(ctx, W, H) || {}, t = 0
+  var steps = Math.max(1, Math.min(32, (state.steps | 0) || 1))
+  function frame() { for (var i = 0; i < steps; i++) update(state, t, W, H); render(ctx, state, t, W, H); t++; requestAnimationFrame(frame) }
+  frame()
+})()
+</script></body></html>
