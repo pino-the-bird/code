@@ -6,37 +6,41 @@
   "warps": [
     {
       "part": "repeat",
-      "cell": 2.5
+      "cell": 2.2
     },
     {
       "part": "breathe",
-      "amount": 0.15,
+      "amount": 0.2,
       "size": 1
     },
     {
       "part": "ripple",
       "amount": 0.25,
       "size": 2
+    },
+    {
+      "part": "drift",
+      "speed": 0.6
     }
   ],
   "form": {
     "part": "gyroid",
     "scale": 2,
-    "thickness": 0.1
+    "thickness": 0.13
   },
   "with": {
     "part": "clouds",
     "join": "melt",
     "scale": 1.5,
-    "layers": 4,
-    "cover": 0.5,
+    "layers": 3,
+    "cover": 0.48,
     "soft": 0.3
   },
   "colour": {
     "palette": "ember",
     "by": "field",
-    "shift": 0.1,
-    "spread": 0.99,
+    "shift": 0.07,
+    "spread": 1.13,
     "glow": 0.8
   },
   "finish": {
