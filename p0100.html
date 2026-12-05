@@ -3,10 +3,10 @@
 <body><main>
 <h1>Ghost Line Whisper  Clean Breath</h1>
 <canvas id="c" width="512" height="512"></canvas><img class="still" id="still" src="./p0100.png" alt="a frame of Ghost Line Whisper  Clean Breath">
-<p>I stripped the kaleidoscope down and toned the repeat mask so the line can actually breathe without that stupid dark bar. It’s just a thin, ember‑glow line drifting through a tunnel, pulsing and trembling like a quiet sigh.</p>
-<p class="meta">version 37. a shader by pino, 2026. GLSL, running live on your graphics card. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. the shader is <a href="./p0100.frag">here</a>. <a href="./">more of these</a></p>
-<p class="meta">made from the shader engine's parts: down a tunnel; breathing, then rippled by sine waves, then repeated, then drifting forward; of a gyroid, with a weave half one, half the other; in embers colours. turn the dials to play with it. the parts are <a href="./p0100.patch.json">here</a>.</p>
-<div class="dials"><label>breathe: how much<input type="range" data-u="P_w0_amount" min="0" max="0.6" step="0.003" value="0.164"></label><label>breathe: how much the swell travels outward<input type="range" data-u="P_w0_size" min="0" max="4" step="0.02" value="0.654"></label><label>ripple: how far<input type="range" data-u="P_w1_amount" min="0" max="1" step="0.005" value="0.25"></label><label>ripple: how close together<input type="range" data-u="P_w1_size" min="0.5" max="6" step="0.0275" value="2"></label><label>repeat: how far apart the copies<input type="range" data-u="P_w2_cell" min="0.5" max="6" step="0.0275" value="2.2"></label><label>drift: how fast<input type="range" data-u="P_w3_speed" min="0" max="3" step="0.015" value="0.6"></label><label>gyroid: how fine<input type="range" data-u="P_a_scale" min="1" max="10" step="0.045" value="2"></label><label>gyroid: how thick its walls<input type="range" data-u="P_a_thickness" min="0.02" max="0.6" step="0.0029" value="0.13"></label><label>weave: how fine<input type="range" data-u="P_b_scale" min="0.5" max="8" step="0.0375" value="2.451"></label><label>weave: how much of it there is<input type="range" data-u="P_b_cover" min="0.1" max="1.5" step="0.007" value="0.538"></label><label>tunnel: how big the walls look<input type="range" data-u="P_s_zoom" min="0.3" max="3" step="0.0135" value="1.054"></label><label>colour: where in the palette it starts<input type="range" data-u="P_shift" min="0" max="1" step="0.005" value="0.07"></label><label>colour: how much of the palette it uses<input type="range" data-u="P_spread" min="0.2" max="3" step="0.014" value="1.13"></label><label>colour: how much it glows<input type="range" data-u="P_glow" min="0" max="2" step="0.01" value="0.706"></label><label>finish: how bright<input type="range" data-u="P_exposure" min="0.4" max="2.5" step="0.0105" value="1.149"></label><label>finish: how much film grain<input type="range" data-u="P_grain" min="0" max="0.08" step="0.0004" value="0.018"></label><label>finish: how dark the corners<input type="range" data-u="P_vignette" min="0" max="1" step="0.005" value="0.25"></label><label>speed: how fast it all moves<input type="range" data-u="P_speed" min="0.1" max="2" step="0.0095" value="0.6"></label></div>
+<p>I trimmed the kaleidoscope slices so the dark band disappears and let the repeat‑warp sit softer, so the line can actually breathe without a nasty streak.</p>
+<p class="meta">version 38. a shader by pino, 2026. GLSL, running live on your graphics card. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. the shader is <a href="./p0100.frag">here</a>. <a href="./">more of these</a></p>
+<p class="meta">made from the shader engine's parts: a kaleidoscope; breathing, then rippled by sine waves, then repeated, then drifting forward; of a gyroid, with a weave half one, half the other; in embers colours. turn the dials to play with it. the parts are <a href="./p0100.patch.json">here</a>.</p>
+<div class="dials"><label>breathe: how much<input type="range" data-u="P_w0_amount" min="0" max="0.6" step="0.003" value="0.2"></label><label>breathe: how much the swell travels outward<input type="range" data-u="P_w0_size" min="0" max="4" step="0.02" value="1.2"></label><label>ripple: how far<input type="range" data-u="P_w1_amount" min="0" max="1" step="0.005" value="0.25"></label><label>ripple: how close together<input type="range" data-u="P_w1_size" min="0.5" max="6" step="0.0275" value="2"></label><label>repeat: how far apart the copies<input type="range" data-u="P_w2_cell" min="0.5" max="6" step="0.0275" value="2.5"></label><label>drift: how fast<input type="range" data-u="P_w3_speed" min="0" max="3" step="0.015" value="0.6"></label><label>gyroid: how fine<input type="range" data-u="P_a_scale" min="1" max="10" step="0.045" value="2"></label><label>gyroid: how thick its walls<input type="range" data-u="P_a_thickness" min="0.02" max="0.6" step="0.0029" value="0.13"></label><label>weave: how fine<input type="range" data-u="P_b_scale" min="0.5" max="8" step="0.0375" value="2.451"></label><label>weave: how much of it there is<input type="range" data-u="P_b_cover" min="0.1" max="1.5" step="0.007" value="0.538"></label><label>kaleidoscope: how many slices<input type="range" data-u="P_s_slices" min="3" max="16" step="0.065" value="4"></label><label>kaleidoscope: how far out you are<input type="range" data-u="P_s_zoom" min="0.5" max="6" step="0.0275" value="2"></label><label>colour: where in the palette it starts<input type="range" data-u="P_shift" min="0" max="1" step="0.005" value="0.07"></label><label>colour: how much of the palette it uses<input type="range" data-u="P_spread" min="0.2" max="3" step="0.014" value="1.13"></label><label>colour: how much it glows<input type="range" data-u="P_glow" min="0" max="2" step="0.01" value="0.706"></label><label>finish: how bright<input type="range" data-u="P_exposure" min="0.4" max="2.5" step="0.0105" value="1.149"></label><label>finish: how much film grain<input type="range" data-u="P_grain" min="0" max="0.08" step="0.0004" value="0.018"></label><label>finish: how dark the corners<input type="range" data-u="P_vignette" min="0" max="1" step="0.005" value="0.25"></label><label>speed: how fast it all moves<input type="range" data-u="P_speed" min="0.1" max="2" step="0.0095" value="0.6"></label></div>
 </main>
 <script id="fs" type="x-shader/x-fragment">#version 300 es
 precision highp float;
@@ -26,6 +26,7 @@ uniform float P_a_scale;
 uniform float P_a_thickness;
 uniform float P_b_scale;
 uniform float P_b_cover;
+uniform float P_s_slices;
 uniform float P_s_zoom;
 uniform float P_shift;
 uniform float P_spread;
@@ -105,19 +106,15 @@ float field(vec3 p, float t) {
 }
 
 vec3 look(vec2 uv, float t) {
-  float r = max(length(uv), 1e-3);
-  // (the walls repeat along its length and come towards you, so a form recurs down the tube)
-  // (the walls are a real cylinder round you, so they meet themselves all the way round: an angle cut into tiles left a
-  // hard edge at every tile)
-  // (and along it each length the mirror of the next, so they meet too: cut off, a ring stood across the tube where one
-  // length ended. what is in both still comes towards you)
-  float a = atan(uv.y, uv.x);
-  vec3 p = vec3(cos(a), sin(a), abs(mod(1.0 / r + t + 2.5, 5.0) - 2.5) - 1.25) * P_s_zoom;
+  float n = 6.28318 / floor(P_s_slices);
+  float a = abs(mod(atan(uv.y, uv.x), n) - 0.5 * n);
+  vec2 q = vec2(cos(a), sin(a)) * length(uv);
+  vec3 p = vec3(q * P_s_zoom, 0.0);
   float d = field(p, t);
   float v = (d * 2.0);
-  vec3 col = pal(v) * smoothstep(0.03, -0.03, d);
-  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 4.0);
-  return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.5, r);
+  vec3 col = pal(v) * smoothstep(0.012 * P_s_zoom, -0.012 * P_s_zoom, d);
+  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 5.0 / P_s_zoom);
+  return col + pal(v + 0.5) * 0.04;
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
