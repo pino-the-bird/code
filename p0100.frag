@@ -1,24 +1,22 @@
-// Ghost Line Tunnel
+// Ghost Line Whisper  single breath
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0100.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_amount = 0.22;
-const float P_w0_size = 1.0;
-const float P_w1_amount = 0.18;
-const float P_w1_size = 2.5;
-const float P_w2_speed = 0.5;
+const float P_w0_speed = 0.6;
+const float P_w1_amount = 0.2;
+const float P_w1_size = 1.2;
+const float P_w2_cell = 2.5;
 const float P_a_cell = 0.3;
 const float P_a_thickness = 0.02;
-const float P_s_zoom = 3.049;
-const float P_s_arms = 2.395;
+const float P_s_zoom = 1.0;
 const float P_shift = 0.0;
 const float P_spread = 1.0;
-const float P_glow = 0.6;
+const float P_glow = 0.4;
 const float P_exposure = 1.0;
 const float P_grain = 0.02;
-const float P_vignette = 0.3;
+const float P_vignette = 0.2;
 const float P_speed = 0.7;
 
 float PAL_T = 0.0;
@@ -48,20 +46,20 @@ float fbm(vec3 p, float layers) {
 float smin(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0); return mix(b, a, h) - k * h * (1.0 - h); }
 
 
-vec3 pal(float x) { return vec3(0.5, 0.5, 0.5) + vec3(0.5, 0.5, 0.5) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.0, 0.33, 0.67) + P_shift + PAL_T * 0.04)); }
+vec3 pal(float x) { return vec3(0.5, 0.3, 0.2) + vec3(0.5, 0.35, 0.25) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.0, 0.1, 0.2) + P_shift + PAL_T * 0.04)); }
 
 vec3 warp0(vec3 p, float t) {
-  p *= 1.0 + P_w0_amount * sin(t * 2.0 - length(p) * P_w0_size);
+  p.z += t * P_w0_speed;
   return p;
 }
 
 vec3 warp1(vec3 p, float t) {
-  p += P_w1_amount * sin(p.yzx * P_w1_size + t);
+  p *= 1.0 + P_w1_amount * sin(t * 2.0 - length(p) * P_w1_size);
   return p;
 }
 
 vec3 warp2(vec3 p, float t) {
-  p.z += t * P_w2_speed;
+  p = abs(mod(p + 1.5 * P_w2_cell, 2.0 * P_w2_cell) - P_w2_cell) - 0.5 * P_w2_cell;
   return p;
 }
 
@@ -79,16 +77,19 @@ float field(vec3 p, float t) {
 }
 
 vec3 look(vec2 uv, float t) {
-  float r = max(length(uv), 1e-4);
-  // (tiled, so a form recurs all the way in and round: one form at the middle was missed by nearly every pixel)
-  // (and each tile the mirror of the next, so they meet: cut off at the edge of each, his fourth from the engine, p0029,
-  // went up with a hard line out to the right and a ring at every tile)
-  vec3 p = vec3(abs(mod(log(r) * P_s_zoom - t * 0.3 + 2.0, 4.0) - 2.0) - 1.0, abs(mod(atan(uv.y, uv.x) / 3.14159 * floor(P_s_arms) + 2.0, 4.0) - 2.0) - 1.0, 0.0) * 1.5;
+  float r = max(length(uv), 1e-3);
+  // (the walls repeat along its length and come towards you, so a form recurs down the tube)
+  // (the walls are a real cylinder round you, so they meet themselves all the way round: an angle cut into tiles left a
+  // hard edge at every tile)
+  // (and along it each length the mirror of the next, so they meet too: cut off, a ring stood across the tube where one
+  // length ended. what is in both still comes towards you)
+  float a = atan(uv.y, uv.x);
+  vec3 p = vec3(cos(a), sin(a), abs(mod(1.0 / r + t + 2.5, 5.0) - 2.5) - 1.25) * P_s_zoom;
   float d = field(p, t);
   float v = (d * 2.0);
-  vec3 col = pal(v) * smoothstep(0.02, -0.02, d);
+  vec3 col = pal(v) * smoothstep(0.03, -0.03, d);
   col += pal(v + 0.15) * P_glow * exp(-abs(d) * 4.0);
-  return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.15, r);
+  return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.5, r);
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
