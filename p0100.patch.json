@@ -6,12 +6,16 @@
   "warps": [
     {
       "part": "drift",
-      "speed": 0.6
+      "speed": 0.7
     },
     {
       "part": "breathe",
-      "amount": 0.2,
-      "size": 1.2
+      "amount": 0.22,
+      "size": 1.3
+    },
+    {
+      "part": "spin",
+      "speed": 0.15
     },
     {
       "part": "repeat",
