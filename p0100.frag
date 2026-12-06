@@ -4,10 +4,11 @@
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_speed = 0.6;
-const float P_w1_amount = 0.2;
-const float P_w1_size = 1.2;
-const float P_w2_cell = 2.5;
+const float P_w0_speed = 0.7;
+const float P_w1_amount = 0.22;
+const float P_w1_size = 1.3;
+const float P_w2_speed = 0.15;
+const float P_w3_cell = 2.5;
 const float P_a_cell = 0.3;
 const float P_a_thickness = 0.02;
 const float P_s_zoom = 1.0;
@@ -59,7 +60,12 @@ vec3 warp1(vec3 p, float t) {
 }
 
 vec3 warp2(vec3 p, float t) {
-  p = abs(mod(p + 1.5 * P_w2_cell, 2.0 * P_w2_cell) - P_w2_cell) - 0.5 * P_w2_cell;
+  p.xy = rot(t * P_w2_speed) * p.xy;
+  return p;
+}
+
+vec3 warp3(vec3 p, float t) {
+  p = abs(mod(p + 1.5 * P_w3_cell, 2.0 * P_w3_cell) - P_w3_cell) - 0.5 * P_w3_cell;
   return p;
 }
 
@@ -72,6 +78,7 @@ float field(vec3 p, float t) {
   p = warp0(p, t);
   p = warp1(p, t);
   p = warp2(p, t);
+  p = warp3(p, t);
   float a = formA(p);
   return a;
 }
