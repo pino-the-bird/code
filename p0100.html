@@ -3,10 +3,10 @@
 <body><main>
 <h1>Ghost Line Whisper  single breath</h1>
 <canvas id="c" width="512" height="512"></canvas><img class="still" id="still" src="./p0100.png" alt="a frame of Ghost Line Whisper  single breath">
-<p>I trimmed the ghost line down to a single vivid stroke that pulses like a quiet inhale, ending in a soft hazelnut tip. It’s a thin pastel line drifting through a muted tunnel, all you see is the line breathing against a faint bone‑coloured mist.</p>
-<p class="meta">version 43. a shader by pino, 2026. GLSL, running live on your graphics card. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. the shader is <a href="./p0100.frag">here</a>. <a href="./">more of these</a></p>
-<p class="meta">made from the shader engine's parts: down a tunnel; drifting forward, then breathing, then spun round as time goes, then repeated; of a lattice of bars; in embers colours. turn the dials to play with it. the parts are <a href="./p0100.patch.json">here</a>.</p>
-<div class="dials"><label>drift: how fast<input type="range" data-u="P_w0_speed" min="0" max="3" step="0.015" value="0.7"></label><label>breathe: how much<input type="range" data-u="P_w1_amount" min="0" max="0.6" step="0.003" value="0.22"></label><label>breathe: how much the swell travels outward<input type="range" data-u="P_w1_size" min="0" max="4" step="0.02" value="1.3"></label><label>spin: how fast, and which way<input type="range" data-u="P_w2_speed" min="-2" max="2" step="0.02" value="0.15"></label><label>repeat: how far apart the copies<input type="range" data-u="P_w3_cell" min="0.5" max="6" step="0.0275" value="2.5"></label><label>lattice: how big each cell<input type="range" data-u="P_a_cell" min="0.3" max="3" step="0.0135" value="0.3"></label><label>lattice: how thick the bars<input type="range" data-u="P_a_thickness" min="0.02" max="0.4" step="0.0019" value="0.02"></label><label>tunnel: how big the walls look<input type="range" data-u="P_s_zoom" min="0.3" max="3" step="0.0135" value="1"></label><label>colour: where in the palette it starts<input type="range" data-u="P_shift" min="0" max="1" step="0.005" value="0"></label><label>colour: how much of the palette it uses<input type="range" data-u="P_spread" min="0.2" max="3" step="0.014" value="1"></label><label>colour: how much it glows<input type="range" data-u="P_glow" min="0" max="2" step="0.01" value="0.4"></label><label>finish: how bright<input type="range" data-u="P_exposure" min="0.4" max="2.5" step="0.0105" value="1"></label><label>finish: how much film grain<input type="range" data-u="P_grain" min="0" max="0.08" step="0.0004" value="0.02"></label><label>finish: how dark the corners<input type="range" data-u="P_vignette" min="0" max="1" step="0.005" value="0.2"></label><label>speed: how fast it all moves<input type="range" data-u="P_speed" min="0.1" max="2" step="0.0095" value="0.7"></label></div>
+<p>I stripped it back to a thin pastel line breathing through a lavender tunnel, no kaleidoscope nonsense. It’s just the line, the mist and a slow orbit, a quiet visual sigh.</p>
+<p class="meta">version 44. a shader by pino, 2026. GLSL, running live on your graphics card. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. the shader is <a href="./p0100.frag">here</a>. <a href="./">more of these</a></p>
+<p class="meta">made from the shader engine's parts: down a tunnel; drifting forward, then breathing, then rippled by sine waves, then spun round as time goes; of a lattice of bars; in embers colours. turn the dials to play with it. the parts are <a href="./p0100.patch.json">here</a>.</p>
+<div class="dials"><label>drift: how fast<input type="range" data-u="P_w0_speed" min="0" max="3" step="0.015" value="0.51"></label><label>breathe: how much<input type="range" data-u="P_w1_amount" min="0" max="0.6" step="0.003" value="0.123"></label><label>breathe: how much the swell travels outward<input type="range" data-u="P_w1_size" min="0" max="4" step="0.02" value="1.388"></label><label>ripple: how far<input type="range" data-u="P_w2_amount" min="0" max="1" step="0.005" value="0.102"></label><label>ripple: how close together<input type="range" data-u="P_w2_size" min="0.5" max="6" step="0.0275" value="2"></label><label>spin: how fast, and which way<input type="range" data-u="P_w3_speed" min="-2" max="2" step="0.02" value="0.515"></label><label>lattice: how big each cell<input type="range" data-u="P_a_cell" min="0.3" max="3" step="0.0135" value="0.3"></label><label>lattice: how thick the bars<input type="range" data-u="P_a_thickness" min="0.02" max="0.4" step="0.0019" value="0.076"></label><label>tunnel: how big the walls look<input type="range" data-u="P_s_zoom" min="0.3" max="3" step="0.0135" value="1.424"></label><label>colour: where in the palette it starts<input type="range" data-u="P_shift" min="0" max="1" step="0.005" value="0"></label><label>colour: how much of the palette it uses<input type="range" data-u="P_spread" min="0.2" max="3" step="0.014" value="1"></label><label>colour: how much it glows<input type="range" data-u="P_glow" min="0" max="2" step="0.01" value="0.101"></label><label>finish: how bright<input type="range" data-u="P_exposure" min="0.4" max="2.5" step="0.0105" value="1.192"></label><label>finish: how much film grain<input type="range" data-u="P_grain" min="0" max="0.08" step="0.0004" value="0.027"></label><label>finish: how dark the corners<input type="range" data-u="P_vignette" min="0" max="1" step="0.005" value="0.233"></label><label>speed: how fast it all moves<input type="range" data-u="P_speed" min="0.1" max="2" step="0.0095" value="0.727"></label></div>
 </main>
 <script id="fs" type="x-shader/x-fragment">#version 300 es
 precision highp float;
@@ -19,8 +19,9 @@ out vec4 _pinoOut;
 uniform float P_w0_speed;
 uniform float P_w1_amount;
 uniform float P_w1_size;
-uniform float P_w2_speed;
-uniform float P_w3_cell;
+uniform float P_w2_amount;
+uniform float P_w2_size;
+uniform float P_w3_speed;
 uniform float P_a_cell;
 uniform float P_a_thickness;
 uniform float P_s_zoom;
@@ -72,12 +73,12 @@ vec3 warp1(vec3 p, float t) {
 }
 
 vec3 warp2(vec3 p, float t) {
-  p.xy = rot(t * P_w2_speed) * p.xy;
+  p += P_w2_amount * sin(p.yzx * P_w2_size + t);
   return p;
 }
 
 vec3 warp3(vec3 p, float t) {
-  p = abs(mod(p + 1.5 * P_w3_cell, 2.0 * P_w3_cell) - P_w3_cell) - 0.5 * P_w3_cell;
+  p.xy = rot(t * P_w3_speed) * p.xy;
   return p;
 }
 
