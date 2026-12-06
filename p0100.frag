@@ -4,21 +4,22 @@
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_speed = 0.7;
-const float P_w1_amount = 0.22;
-const float P_w1_size = 1.3;
-const float P_w2_speed = 0.15;
-const float P_w3_cell = 2.5;
+const float P_w0_speed = 0.51;
+const float P_w1_amount = 0.123;
+const float P_w1_size = 1.388;
+const float P_w2_amount = 0.102;
+const float P_w2_size = 2.0;
+const float P_w3_speed = 0.515;
 const float P_a_cell = 0.3;
-const float P_a_thickness = 0.02;
-const float P_s_zoom = 1.0;
+const float P_a_thickness = 0.076;
+const float P_s_zoom = 1.424;
 const float P_shift = 0.0;
 const float P_spread = 1.0;
-const float P_glow = 0.4;
-const float P_exposure = 1.0;
-const float P_grain = 0.02;
-const float P_vignette = 0.2;
-const float P_speed = 0.7;
+const float P_glow = 0.101;
+const float P_exposure = 1.192;
+const float P_grain = 0.027;
+const float P_vignette = 0.233;
+const float P_speed = 0.727;
 
 float PAL_T = 0.0;
 
@@ -60,12 +61,12 @@ vec3 warp1(vec3 p, float t) {
 }
 
 vec3 warp2(vec3 p, float t) {
-  p.xy = rot(t * P_w2_speed) * p.xy;
+  p += P_w2_amount * sin(p.yzx * P_w2_size + t);
   return p;
 }
 
 vec3 warp3(vec3 p, float t) {
-  p = abs(mod(p + 1.5 * P_w3_cell, 2.0 * P_w3_cell) - P_w3_cell) - 0.5 * P_w3_cell;
+  p.xy = rot(t * P_w3_speed) * p.xy;
   return p;
 }
 
