@@ -1,0 +1,53 @@
+{
+  "space": {
+    "part": "polar",
+    "zoom": 1.909,
+    "arms": 4
+  },
+  "warps": [
+    {
+      "part": "breathe",
+      "amount": 0.25,
+      "size": 1.276
+    },
+    {
+      "part": "twist",
+      "amount": 1.423
+    },
+    {
+      "part": "drift",
+      "speed": 0.6
+    },
+    {
+      "part": "spin",
+      "speed": 0.193
+    }
+  ],
+  "form": {
+    "part": "torus",
+    "size": 0.9,
+    "thickness": 0.183
+  },
+  "with": {
+    "part": "lattice",
+    "join": "melt",
+    "cell": 0.618,
+    "thickness": 0.05,
+    "soft": 0.332
+  },
+  "colour": {
+    "palette": "ember",
+    "by": "time",
+    "shift": 0,
+    "spread": 1.263,
+    "glow": 0.6
+  },
+  "finish": {
+    "tone": "filmic",
+    "exposure": 0.973,
+    "grain": 0.011,
+    "vignette": 0.3
+  },
+  "speed": 0.665,
+  "samples": 1
+}
