@@ -1,25 +1,27 @@
-// Ember Line Kaleidoscope
+// Ghost Line Breath
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0114.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 2.935;
-const float P_w1_amount = 0.18;
-const float P_w1_size = 0.94;
-const float P_w2_amount = 0.155;
-const float P_w2_size = 1.615;
-const float P_w3_speed = 0.441;
-const float P_a_spacing = 0.283;
-const float P_a_thickness = 0.01;
-const float P_s_zoom = 2.672;
-const float P_shift = 0.03;
-const float P_spread = 0.866;
-const float P_glow = 0.6;
-const float P_exposure = 0.786;
-const float P_grain = 0.027;
-const float P_vignette = 0.339;
-const float P_speed = 0.55;
+const float P_w0_cell = 2.5;
+const float P_w1_slices = 3.0;
+const float P_w2_amount = 0.4;
+const float P_w2_size = 2.0;
+const float P_a_height = 0.6;
+const float P_a_size = 1.2;
+const float P_b_size = 0.4;
+const float P_b_round = 0.2;
+const float P_b_soft = 0.3;
+const float P_s_slices = 5.469;
+const float P_s_zoom = 0.781;
+const float P_shift = 0.2;
+const float P_spread = 1.5;
+const float P_glow = 0.8;
+const float P_exposure = 1.6;
+const float P_grain = 0.02;
+const float P_vignette = 0.3;
+const float P_speed = 0.8;
 
 float PAL_T = 0.0;
 
@@ -48,7 +50,7 @@ float fbm(vec3 p, float layers) {
 float smin(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0); return mix(b, a, h) - k * h * (1.0 - h); }
 
 
-vec3 pal(float x) { return vec3(0.65, 0.45, 0.45) + vec3(0.35, 0.3, 0.3) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.0, 0.15, 0.2) + P_shift + PAL_T * 0.04)); }
+vec3 pal(float x) { return vec3(0.5, 0.3, 0.2) + vec3(0.5, 0.35, 0.25) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.0, 0.1, 0.2) + P_shift + PAL_T * 0.04)); }
 
 vec3 warp0(vec3 p, float t) {
   p = abs(mod(p + 1.5 * P_w0_cell, 2.0 * P_w0_cell) - P_w0_cell) - 0.5 * P_w0_cell;
@@ -56,22 +58,21 @@ vec3 warp0(vec3 p, float t) {
 }
 
 vec3 warp1(vec3 p, float t) {
-  p *= 1.0 + P_w1_amount * sin(t * 2.0 - length(p) * P_w1_size);
+  float n = 6.28318 / floor(P_w1_slices); float a = abs(mod(atan(p.y, p.x), n) - 0.5 * n); p.xy = vec2(cos(a), sin(a)) * length(p.xy);
   return p;
 }
 
 vec3 warp2(vec3 p, float t) {
-  p += P_w2_amount * sin(p.yzx * P_w2_size + t);
-  return p;
-}
-
-vec3 warp3(vec3 p, float t) {
-  p.z += t * P_w3_speed;
+  p *= 1.0 + P_w2_amount * sin(t * 2.0 - length(p) * P_w2_size);
   return p;
 }
 
 float formA(vec3 p) {
-  return abs(mod(length(p), P_a_spacing) - 0.5 * P_a_spacing) - P_a_thickness;
+  return p.y + P_a_height * sin(p.x * P_a_size + sin(p.z * P_a_size * 0.7)) * cos(p.z * P_a_size * 0.5);
+}
+
+float formB(vec3 p) {
+  vec3 q = abs(p) - vec3(P_b_size); return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0) - P_b_round;
 }
 
 float field(vec3 p, float t) {
@@ -79,15 +80,19 @@ float field(vec3 p, float t) {
   p = warp0(p, t);
   p = warp1(p, t);
   p = warp2(p, t);
-  p = warp3(p, t);
   float a = formA(p);
+  float b = formB(p);
+  a = smin(a, b, P_b_soft);
   return a;
 }
 
 vec3 look(vec2 uv, float t) {
-  vec3 p = vec3(uv * P_s_zoom, 0.0);
+  float n = 6.28318 / floor(P_s_slices);
+  float a = abs(mod(atan(uv.y, uv.x), n) - 0.5 * n);
+  vec2 q = vec2(cos(a), sin(a)) * length(uv);
+  vec3 p = vec3(q * P_s_zoom, 0.0);
   float d = field(p, t);
-  float v = (d * 2.0);
+  float v = (uv.y * 0.5);
   vec3 col = pal(v) * smoothstep(0.012 * P_s_zoom, -0.012 * P_s_zoom, d);
   col += pal(v + 0.15) * P_glow * exp(-abs(d) * 5.0 / P_s_zoom);
   return col + pal(v + 0.5) * 0.04;
@@ -97,12 +102,12 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   float t = iTime * P_speed;
   PAL_T = t;
   vec3 col = vec3(0.0);
-  for (int j = 0; j < 1; j++) {
-    vec2 o = vec2(float(j % 1), float(j / 1)) / 1.0 - 0.0;
+  for (int j = 0; j < 4; j++) {
+    vec2 o = vec2(float(j % 2), float(j / 2)) / 2.0 - 0.25;
     vec2 uv = (2.0 * (fragCoord + o) - iResolution.xy) / iResolution.y;
     col += look(uv, t);
   }
-  vec3 c = col / 1.0 * P_exposure;
+  vec3 c = col / 4.0 * P_exposure;
   c = clamp((c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14), 0.0, 1.0);
   vec2 q = fragCoord / iResolution.xy - 0.5;
   c *= 1.0 - P_vignette * dot(q, q) * 2.0;
