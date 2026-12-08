@@ -4,23 +4,21 @@
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 2.772;
-const float P_w1_amount = 0.329;
-const float P_w1_size = 1.753;
-const float P_w2_scale = 2.0;
-const float P_w2_amount = 0.539;
-const float P_w3_speed = 0.2;
-const float P_a_cell = 0.394;
+const float P_w0_cell = 2.5;
+const float P_w1_amount = 0.4;
+const float P_w1_size = 2.0;
+const float P_a_scale = 4.0;
 const float P_a_thickness = 0.08;
-const float P_s_zoom = 1.5;
-const float P_s_arms = 3.694;
-const float P_shift = 0.278;
+const float P_s_distance = 3.523;
+const float P_s_steps = 32.981;
+const float P_s_density = 0.707;
+const float P_shift = 0.2;
 const float P_spread = 1.5;
-const float P_glow = 0.632;
-const float P_exposure = 1.291;
-const float P_grain = 0.017;
-const float P_vignette = 0.15;
-const float P_speed = 0.7;
+const float P_glow = 0.5;
+const float P_exposure = 1.2;
+const float P_grain = 0.02;
+const float P_vignette = 0.3;
+const float P_speed = 0.6;
 
 float PAL_T = 0.0;
 
@@ -61,41 +59,40 @@ vec3 warp1(vec3 p, float t) {
   return p;
 }
 
-vec3 warp2(vec3 p, float t) {
-  vec3 q = p * P_w2_scale + t * 0.3; p += P_w2_amount * (vec3(noise(q), noise(q + 17.1), noise(q - 9.3)) - 0.5);
-  return p;
-}
-
-vec3 warp3(vec3 p, float t) {
-  p.xy = rot(t * P_w3_speed) * p.xy;
-  return p;
-}
-
 float formA(vec3 p) {
-  vec3 q = abs(mod(p + 0.5 * P_a_cell, P_a_cell) - 0.5 * P_a_cell); return min(min(max(q.x, q.y), max(q.y, q.z)), max(q.z, q.x)) - P_a_thickness;
+  vec3 q = p * P_a_scale; return (abs(dot(sin(q), cos(q.zxy))) - P_a_thickness) / P_a_scale;
 }
 
 float field(vec3 p, float t) {
   vec3 q = p;
   p = warp0(p, t);
   p = warp1(p, t);
-  p = warp2(p, t);
-  p = warp3(p, t);
   float a = formA(p);
+  a = max(a, length(q) - 1.6);
   return a;
 }
 
 vec3 look(vec2 uv, float t) {
-  float r = max(length(uv), 1e-4);
-  // (tiled, so a form recurs all the way in and round: one form at the middle was missed by nearly every pixel)
-  // (and each tile the mirror of the next, so they meet: cut off at the edge of each, his fourth from the engine, p0029,
-  // went up with a hard line out to the right and a ring at every tile)
-  vec3 p = vec3(abs(mod(log(r) * P_s_zoom - t * 0.3 + 2.0, 4.0) - 2.0) - 1.0, abs(mod(atan(uv.y, uv.x) / 3.14159 * floor(P_s_arms) + 2.0, 4.0) - 2.0) - 1.0, 0.0) * 1.5;
-  float d = field(p, t);
-  float v = (uv.y * 0.5);
-  vec3 col = pal(v) * smoothstep(0.02, -0.02, d);
-  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 4.0);
-  return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.15, r);
+  vec3 ro = vec3(0.0, 0.0, -P_s_distance);
+  vec3 rd = normalize(vec3(uv, 1.4));
+  // (it turns slowly whatever else it does: a cloud of a gyroid with a twist in it held still, and every shader moves)
+  ro.xz = rot(t * 0.25) * ro.xz;
+  rd.xz = rot(t * 0.25) * rd.xz;
+  vec3 col = vec3(0.0);
+  float z = 0.0;
+  for (int i = 0; i < 96; i++) {
+    if (float(i) >= P_s_steps) break;
+    vec3 p = ro + rd * z;
+    float d = field(p, t);
+    float s = 0.006 + abs(d) * 0.45;
+    float v = (d * 1.5);
+    col += pal(v) * P_s_density / s;
+    z += s;
+  }
+  // (squared, so the light gathers in bright cores with dark between, the way glow through a volume looks: summed flat
+  // it came out a white wash)
+  col *= 0.0012 * (0.35 + 0.65 * P_glow) * 36.0 / P_s_steps;
+  return col * col * 1.6;
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
