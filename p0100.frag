@@ -4,22 +4,23 @@
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 2.5;
-const float P_w1_amount = 0.18;
-const float P_w1_size = 1.2;
-const float P_w2_amount = 0.25;
-const float P_w2_size = 2.0;
-const float P_w3_speed = 0.6;
-const float P_a_cell = 0.3;
-const float P_a_thickness = 0.076;
-const float P_s_zoom = 2.5;
-const float P_shift = 0.0;
-const float P_spread = 1.0;
-const float P_glow = 0.1;
-const float P_exposure = 1.0;
-const float P_grain = 0.02;
-const float P_vignette = 0.1;
-const float P_speed = 0.73;
+const float P_w0_cell = 2.772;
+const float P_w1_amount = 0.329;
+const float P_w1_size = 1.753;
+const float P_w2_scale = 2.0;
+const float P_w2_amount = 0.539;
+const float P_w3_speed = 0.2;
+const float P_a_cell = 0.394;
+const float P_a_thickness = 0.08;
+const float P_s_zoom = 1.5;
+const float P_s_arms = 3.694;
+const float P_shift = 0.278;
+const float P_spread = 1.5;
+const float P_glow = 0.632;
+const float P_exposure = 1.291;
+const float P_grain = 0.017;
+const float P_vignette = 0.15;
+const float P_speed = 0.7;
 
 float PAL_T = 0.0;
 
@@ -61,12 +62,12 @@ vec3 warp1(vec3 p, float t) {
 }
 
 vec3 warp2(vec3 p, float t) {
-  p += P_w2_amount * sin(p.yzx * P_w2_size + t);
+  vec3 q = p * P_w2_scale + t * 0.3; p += P_w2_amount * (vec3(noise(q), noise(q + 17.1), noise(q - 9.3)) - 0.5);
   return p;
 }
 
 vec3 warp3(vec3 p, float t) {
-  p.z += t * P_w3_speed;
+  p.xy = rot(t * P_w3_speed) * p.xy;
   return p;
 }
 
@@ -85,24 +86,28 @@ float field(vec3 p, float t) {
 }
 
 vec3 look(vec2 uv, float t) {
-  vec3 p = vec3(uv * P_s_zoom, 0.0);
+  float r = max(length(uv), 1e-4);
+  // (tiled, so a form recurs all the way in and round: one form at the middle was missed by nearly every pixel)
+  // (and each tile the mirror of the next, so they meet: cut off at the edge of each, his fourth from the engine, p0029,
+  // went up with a hard line out to the right and a ring at every tile)
+  vec3 p = vec3(abs(mod(log(r) * P_s_zoom - t * 0.3 + 2.0, 4.0) - 2.0) - 1.0, abs(mod(atan(uv.y, uv.x) / 3.14159 * floor(P_s_arms) + 2.0, 4.0) - 2.0) - 1.0, 0.0) * 1.5;
   float d = field(p, t);
-  float v = (d * 2.0);
-  vec3 col = pal(v) * smoothstep(0.012 * P_s_zoom, -0.012 * P_s_zoom, d);
-  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 5.0 / P_s_zoom);
-  return col + pal(v + 0.5) * 0.04;
+  float v = (uv.y * 0.5);
+  vec3 col = pal(v) * smoothstep(0.02, -0.02, d);
+  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 4.0);
+  return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.15, r);
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   float t = iTime * P_speed;
   PAL_T = t;
   vec3 col = vec3(0.0);
-  for (int j = 0; j < 1; j++) {
-    vec2 o = vec2(float(j % 1), float(j / 1)) / 1.0 - 0.0;
+  for (int j = 0; j < 4; j++) {
+    vec2 o = vec2(float(j % 2), float(j / 2)) / 2.0 - 0.25;
     vec2 uv = (2.0 * (fragCoord + o) - iResolution.xy) / iResolution.y;
     col += look(uv, t);
   }
-  vec3 c = col / 1.0 * P_exposure;
+  vec3 c = col / 4.0 * P_exposure;
   c = clamp((c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14), 0.0, 1.0);
   vec2 q = fragCoord / iResolution.xy - 0.5;
   c *= 1.0 - P_vignette * dot(q, q) * 2.0;
