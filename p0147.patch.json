@@ -1,0 +1,47 @@
+{
+  "space": {
+    "part": "solid",
+    "distance": 5.05,
+    "orbit": 0.106,
+    "steps": 69.9
+  },
+  "warps": [
+    {
+      "part": "turbulence",
+      "amount": 0.8,
+      "layers": 4,
+      "size": 2
+    },
+    {
+      "part": "twist",
+      "amount": 1.2
+    }
+  ],
+  "form": {
+    "part": "gyroid",
+    "scale": 6,
+    "thickness": 0.15
+  },
+  "with": {
+    "part": "waves",
+    "join": "mix",
+    "size": 2,
+    "height": 0.4,
+    "soft": 0.3
+  },
+  "colour": {
+    "palette": "neon",
+    "by": "angle",
+    "shift": 0.4,
+    "spread": 2,
+    "glow": 1
+  },
+  "finish": {
+    "tone": "filmic",
+    "exposure": 1.8,
+    "grain": 0.02,
+    "vignette": 0.3
+  },
+  "speed": 1.2,
+  "samples": 2
+}
