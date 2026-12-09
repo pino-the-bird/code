@@ -1,25 +1,24 @@
-// Neon lattice loop
+// Pocket Sound Loop v2
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0150.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 1.89;
+const float P_w0_cell = 2.5;
 const float P_w1_amount = 0.3;
-const float P_w1_size = 1.867;
-const float P_a_cell = 0.74;
-const float P_a_thickness = 0.078;
-const float P_b_height = 0.3;
-const float P_b_size = 0.848;
-const float P_b_soft = 0.451;
-const float P_s_zoom = 2.797;
-const float P_shift = 0.23;
+const float P_w1_size = 1.5;
+const float P_a_scale = 4.0;
+const float P_a_thickness = 0.05;
+const float P_b_height = 0.2;
+const float P_b_size = 1.2;
+const float P_s_zoom = 1.143;
+const float P_shift = 0.2;
 const float P_spread = 1.5;
-const float P_glow = 1.047;
-const float P_exposure = 1.189;
+const float P_glow = 0.8;
+const float P_exposure = 1.2;
 const float P_grain = 0.02;
-const float P_vignette = 0.374;
-const float P_speed = 0.8;
+const float P_vignette = 0.3;
+const float P_speed = 1.0;
 
 float PAL_T = 0.0;
 
@@ -48,7 +47,7 @@ float fbm(vec3 p, float layers) {
 float smin(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0); return mix(b, a, h) - k * h * (1.0 - h); }
 
 
-vec3 pal(float x) { return vec3(0.35, 0.45, 0.25) + vec3(0.3, 0.35, 0.2) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.1, 0.2, 0.4) + P_shift + PAL_T * 0.04)); }
+vec3 pal(float x) { return vec3(0.5, 0.5, 0.5) + vec3(0.5, 0.5, 0.5) * cos(6.28318 * (vec3(2.0, 1.0, 0.0) * x * P_spread + vec3(0.5, 0.2, 0.25) + P_shift + PAL_T * 0.04)); }
 
 vec3 warp0(vec3 p, float t) {
   p = abs(mod(p + 1.5 * P_w0_cell, 2.0 * P_w0_cell) - P_w0_cell) - 0.5 * P_w0_cell;
@@ -61,7 +60,7 @@ vec3 warp1(vec3 p, float t) {
 }
 
 float formA(vec3 p) {
-  vec3 q = abs(mod(p + 0.5 * P_a_cell, P_a_cell) - 0.5 * P_a_cell); return min(min(max(q.x, q.y), max(q.y, q.z)), max(q.z, q.x)) - P_a_thickness;
+  vec3 q = p * P_a_scale; return (abs(dot(sin(q), cos(q.zxy))) - P_a_thickness) / P_a_scale;
 }
 
 float formB(vec3 p) {
@@ -74,17 +73,24 @@ float field(vec3 p, float t) {
   p = warp1(p, t);
   float a = formA(p);
   float b = formB(p);
-  a = smin(a, b, P_b_soft);
+  a = min(a, b);
   return a;
 }
 
 vec3 look(vec2 uv, float t) {
-  vec3 p = vec3(uv * P_s_zoom, 0.0);
+  float r = max(length(uv), 1e-3);
+  // (the walls repeat along its length and come towards you, so a form recurs down the tube)
+  // (the walls are a real cylinder round you, so they meet themselves all the way round: an angle cut into tiles left a
+  // hard edge at every tile)
+  // (and along it each length the mirror of the next, so they meet too: cut off, a ring stood across the tube where one
+  // length ended. what is in both still comes towards you)
+  float a = atan(uv.y, uv.x);
+  vec3 p = vec3(cos(a), sin(a), abs(mod(1.0 / r + t + 2.5, 5.0) - 2.5) - 1.25) * P_s_zoom;
   float d = field(p, t);
-  float v = (d + t * 0.1);
-  vec3 col = pal(v) * smoothstep(0.012 * P_s_zoom, -0.012 * P_s_zoom, d);
-  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 5.0 / P_s_zoom);
-  return col + pal(v + 0.5) * 0.04;
+  float v = (uv.y * 0.5);
+  vec3 col = pal(v) * smoothstep(0.03, -0.03, d);
+  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 4.0);
+  return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.5, r);
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
@@ -97,7 +103,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     col += look(uv, t);
   }
   vec3 c = col / 4.0 * P_exposure;
-  c = clamp(c, 0.0, 1.0);
+  c = clamp((c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14), 0.0, 1.0);
   vec2 q = fragCoord / iResolution.xy - 0.5;
   c *= 1.0 - P_vignette * dot(q, q) * 2.0;
   c += (hash(fragCoord + fract(iTime) * 91.7) - 0.5) * P_grain;
