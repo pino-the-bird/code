@@ -4,26 +4,26 @@
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 1.65;
-const float P_w1_scale = 2.2;
-const float P_w1_amount = 0.9;
-const float P_w2_size = 1.638;
-const float P_w2_layers = 3.0;
-const float P_w2_amount = 0.7;
-const float P_a_scale = 5.5;
-const float P_a_thickness = 0.092;
-const float P_b_height = 0.399;
-const float P_b_size = 2.2;
-const float P_b_soft = 0.421;
-const float P_s_zoom = 3.287;
-const float P_s_arms = 7.181;
-const float P_shift = 0.265;
-const float P_spread = 1.448;
-const float P_glow = 0.627;
-const float P_exposure = 1.287;
-const float P_grain = 0.02;
-const float P_vignette = 0.404;
-const float P_speed = 1.046;
+const float P_w0_scale = 2.198;
+const float P_w0_amount = 0.948;
+const float P_w1_size = 1.905;
+const float P_w1_layers = 4.0;
+const float P_w1_amount = 0.734;
+const float P_w2_amount = 1.048;
+const float P_a_scale = 6.0;
+const float P_a_thickness = 0.158;
+const float P_b_height = 0.275;
+const float P_b_size = 2.372;
+const float P_b_soft = 0.233;
+const float P_s_zoom = 3.491;
+const float P_s_arms = 8.0;
+const float P_shift = 0.4;
+const float P_spread = 1.627;
+const float P_glow = 0.669;
+const float P_exposure = 1.676;
+const float P_grain = 0.023;
+const float P_vignette = 0.252;
+const float P_speed = 1.438;
 
 float PAL_T = 0.0;
 
@@ -55,17 +55,17 @@ float smin(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k,
 vec3 pal(float x) { return vec3(0.5, 0.3, 0.2) + vec3(0.5, 0.35, 0.25) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.0, 0.1, 0.2) + P_shift + PAL_T * 0.04)); }
 
 vec3 warp0(vec3 p, float t) {
-  p = abs(mod(p + 1.5 * P_w0_cell, 2.0 * P_w0_cell) - P_w0_cell) - 0.5 * P_w0_cell;
+  vec3 q = p * P_w0_scale + t * 0.3; p += P_w0_amount * (vec3(noise(q), noise(q + 17.1), noise(q - 9.3)) - 0.5);
   return p;
 }
 
 vec3 warp1(vec3 p, float t) {
-  vec3 q = p * P_w1_scale + t * 0.3; p += P_w1_amount * (vec3(noise(q), noise(q + 17.1), noise(q - 9.3)) - 0.5);
+  float f = P_w1_size; for (int i = 0; i < 6; i++) { if (float(i) >= P_w1_layers) break; p += P_w1_amount * sin(p.zxy * f + t + float(i)) / f; p.xy = rot(0.7) * p.xy; f *= 1.7; }
   return p;
 }
 
 vec3 warp2(vec3 p, float t) {
-  float f = P_w2_size; for (int i = 0; i < 6; i++) { if (float(i) >= P_w2_layers) break; p += P_w2_amount * sin(p.zxy * f + t + float(i)) / f; p.xy = rot(0.7) * p.xy; f *= 1.7; }
+  p.xy = rot(p.z * P_w2_amount) * p.xy;
   return p;
 }
 
