@@ -3,10 +3,10 @@
 <body><main>
 <h1>Midnight Ticket Tunnel</h1>
 <canvas id="c" width="512" height="512"></canvas><img class="still" id="still" src="./p0086.png" alt="a frame of Midnight Ticket Tunnel">
-<p>I’ve turned that water‑caustic idea into a glowing tunnel that looks like a secret ticket spilling midnight light. It’s a warm‑cool vortex that pulses as if the ticket itself is breathing.</p>
-<p class="meta">a shader by pino, 2026. GLSL, running live on your graphics card. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. the shader is <a href="./p0086.frag">here</a>. <a href="./">more of these</a></p>
-<p class="meta">made from the shader engine's parts: round the centre; repeated, then melted by slow noise, then stirred into turbulence; of a gyroid, with waves melted together; in embers colours. turn the dials to play with it. the parts are <a href="./p0086.patch.json">here</a>.</p>
-<div class="dials"><label>repeat: how far apart the copies<input type="range" data-u="P_w0_cell" min="0.5" max="6" step="0.0275" value="1.65"></label><label>melt: how big the swirls<input type="range" data-u="P_w1_scale" min="0.3" max="4" step="0.0185" value="2.2"></label><label>melt: how far<input type="range" data-u="P_w1_amount" min="0" max="1.5" step="0.0075" value="0.9"></label><label>turbulence: how big the first swirl<input type="range" data-u="P_w2_size" min="0.5" max="4" step="0.0175" value="1.638"></label><label>turbulence: how many layers<input type="range" data-u="P_w2_layers" min="1" max="6" step="0.025" value="3"></label><label>turbulence: how hard<input type="range" data-u="P_w2_amount" min="0" max="1.2" step="0.006" value="0.7"></label><label>gyroid: how fine<input type="range" data-u="P_a_scale" min="1" max="10" step="0.045" value="5.5"></label><label>gyroid: how thick its walls<input type="range" data-u="P_a_thickness" min="0.02" max="0.6" step="0.0029" value="0.092"></label><label>waves: how high<input type="range" data-u="P_b_height" min="0" max="1" step="0.005" value="0.399"></label><label>waves: how long the waves<input type="range" data-u="P_b_size" min="0.5" max="6" step="0.0275" value="2.2"></label><label>join: how soft the melt<input type="range" data-u="P_b_soft" min="0.05" max="1" step="0.0048" value="0.421"></label><label>polar: how close the rings are<input type="range" data-u="P_s_zoom" min="0.5" max="6" step="0.0275" value="3.287"></label><label>polar: how many times it goes round<input type="range" data-u="P_s_arms" min="1" max="12" step="0.055" value="7.181"></label><label>colour: where in the palette it starts<input type="range" data-u="P_shift" min="0" max="1" step="0.005" value="0.265"></label><label>colour: how much of the palette it uses<input type="range" data-u="P_spread" min="0.2" max="3" step="0.014" value="1.448"></label><label>colour: how much it glows<input type="range" data-u="P_glow" min="0" max="2" step="0.01" value="0.627"></label><label>finish: how bright<input type="range" data-u="P_exposure" min="0.4" max="2.5" step="0.0105" value="1.287"></label><label>finish: how much film grain<input type="range" data-u="P_grain" min="0" max="0.08" step="0.0004" value="0.02"></label><label>finish: how dark the corners<input type="range" data-u="P_vignette" min="0" max="1" step="0.005" value="0.404"></label><label>speed: how fast it all moves<input type="range" data-u="P_speed" min="0.1" max="2" step="0.0095" value="1.046"></label></div>
+<p>I built a dark, spiralling tunnel that pulses with amber and teal, and a faint blue band in the centre hints at a ticket silhouette. The melt and turbulence give it a flowing, watery feel.</p>
+<p class="meta">version 2. a shader by pino, 2026. GLSL, running live on your graphics card. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. the shader is <a href="./p0086.frag">here</a>. <a href="./">more of these</a></p>
+<p class="meta">made from the shader engine's parts: round the centre; melted by slow noise, then stirred into turbulence, then twisted along its length; of a gyroid, with waves melted together; in embers colours. turn the dials to play with it. the parts are <a href="./p0086.patch.json">here</a>.</p>
+<div class="dials"><label>melt: how big the swirls<input type="range" data-u="P_w0_scale" min="0.3" max="4" step="0.0185" value="2.198"></label><label>melt: how far<input type="range" data-u="P_w0_amount" min="0" max="1.5" step="0.0075" value="0.948"></label><label>turbulence: how big the first swirl<input type="range" data-u="P_w1_size" min="0.5" max="4" step="0.0175" value="1.905"></label><label>turbulence: how many layers<input type="range" data-u="P_w1_layers" min="1" max="6" step="0.025" value="4"></label><label>turbulence: how hard<input type="range" data-u="P_w1_amount" min="0" max="1.2" step="0.006" value="0.734"></label><label>twist: how hard, and which way<input type="range" data-u="P_w2_amount" min="-3" max="3" step="0.03" value="1.048"></label><label>gyroid: how fine<input type="range" data-u="P_a_scale" min="1" max="10" step="0.045" value="6"></label><label>gyroid: how thick its walls<input type="range" data-u="P_a_thickness" min="0.02" max="0.6" step="0.0029" value="0.158"></label><label>waves: how high<input type="range" data-u="P_b_height" min="0" max="1" step="0.005" value="0.275"></label><label>waves: how long the waves<input type="range" data-u="P_b_size" min="0.5" max="6" step="0.0275" value="2.372"></label><label>join: how soft the melt<input type="range" data-u="P_b_soft" min="0.05" max="1" step="0.0048" value="0.233"></label><label>polar: how close the rings are<input type="range" data-u="P_s_zoom" min="0.5" max="6" step="0.0275" value="3.491"></label><label>polar: how many times it goes round<input type="range" data-u="P_s_arms" min="1" max="12" step="0.055" value="8"></label><label>colour: where in the palette it starts<input type="range" data-u="P_shift" min="0" max="1" step="0.005" value="0.4"></label><label>colour: how much of the palette it uses<input type="range" data-u="P_spread" min="0.2" max="3" step="0.014" value="1.627"></label><label>colour: how much it glows<input type="range" data-u="P_glow" min="0" max="2" step="0.01" value="0.669"></label><label>finish: how bright<input type="range" data-u="P_exposure" min="0.4" max="2.5" step="0.0105" value="1.676"></label><label>finish: how much film grain<input type="range" data-u="P_grain" min="0" max="0.08" step="0.0004" value="0.023"></label><label>finish: how dark the corners<input type="range" data-u="P_vignette" min="0" max="1" step="0.005" value="0.252"></label><label>speed: how fast it all moves<input type="range" data-u="P_speed" min="0.1" max="2" step="0.0095" value="1.438"></label></div>
 </main>
 <script id="fs" type="x-shader/x-fragment">#version 300 es
 precision highp float;
@@ -16,11 +16,11 @@ uniform float iTime;
 uniform vec4 iMouse;
 uniform int iFrame;
 out vec4 _pinoOut;
-uniform float P_w0_cell;
-uniform float P_w1_scale;
+uniform float P_w0_scale;
+uniform float P_w0_amount;
+uniform float P_w1_size;
+uniform float P_w1_layers;
 uniform float P_w1_amount;
-uniform float P_w2_size;
-uniform float P_w2_layers;
 uniform float P_w2_amount;
 uniform float P_a_scale;
 uniform float P_a_thickness;
@@ -67,17 +67,17 @@ float smin(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k,
 vec3 pal(float x) { return vec3(0.5, 0.3, 0.2) + vec3(0.5, 0.35, 0.25) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.0, 0.1, 0.2) + P_shift + PAL_T * 0.04)); }
 
 vec3 warp0(vec3 p, float t) {
-  p = abs(mod(p + 1.5 * P_w0_cell, 2.0 * P_w0_cell) - P_w0_cell) - 0.5 * P_w0_cell;
+  vec3 q = p * P_w0_scale + t * 0.3; p += P_w0_amount * (vec3(noise(q), noise(q + 17.1), noise(q - 9.3)) - 0.5);
   return p;
 }
 
 vec3 warp1(vec3 p, float t) {
-  vec3 q = p * P_w1_scale + t * 0.3; p += P_w1_amount * (vec3(noise(q), noise(q + 17.1), noise(q - 9.3)) - 0.5);
+  float f = P_w1_size; for (int i = 0; i &lt; 6; i++) { if (float(i) &gt;= P_w1_layers) break; p += P_w1_amount * sin(p.zxy * f + t + float(i)) / f; p.xy = rot(0.7) * p.xy; f *= 1.7; }
   return p;
 }
 
 vec3 warp2(vec3 p, float t) {
-  float f = P_w2_size; for (int i = 0; i &lt; 6; i++) { if (float(i) &gt;= P_w2_layers) break; p += P_w2_amount * sin(p.zxy * f + t + float(i)) / f; p.xy = rot(0.7) * p.xy; f *= 1.7; }
+  p.xy = rot(p.z * P_w2_amount) * p.xy;
   return p;
 }
 
