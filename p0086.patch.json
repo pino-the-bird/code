@@ -1,0 +1,51 @@
+{
+  "space": {
+    "part": "polar",
+    "zoom": 3.287,
+    "arms": 7.181
+  },
+  "warps": [
+    {
+      "part": "repeat",
+      "cell": 1.65
+    },
+    {
+      "part": "melt",
+      "amount": 0.9,
+      "scale": 2.2
+    },
+    {
+      "part": "turbulence",
+      "amount": 0.7,
+      "layers": 3,
+      "size": 1.638
+    }
+  ],
+  "form": {
+    "part": "gyroid",
+    "scale": 5.5,
+    "thickness": 0.092
+  },
+  "with": {
+    "part": "waves",
+    "join": "melt",
+    "size": 2.2,
+    "height": 0.399,
+    "soft": 0.421
+  },
+  "colour": {
+    "palette": "ember",
+    "by": "depth",
+    "shift": 0.265,
+    "spread": 1.448,
+    "glow": 0.627
+  },
+  "finish": {
+    "tone": "filmic",
+    "exposure": 1.287,
+    "grain": 0.02,
+    "vignette": 0.404
+  },
+  "speed": 1.046,
+  "samples": 2
+}
