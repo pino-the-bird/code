@@ -1,29 +1,31 @@
-// Midnight Ticket Tunnel
+// Midnight Ticket Glow  deeper core
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0086.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_scale = 2.198;
-const float P_w0_amount = 0.948;
-const float P_w1_size = 1.905;
-const float P_w1_layers = 4.0;
-const float P_w1_amount = 0.734;
-const float P_w2_amount = 1.048;
+const float P_w0_scale = 2.5;
+const float P_w0_amount = 1.2;
+const float P_w1_scale = 1.8;
+const float P_w1_amount = 0.8;
+const float P_w2_size = 1.5;
+const float P_w2_layers = 3.0;
+const float P_w2_amount = 0.6;
+const float P_w3_amount = 1.5;
 const float P_a_scale = 6.0;
-const float P_a_thickness = 0.158;
-const float P_b_height = 0.275;
-const float P_b_size = 2.372;
-const float P_b_soft = 0.233;
-const float P_s_zoom = 3.491;
+const float P_a_thickness = 0.12;
+const float P_b_height = 0.45;
+const float P_b_size = 2.2;
+const float P_b_soft = 0.4;
+const float P_s_zoom = 3.5;
 const float P_s_arms = 8.0;
-const float P_shift = 0.4;
-const float P_spread = 1.627;
-const float P_glow = 0.669;
-const float P_exposure = 1.676;
-const float P_grain = 0.023;
-const float P_vignette = 0.252;
-const float P_speed = 1.438;
+const float P_shift = 0.7;
+const float P_spread = 2.0;
+const float P_glow = 0.8;
+const float P_exposure = 1.8;
+const float P_grain = 0.02;
+const float P_vignette = 0.3;
+const float P_speed = 1.2;
 
 float PAL_T = 0.0;
 
@@ -52,7 +54,7 @@ float fbm(vec3 p, float layers) {
 float smin(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0); return mix(b, a, h) - k * h * (1.0 - h); }
 
 
-vec3 pal(float x) { return vec3(0.5, 0.3, 0.2) + vec3(0.5, 0.35, 0.25) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.0, 0.1, 0.2) + P_shift + PAL_T * 0.04)); }
+vec3 pal(float x) { return vec3(0.55, 0.62, 0.7) + vec3(0.4, 0.35, 0.3) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.6, 0.65, 0.7) + P_shift + PAL_T * 0.04)); }
 
 vec3 warp0(vec3 p, float t) {
   vec3 q = p * P_w0_scale + t * 0.3; p += P_w0_amount * (vec3(noise(q), noise(q + 17.1), noise(q - 9.3)) - 0.5);
@@ -60,12 +62,17 @@ vec3 warp0(vec3 p, float t) {
 }
 
 vec3 warp1(vec3 p, float t) {
-  float f = P_w1_size; for (int i = 0; i < 6; i++) { if (float(i) >= P_w1_layers) break; p += P_w1_amount * sin(p.zxy * f + t + float(i)) / f; p.xy = rot(0.7) * p.xy; f *= 1.7; }
+  vec3 q = p * P_w1_scale + t * 0.3; p += P_w1_amount * (vec3(noise(q), noise(q + 17.1), noise(q - 9.3)) - 0.5);
   return p;
 }
 
 vec3 warp2(vec3 p, float t) {
-  p.xy = rot(p.z * P_w2_amount) * p.xy;
+  float f = P_w2_size; for (int i = 0; i < 6; i++) { if (float(i) >= P_w2_layers) break; p += P_w2_amount * sin(p.zxy * f + t + float(i)) / f; p.xy = rot(0.7) * p.xy; f *= 1.7; }
+  return p;
+}
+
+vec3 warp3(vec3 p, float t) {
+  p.xy = rot(p.z * P_w3_amount) * p.xy;
   return p;
 }
 
@@ -82,6 +89,7 @@ float field(vec3 p, float t) {
   p = warp0(p, t);
   p = warp1(p, t);
   p = warp2(p, t);
+  p = warp3(p, t);
   float a = formA(p);
   float b = formB(p);
   a = smin(a, b, P_b_soft);
