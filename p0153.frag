@@ -1,30 +1,25 @@
-// Flickering Train Ticket Loop
+// Warm Glitch Line Loop
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0153.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_scale = 2.0;
-const float P_w0_amount = 1.193;
-const float P_w1_size = 2.0;
-const float P_w1_layers = 3.815;
-const float P_w1_amount = 0.8;
-const float P_w2_amount = 1.0;
-const float P_w3_cell = 3.086;
-const float P_a_scale = 6.0;
-const float P_a_thickness = 0.098;
+const float P_w0_cell = 2.5;
+const float P_w1_speed = 0.3;
+const float P_a_size = 0.4;
 const float P_b_height = 0.3;
-const float P_b_size = 1.896;
-const float P_b_soft = 0.3;
-const float P_s_zoom = 2.09;
-const float P_s_arms = 2.117;
-const float P_shift = 0.602;
+const float P_b_size = 2.0;
+const float P_b_soft = 0.2;
+const float P_s_orbit = 0.05;
+const float P_s_distance = 4.382;
+const float P_s_steps = 69.487;
+const float P_shift = 0.4;
 const float P_spread = 1.5;
 const float P_glow = 0.8;
-const float P_exposure = 1.317;
+const float P_exposure = 1.2;
 const float P_grain = 0.02;
 const float P_vignette = 0.3;
-const float P_speed = 1.257;
+const float P_speed = 0.8;
 
 float PAL_T = 0.0;
 
@@ -56,27 +51,17 @@ float smin(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k,
 vec3 pal(float x) { return vec3(0.5, 0.3, 0.2) + vec3(0.5, 0.35, 0.25) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.0, 0.1, 0.2) + P_shift + PAL_T * 0.04)); }
 
 vec3 warp0(vec3 p, float t) {
-  vec3 q = p * P_w0_scale + t * 0.3; p += P_w0_amount * (vec3(noise(q), noise(q + 17.1), noise(q - 9.3)) - 0.5);
+  p = abs(mod(p + 1.5 * P_w0_cell, 2.0 * P_w0_cell) - P_w0_cell) - 0.5 * P_w0_cell;
   return p;
 }
 
 vec3 warp1(vec3 p, float t) {
-  float f = P_w1_size; for (int i = 0; i < 6; i++) { if (float(i) >= P_w1_layers) break; p += P_w1_amount * sin(p.zxy * f + t + float(i)) / f; p.xy = rot(0.7) * p.xy; f *= 1.7; }
-  return p;
-}
-
-vec3 warp2(vec3 p, float t) {
-  p.xy = rot(p.z * P_w2_amount) * p.xy;
-  return p;
-}
-
-vec3 warp3(vec3 p, float t) {
-  p = abs(mod(p + 1.5 * P_w3_cell, 2.0 * P_w3_cell) - P_w3_cell) - 0.5 * P_w3_cell;
+  p.xy = rot(t * P_w1_speed) * p.xy;
   return p;
 }
 
 float formA(vec3 p) {
-  vec3 q = p * P_a_scale; return (abs(dot(sin(q), cos(q.zxy))) - P_a_thickness) / P_a_scale;
+  return length(p) - P_a_size;
 }
 
 float formB(vec3 p) {
@@ -87,25 +72,48 @@ float field(vec3 p, float t) {
   vec3 q = p;
   p = warp0(p, t);
   p = warp1(p, t);
-  p = warp2(p, t);
-  p = warp3(p, t);
   float a = formA(p);
   float b = formB(p);
   a = smin(a, b, P_b_soft);
+  a = max(a, length(q) - 1.8);
   return a;
 }
 
 vec3 look(vec2 uv, float t) {
-  float r = max(length(uv), 1e-4);
-  // (tiled, so a form recurs all the way in and round: one form at the middle was missed by nearly every pixel)
-  // (and each tile the mirror of the next, so they meet: cut off at the edge of each, his fourth from the engine, p0029,
-  // went up with a hard line out to the right and a ring at every tile)
-  vec3 p = vec3(abs(mod(log(r) * P_s_zoom - t * 0.3 + 2.0, 4.0) - 2.0) - 1.0, abs(mod(atan(uv.y, uv.x) / 3.14159 * floor(P_s_arms) + 2.0, 4.0) - 2.0) - 1.0, 0.0) * 1.5;
-  float d = field(p, t);
-  float v = (d * 2.0);
-  vec3 col = pal(v) * smoothstep(0.02, -0.02, d);
-  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 4.0);
-  return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.15, r);
+  float a = iTime * P_s_orbit;
+  vec3 ro = vec3(sin(a) * P_s_distance, 0.6 * sin(a * 0.7), -cos(a) * P_s_distance);
+  vec3 fw = normalize(-ro);
+  vec3 rt = normalize(cross(vec3(0.0, 1.0, 0.0), fw));
+  vec3 up = cross(fw, rt);
+  vec3 rd = normalize(uv.x * rt + uv.y * up + 1.6 * fw);
+  float z = 0.0;
+  float near = 1e9;
+  float k = 0.0;
+  float hit = 0.0;
+  vec3 p = ro;
+  for (int i = 0; i < 128; i++) {
+    if (float(i) >= P_s_steps) break;
+    p = ro + rd * z;
+    float d = field(p, t);
+    near = min(near, d);
+    if (d < 0.0015 * (1.0 + z)) { hit = 1.0; break; }
+    z += d * 0.6;
+    k += 1.0;
+    if (z > 24.0) break;
+  }
+  vec3 bg = pal(uv.y * 0.25 + 0.6) * 0.07 + pal(0.25) * P_glow * 0.5 * exp(-max(near, 0.0) * 3.0);
+  if (hit < 0.5) return bg;
+  vec2 e = vec2(0.0015, 0.0);
+  vec3 n = normalize(vec3(field(p + e.xyy, t) - field(p - e.xyy, t), field(p + e.yxy, t) - field(p - e.yxy, t), field(p + e.yyx, t) - field(p - e.yyx, t)));
+  vec3 l = normalize(vec3(0.6, 0.8, -0.5));
+  float dif = max(dot(n, l), 0.0);
+  float rim = pow(1.0 - max(dot(n, -rd), 0.0), 3.0);
+  float occ = 1.0 - k / P_s_steps;
+  float v = (dot(n, l) * 0.6);
+  // (lit more kindly: the occlusion of a warped form, felt for in short steps, put most solids in the dark)
+  float spec = pow(max(dot(reflect(rd, n), l), 0.0), 24.0);
+  vec3 col = pal(v) * (0.2 + 0.8 * dif) * (0.6 + 0.4 * occ) + pal(v + 0.5) * 0.15 * (0.5 - 0.5 * dot(n, l)) + pal(v + 0.3) * rim * (0.25 + P_glow) + vec3(spec) * 0.5;
+  return mix(col, bg, 1.0 - exp(-0.004 * z * z));
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
