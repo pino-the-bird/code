@@ -1,25 +1,26 @@
-// Ghost Line Whisper Remix
+// Ghost Line Whisper  Teaser Loop
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0134.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 2.5;
+const float P_w0_cell = 2.2;
 const float P_w1_amount = 0.4;
 const float P_w1_size = 2.0;
-const float P_w2_speed = 0.5;
-const float P_a_height = 0.3;
-const float P_a_size = 3.0;
-const float P_b_scale = 5.0;
-const float P_b_thickness = 0.08;
-const float P_s_zoom = 2.0;
-const float P_shift = 0.3;
-const float P_spread = 1.2;
+const float P_w2_speed = 0.3;
+const float P_a_size = 0.6;
+const float P_b_height = 0.3;
+const float P_b_size = 1.2;
+const float P_s_distance = 3.535;
+const float P_s_steps = 42.964;
+const float P_s_density = 1.724;
+const float P_shift = 0.2;
+const float P_spread = 1.5;
 const float P_glow = 0.8;
 const float P_exposure = 1.2;
 const float P_grain = 0.02;
 const float P_vignette = 0.3;
-const float P_speed = 0.6;
+const float P_speed = 0.8;
 
 float PAL_T = 0.0;
 
@@ -66,11 +67,11 @@ vec3 warp2(vec3 p, float t) {
 }
 
 float formA(vec3 p) {
-  return p.y + P_a_height * sin(p.x * P_a_size + sin(p.z * P_a_size * 0.7)) * cos(p.z * P_a_size * 0.5);
+  return length(p) - P_a_size;
 }
 
 float formB(vec3 p) {
-  vec3 q = p * P_b_scale; return (abs(dot(sin(q), cos(q.zxy))) - P_b_thickness) / P_b_scale;
+  return p.y + P_b_height * sin(p.x * P_b_size + sin(p.z * P_b_size * 0.7)) * cos(p.z * P_b_size * 0.5);
 }
 
 float field(vec3 p, float t) {
@@ -81,16 +82,31 @@ float field(vec3 p, float t) {
   float a = formA(p);
   float b = formB(p);
   a = min(a, b);
+  a = max(a, length(q) - 1.6);
   return a;
 }
 
 vec3 look(vec2 uv, float t) {
-  vec3 p = vec3(uv * P_s_zoom, 0.0);
-  float d = field(p, t);
-  float v = (d * 2.0);
-  vec3 col = pal(v) * smoothstep(0.012 * P_s_zoom, -0.012 * P_s_zoom, d);
-  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 5.0 / P_s_zoom);
-  return col + pal(v + 0.5) * 0.04;
+  vec3 ro = vec3(0.0, 0.0, -P_s_distance);
+  vec3 rd = normalize(vec3(uv, 1.4));
+  // (it turns slowly whatever else it does: a cloud of a gyroid with a twist in it held still, and every shader moves)
+  ro.xz = rot(t * 0.25) * ro.xz;
+  rd.xz = rot(t * 0.25) * rd.xz;
+  vec3 col = vec3(0.0);
+  float z = 0.0;
+  for (int i = 0; i < 96; i++) {
+    if (float(i) >= P_s_steps) break;
+    vec3 p = ro + rd * z;
+    float d = field(p, t);
+    float s = 0.006 + abs(d) * 0.45;
+    float v = (z * 0.25);
+    col += pal(v) * P_s_density / s;
+    z += s;
+  }
+  // (squared, so the light gathers in bright cores with dark between, the way glow through a volume looks: summed flat
+  // it came out a white wash)
+  col *= 0.0012 * (0.35 + 0.65 * P_glow) * 36.0 / P_s_steps;
+  return col * col * 1.6;
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
