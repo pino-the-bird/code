@@ -1,24 +1,23 @@
-// Ghost Line Whisper  thin pastel sweep
+// Ghost Line Whisper  thin pulse
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0100.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_scale = 1.214;
-const float P_w0_amount = 0.565;
-const float P_w1_cell = 3.022;
-const float P_w2_amount = 0.426;
-const float P_w2_size = 1.487;
-const float P_a_scale = 1.534;
-const float P_a_edge = 0.031;
-const float P_s_zoom = 1.5;
-const float P_shift = 0.308;
-const float P_spread = 1.468;
-const float P_glow = 0.8;
+const float P_w0_cell = 0.5;
+const float P_w1_speed = 0.244;
+const float P_w2_amount = 0.2;
+const float P_w2_size = 1.197;
+const float P_a_scale = 1.678;
+const float P_a_edge = 0.02;
+const float P_s_zoom = 3.039;
+const float P_shift = 0.3;
+const float P_spread = 1.724;
+const float P_glow = 0.216;
 const float P_exposure = 1.2;
-const float P_grain = 0.02;
-const float P_vignette = 0.242;
-const float P_speed = 0.8;
+const float P_grain = 0.011;
+const float P_vignette = 0.3;
+const float P_speed = 0.572;
 
 float PAL_T = 0.0;
 
@@ -50,12 +49,12 @@ float smin(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k,
 vec3 pal(float x) { return vec3(0.5, 0.3, 0.2) + vec3(0.5, 0.35, 0.25) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.0, 0.1, 0.2) + P_shift + PAL_T * 0.04)); }
 
 vec3 warp0(vec3 p, float t) {
-  vec3 q = p * P_w0_scale + t * 0.3; p += P_w0_amount * (vec3(noise(q), noise(q + 17.1), noise(q - 9.3)) - 0.5);
+  p = abs(mod(p + 1.5 * P_w0_cell, 2.0 * P_w0_cell) - P_w0_cell) - 0.5 * P_w0_cell;
   return p;
 }
 
 vec3 warp1(vec3 p, float t) {
-  p = abs(mod(p + 1.5 * P_w1_cell, 2.0 * P_w1_cell) - P_w1_cell) - 0.5 * P_w1_cell;
+  p.xy = rot(t * P_w1_speed) * p.xy;
   return p;
 }
 
