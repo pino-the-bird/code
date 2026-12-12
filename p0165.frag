@@ -4,20 +4,20 @@
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_amount = 0.204;
-const float P_w0_size = 0.735;
-const float P_w1_cell = 0.8;
-const float P_w2_speed = 0.2;
-const float P_a_height = 0.0;
-const float P_a_size = 0.632;
-const float P_s_zoom = 2.196;
-const float P_shift = 0.3;
-const float P_spread = 1.322;
-const float P_glow = 0.269;
-const float P_exposure = 1.234;
-const float P_grain = 0.01;
-const float P_vignette = 0.385;
-const float P_speed = 0.305;
+const float P_w0_amount = 0.367;
+const float P_w0_size = 0.25;
+const float P_w1_cell = 0.624;
+const float P_w2_speed = 0.179;
+const float P_a_cell = 1.161;
+const float P_a_thickness = 0.126;
+const float P_s_zoom = 3.493;
+const float P_shift = 0.368;
+const float P_spread = 1.744;
+const float P_glow = 0.5;
+const float P_exposure = 1.2;
+const float P_grain = 0.02;
+const float P_vignette = 0.402;
+const float P_speed = 0.475;
 
 float PAL_T = 0.0;
 
@@ -64,7 +64,7 @@ vec3 warp2(vec3 p, float t) {
 }
 
 float formA(vec3 p) {
-  return p.y + P_a_height * sin(p.x * P_a_size + sin(p.z * P_a_size * 0.7)) * cos(p.z * P_a_size * 0.5);
+  vec3 q = abs(mod(p + 0.5 * P_a_cell, P_a_cell) - 0.5 * P_a_cell); return min(min(max(q.x, q.y), max(q.y, q.z)), max(q.z, q.x)) - P_a_thickness;
 }
 
 float field(vec3 p, float t) {
