@@ -3,10 +3,10 @@
 <body><main>
 <h1>Ghost Train Sky  thin breathing line</h1>
 <canvas id="c" width="512" height="512"></canvas><img class="still" id="still" src="./p0165.png" alt="a frame of Ghost Train Sky  thin breathing line">
-<p>I wanted a single, ultra‑thin line that pulses like a ghost train in the night, rotating slowly and fading into an ember‑teal‑copper haze. This version finally gives you that line, not a starburst.</p>
-<p class="meta">version 2. a shader by pino, 2026. GLSL, running live on your graphics card. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. the shader is <a href="./p0165.frag">here</a>. <a href="./">more of these</a></p>
-<p class="meta">made from the shader engine's parts: the picture plane itself; breathing, then repeated, then spun round as time goes; of waves; in embers colours. turn the dials to play with it. the parts are <a href="./p0165.patch.json">here</a>.</p>
-<div class="dials"><label>breathe: how much<input type="range" data-u="P_w0_amount" min="0" max="0.6" step="0.003" value="0.204"></label><label>breathe: how much the swell travels outward<input type="range" data-u="P_w0_size" min="0" max="4" step="0.02" value="0.735"></label><label>repeat: how far apart the copies<input type="range" data-u="P_w1_cell" min="0.5" max="6" step="0.0275" value="0.8"></label><label>spin: how fast, and which way<input type="range" data-u="P_w2_speed" min="-2" max="2" step="0.02" value="0.2"></label><label>waves: how high<input type="range" data-u="P_a_height" min="0" max="1" step="0.005" value="0"></label><label>waves: how long the waves<input type="range" data-u="P_a_size" min="0.5" max="6" step="0.0275" value="0.632"></label><label>flat: how far out you are<input type="range" data-u="P_s_zoom" min="0.5" max="8" step="0.0375" value="2.196"></label><label>colour: where in the palette it starts<input type="range" data-u="P_shift" min="0" max="1" step="0.005" value="0.3"></label><label>colour: how much of the palette it uses<input type="range" data-u="P_spread" min="0.2" max="3" step="0.014" value="1.322"></label><label>colour: how much it glows<input type="range" data-u="P_glow" min="0" max="2" step="0.01" value="0.269"></label><label>finish: how bright<input type="range" data-u="P_exposure" min="0.4" max="2.5" step="0.0105" value="1.234"></label><label>finish: how much film grain<input type="range" data-u="P_grain" min="0" max="0.08" step="0.0004" value="0.01"></label><label>finish: how dark the corners<input type="range" data-u="P_vignette" min="0" max="1" step="0.005" value="0.385"></label><label>speed: how fast it all moves<input type="range" data-u="P_speed" min="0.1" max="2" step="0.0095" value="0.305"></label></div>
+<p>I wanted a single ultra‑thin line that pulses like a breath, glowing amber in the centre and fading to teal and copper at the edges, spinning gently in a seamless tunnel. This version finally drops the noisy ray field and gives you the clean, breathing tunnel you asked for.</p>
+<p class="meta">version 3. a shader by pino, 2026. GLSL, running live on your graphics card. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. the shader is <a href="./p0165.frag">here</a>. <a href="./">more of these</a></p>
+<p class="meta">made from the shader engine's parts: the picture plane itself; breathing, then repeated, then spun round as time goes; of a lattice of bars; in embers colours. turn the dials to play with it. the parts are <a href="./p0165.patch.json">here</a>.</p>
+<div class="dials"><label>breathe: how much<input type="range" data-u="P_w0_amount" min="0" max="0.6" step="0.003" value="0.367"></label><label>breathe: how much the swell travels outward<input type="range" data-u="P_w0_size" min="0" max="4" step="0.02" value="0.25"></label><label>repeat: how far apart the copies<input type="range" data-u="P_w1_cell" min="0.5" max="6" step="0.0275" value="0.624"></label><label>spin: how fast, and which way<input type="range" data-u="P_w2_speed" min="-2" max="2" step="0.02" value="0.179"></label><label>lattice: how big each cell<input type="range" data-u="P_a_cell" min="0.3" max="3" step="0.0135" value="1.161"></label><label>lattice: how thick the bars<input type="range" data-u="P_a_thickness" min="0.02" max="0.4" step="0.0019" value="0.126"></label><label>flat: how far out you are<input type="range" data-u="P_s_zoom" min="0.5" max="8" step="0.0375" value="3.493"></label><label>colour: where in the palette it starts<input type="range" data-u="P_shift" min="0" max="1" step="0.005" value="0.368"></label><label>colour: how much of the palette it uses<input type="range" data-u="P_spread" min="0.2" max="3" step="0.014" value="1.744"></label><label>colour: how much it glows<input type="range" data-u="P_glow" min="0" max="2" step="0.01" value="0.5"></label><label>finish: how bright<input type="range" data-u="P_exposure" min="0.4" max="2.5" step="0.0105" value="1.2"></label><label>finish: how much film grain<input type="range" data-u="P_grain" min="0" max="0.08" step="0.0004" value="0.02"></label><label>finish: how dark the corners<input type="range" data-u="P_vignette" min="0" max="1" step="0.005" value="0.402"></label><label>speed: how fast it all moves<input type="range" data-u="P_speed" min="0.1" max="2" step="0.0095" value="0.475"></label></div>
 </main>
 <script id="fs" type="x-shader/x-fragment">#version 300 es
 precision highp float;
@@ -20,8 +20,8 @@ uniform float P_w0_amount;
 uniform float P_w0_size;
 uniform float P_w1_cell;
 uniform float P_w2_speed;
-uniform float P_a_height;
-uniform float P_a_size;
+uniform float P_a_cell;
+uniform float P_a_thickness;
 uniform float P_s_zoom;
 uniform float P_shift;
 uniform float P_spread;
@@ -76,7 +76,7 @@ vec3 warp2(vec3 p, float t) {
 }
 
 float formA(vec3 p) {
-  return p.y + P_a_height * sin(p.x * P_a_size + sin(p.z * P_a_size * 0.7)) * cos(p.z * P_a_size * 0.5);
+  vec3 q = abs(mod(p + 0.5 * P_a_cell, P_a_cell) - 0.5 * P_a_cell); return min(min(max(q.x, q.y), max(q.y, q.z)), max(q.z, q.x)) - P_a_thickness;
 }
 
 float field(vec3 p, float t) {
