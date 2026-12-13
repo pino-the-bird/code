@@ -1,23 +1,23 @@
-// Ghost Line Whisper  Pulse Tile
+// Ghost Line Whisper  thin pulse
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0100.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 0.8;
-const float P_w1_speed = 1.085;
-const float P_w2_amount = 0.396;
-const float P_w2_size = 1.863;
-const float P_a_scale = 2.328;
-const float P_a_edge = 0.06;
-const float P_s_zoom = 2.391;
-const float P_shift = 0.545;
-const float P_spread = 2.0;
-const float P_glow = 0.101;
-const float P_exposure = 1.4;
+const float P_w0_cell = 0.78;
+const float P_w1_speed = 0.3;
+const float P_w2_amount = 0.45;
+const float P_w2_size = 2.0;
+const float P_a_scale = 2.3;
+const float P_a_edge = 0.02;
+const float P_s_zoom = 1.309;
+const float P_shift = 0.2;
+const float P_spread = 1.5;
+const float P_glow = 0.8;
+const float P_exposure = 1.2;
 const float P_grain = 0.02;
 const float P_vignette = 0.3;
-const float P_speed = 1.2;
+const float P_speed = 1.0;
 
 float PAL_T = 0.0;
 
@@ -77,12 +77,19 @@ float field(vec3 p, float t) {
 }
 
 vec3 look(vec2 uv, float t) {
-  vec3 p = vec3(uv * P_s_zoom, 0.0);
+  float r = max(length(uv), 1e-3);
+  // (the walls repeat along its length and come towards you, so a form recurs down the tube)
+  // (the walls are a real cylinder round you, so they meet themselves all the way round: an angle cut into tiles left a
+  // hard edge at every tile)
+  // (and along it each length the mirror of the next, so they meet too: cut off, a ring stood across the tube where one
+  // length ended. what is in both still comes towards you)
+  float a = atan(uv.y, uv.x);
+  vec3 p = vec3(cos(a), sin(a), abs(mod(1.0 / r + t + 2.5, 5.0) - 2.5) - 1.25) * P_s_zoom;
   float d = field(p, t);
-  float v = (d + t * 0.1);
-  vec3 col = pal(v) * smoothstep(0.012 * P_s_zoom, -0.012 * P_s_zoom, d);
-  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 5.0 / P_s_zoom);
-  return col + pal(v + 0.5) * 0.04;
+  float v = (length(uv) * 0.6);
+  vec3 col = pal(v) * smoothstep(0.03, -0.03, d);
+  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 4.0);
+  return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.5, r);
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
