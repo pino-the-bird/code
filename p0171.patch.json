@@ -1,0 +1,41 @@
+{
+  "space": {
+    "part": "flat",
+    "zoom": 2.3
+  },
+  "warps": [
+    {
+      "part": "repeat",
+      "cell": 0.8
+    },
+    {
+      "part": "spin",
+      "speed": 0.2
+    },
+    {
+      "part": "breathe",
+      "amount": 0.2,
+      "size": 1
+    }
+  ],
+  "form": {
+    "part": "lattice",
+    "cell": 0.3,
+    "thickness": 0.02
+  },
+  "colour": {
+    "palette": "ember",
+    "by": "depth",
+    "shift": 0.4,
+    "spread": 1.5,
+    "glow": 0.8
+  },
+  "finish": {
+    "tone": "filmic",
+    "exposure": 1.2,
+    "grain": 0.02,
+    "vignette": 0.3
+  },
+  "speed": 0.5,
+  "samples": 2
+}
