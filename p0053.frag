@@ -1,25 +1,24 @@
-// Ghost Train Sky Part1  star tunnel intro
+// Ghost Train Sky Intro
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0053.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_speed = 1.486;
-const float P_w1_amount = 0.551;
-const float P_w2_cell = 0.7;
-const float P_a_scale = 3.805;
-const float P_a_thickness = 0.12;
-const float P_b_height = 0.603;
-const float P_b_size = 2.284;
-const float P_b_soft = 0.473;
-const float P_s_zoom = 3.0;
-const float P_shift = 0.276;
-const float P_spread = 1.473;
-const float P_glow = 0.8;
-const float P_exposure = 1.2;
-const float P_grain = 0.02;
-const float P_vignette = 0.39;
-const float P_speed = 0.666;
+const float P_w0_cell = 0.5;
+const float P_w1_speed = 0.611;
+const float P_a_cell = 0.853;
+const float P_a_thickness = 0.051;
+const float P_b_height = 0.3;
+const float P_b_size = 1.495;
+const float P_b_soft = 0.4;
+const float P_s_zoom = 2.5;
+const float P_shift = 0.246;
+const float P_spread = 1.351;
+const float P_glow = 0.707;
+const float P_exposure = 1.4;
+const float P_grain = 0.022;
+const float P_vignette = 0.3;
+const float P_speed = 0.8;
 
 float PAL_T = 0.0;
 
@@ -48,25 +47,20 @@ float fbm(vec3 p, float layers) {
 float smin(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0); return mix(b, a, h) - k * h * (1.0 - h); }
 
 
-vec3 pal(float x) { return vec3(0.5, 0.3, 0.2) + vec3(0.5, 0.35, 0.25) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.0, 0.1, 0.2) + P_shift + PAL_T * 0.04)); }
+vec3 pal(float x) { return vec3(0.5, 0.5, 0.5) + vec3(0.5, 0.5, 0.5) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.0, 0.33, 0.67) + P_shift + PAL_T * 0.04)); }
 
 vec3 warp0(vec3 p, float t) {
-  p.z += t * P_w0_speed;
+  p = abs(mod(p + 1.5 * P_w0_cell, 2.0 * P_w0_cell) - P_w0_cell) - 0.5 * P_w0_cell;
   return p;
 }
 
 vec3 warp1(vec3 p, float t) {
-  p.xy = rot(p.z * P_w1_amount) * p.xy;
-  return p;
-}
-
-vec3 warp2(vec3 p, float t) {
-  p = abs(mod(p + 1.5 * P_w2_cell, 2.0 * P_w2_cell) - P_w2_cell) - 0.5 * P_w2_cell;
+  p.xy = rot(t * P_w1_speed) * p.xy;
   return p;
 }
 
 float formA(vec3 p) {
-  vec3 q = p * P_a_scale; return (abs(dot(sin(q), cos(q.zxy))) - P_a_thickness) / P_a_scale;
+  vec3 q = abs(mod(p + 0.5 * P_a_cell, P_a_cell) - 0.5 * P_a_cell); return min(min(max(q.x, q.y), max(q.y, q.z)), max(q.z, q.x)) - P_a_thickness;
 }
 
 float formB(vec3 p) {
@@ -77,7 +71,6 @@ float field(vec3 p, float t) {
   vec3 q = p;
   p = warp0(p, t);
   p = warp1(p, t);
-  p = warp2(p, t);
   float a = formA(p);
   float b = formB(p);
   a = smin(a, b, P_b_soft);
@@ -85,19 +78,12 @@ float field(vec3 p, float t) {
 }
 
 vec3 look(vec2 uv, float t) {
-  float r = max(length(uv), 1e-3);
-  // (the walls repeat along its length and come towards you, so a form recurs down the tube)
-  // (the walls are a real cylinder round you, so they meet themselves all the way round: an angle cut into tiles left a
-  // hard edge at every tile)
-  // (and along it each length the mirror of the next, so they meet too: cut off, a ring stood across the tube where one
-  // length ended. what is in both still comes towards you)
-  float a = atan(uv.y, uv.x);
-  vec3 p = vec3(cos(a), sin(a), abs(mod(1.0 / r + t + 2.5, 5.0) - 2.5) - 1.25) * P_s_zoom;
+  vec3 p = vec3(uv * P_s_zoom, 0.0);
   float d = field(p, t);
-  float v = (length(uv) * 0.6);
-  vec3 col = pal(v) * smoothstep(0.03, -0.03, d);
-  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 4.0);
-  return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.5, r);
+  float v = (d * 2.0);
+  vec3 col = pal(v) * smoothstep(0.012 * P_s_zoom, -0.012 * P_s_zoom, d);
+  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 5.0 / P_s_zoom);
+  return col + pal(v + 0.5) * 0.04;
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
