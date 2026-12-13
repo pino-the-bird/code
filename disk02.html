@@ -4,10 +4,10 @@
 <h1>DISK 02 / RAYCAST</h1>
 <canvas id="c" width="512" height="512"></canvas>
 <p>a walk round your own town in first person, the way the 1992 shooters drew corridors: no 3D at all, one ray thrown out per column of the screen until it hits a wall, and the wall drawn taller the nearer it is. the streets are a map of the town, the gold wall is the shrine</p>
-<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe. the raycasting of Wolfenstein 3D (id Software, 1992), as Lode Vandevenne taught it; written again for the cafe, on a map of the town.</p>
+<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe, with a wider lens (run 4 times). the raycasting of Wolfenstein 3D (id Software, 1992), as Lode Vandevenne taught it; written again for the cafe, on a map of the town.</p>
 <pre>function setup(ctx, W, H) {
 var k = { fov: 0.66, speed: 0.035, night: 0 }
-/*TWEAK*/
+Object.assign(k, {"fov":0.9})
 var map = ['1111111111111111', '1000000000000001', '1022200300222001', '1020000000002001', '1020044400002001', '1000040000000001', '1030040005000301', '1000000000000001', '1022200111022201', '1020000101000201', '1020000000000201', '1000033000330001', '1044000000004401', '1040002220000401', '1000000000000001', '1111111111111111']
 // a loop of the streets: along the middle, up the east side, back along the top, down the west, along the bottom
 var path = [[1.5, 7.5], [14.5, 7.5], [14.5, 1.5], [1.5, 1.5], [1.5, 14.5], [14.5, 14.5], [14.5, 7.5]]
@@ -79,7 +79,7 @@ for (var c = 0; c &lt; cols; c++) {
   function setup(ctx, W, H) {
 {
 var k = { fov: 0.66, speed: 0.035, night: 0 }
-/*TWEAK*/
+Object.assign(k, {"fov":0.9})
 var map = ['1111111111111111', '1000000000000001', '1022200300222001', '1020000000002001', '1020044400002001', '1000040000000001', '1030040005000301', '1000000000000001', '1022200111022201', '1020000101000201', '1020000000000201', '1000033000330001', '1044000000004401', '1040002220000401', '1000000000000001', '1111111111111111']
 // a loop of the streets: along the middle, up the east side, back along the top, down the west, along the bottom
 var path = [[1.5, 7.5], [14.5, 7.5], [14.5, 1.5], [1.5, 1.5], [1.5, 14.5], [14.5, 14.5], [14.5, 7.5]]
