@@ -1,25 +1,25 @@
-// Thin Pulse Line Loop
+// Ghost Train Sky  thin breathing line
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0171.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 0.775;
-const float P_w1_speed = 0.168;
-const float P_w2_speed = -0.106;
-const float P_a_height = 0.038;
-const float P_a_size = 1.402;
-const float P_b_cell = 0.346;
-const float P_b_thickness = 0.037;
-const float P_b_soft = 0.212;
-const float P_s_zoom = 2.838;
-const float P_shift = 0.269;
-const float P_spread = 2.282;
-const float P_glow = 0.714;
+const float P_w0_cell = 0.8;
+const float P_w1_speed = 0.05;
+const float P_a_cell = 0.3;
+const float P_a_thickness = 0.02;
+const float P_b_height = 0.01;
+const float P_b_size = 0.5;
+const float P_b_soft = 0.2;
+const float P_s_slices = 5.292;
+const float P_s_zoom = 1.688;
+const float P_shift = 0.0;
+const float P_spread = 2.0;
+const float P_glow = 0.5;
 const float P_exposure = 1.2;
 const float P_grain = 0.02;
-const float P_vignette = 0.288;
-const float P_speed = 0.627;
+const float P_vignette = 0.0;
+const float P_speed = 0.2;
 
 float PAL_T = 0.0;
 
@@ -56,28 +56,22 @@ vec3 warp0(vec3 p, float t) {
 }
 
 vec3 warp1(vec3 p, float t) {
-  p.z += t * P_w1_speed;
-  return p;
-}
-
-vec3 warp2(vec3 p, float t) {
-  p.xy = rot(t * P_w2_speed) * p.xy;
+  p.xy = rot(t * P_w1_speed) * p.xy;
   return p;
 }
 
 float formA(vec3 p) {
-  return p.y + P_a_height * sin(p.x * P_a_size + sin(p.z * P_a_size * 0.7)) * cos(p.z * P_a_size * 0.5);
+  vec3 q = abs(mod(p + 0.5 * P_a_cell, P_a_cell) - 0.5 * P_a_cell); return min(min(max(q.x, q.y), max(q.y, q.z)), max(q.z, q.x)) - P_a_thickness;
 }
 
 float formB(vec3 p) {
-  vec3 q = abs(mod(p + 0.5 * P_b_cell, P_b_cell) - 0.5 * P_b_cell); return min(min(max(q.x, q.y), max(q.y, q.z)), max(q.z, q.x)) - P_b_thickness;
+  return p.y + P_b_height * sin(p.x * P_b_size + sin(p.z * P_b_size * 0.7)) * cos(p.z * P_b_size * 0.5);
 }
 
 float field(vec3 p, float t) {
   vec3 q = p;
   p = warp0(p, t);
   p = warp1(p, t);
-  p = warp2(p, t);
   float a = formA(p);
   float b = formB(p);
   a = smin(a, b, P_b_soft);
@@ -85,7 +79,10 @@ float field(vec3 p, float t) {
 }
 
 vec3 look(vec2 uv, float t) {
-  vec3 p = vec3(uv * P_s_zoom, 0.0);
+  float n = 6.28318 / floor(P_s_slices);
+  float a = abs(mod(atan(uv.y, uv.x), n) - 0.5 * n);
+  vec2 q = vec2(cos(a), sin(a)) * length(uv);
+  vec3 p = vec3(q * P_s_zoom, 0.0);
   float d = field(p, t);
   float v = (length(uv) * 0.6);
   vec3 col = pal(v) * smoothstep(0.012 * P_s_zoom, -0.012 * P_s_zoom, d);
