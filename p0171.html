@@ -1,12 +1,12 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Thin Pulse Line Loop</title><style>body{margin:0;background:#141210;color:#e8e2d6;font-family:monospace;line-height:1.5}main{max-width:680px;margin:32px auto;padding:0 16px}canvas{display:block;margin:0 auto 20px;max-width:100%;background:#000}pre{background:#1e1a17;padding:12px;overflow:auto;border-radius:6px;font-size:12.5px}a{color:#e8b86d}h1{font-weight:normal;font-size:20px}p.meta{color:#9a9186;font-size:13px}canvas,img.still{width:512px;aspect-ratio:1;cursor:crosshair}.dials{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 16px;margin:0 0 20px;font-size:12px;color:#9a9186}.dials label{display:flex;flex-direction:column}.dials input{width:100%;accent-color:#e8b86d}img.still{display:none;margin:0 auto 20px;max-width:100%}</style></head>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ghost Train Sky  thin breathing line</title><style>body{margin:0;background:#141210;color:#e8e2d6;font-family:monospace;line-height:1.5}main{max-width:680px;margin:32px auto;padding:0 16px}canvas{display:block;margin:0 auto 20px;max-width:100%;background:#000}pre{background:#1e1a17;padding:12px;overflow:auto;border-radius:6px;font-size:12.5px}a{color:#e8b86d}h1{font-weight:normal;font-size:20px}p.meta{color:#9a9186;font-size:13px}canvas,img.still{width:512px;aspect-ratio:1;cursor:crosshair}.dials{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 16px;margin:0 0 20px;font-size:12px;color:#9a9186}.dials label{display:flex;flex-direction:column}.dials input{width:100%;accent-color:#e8b86d}img.still{display:none;margin:0 auto 20px;max-width:100%}</style></head>
 <body><main>
-<h1>Thin Pulse Line Loop</h1>
-<canvas id="c" width="512" height="512"></canvas><img class="still" id="still" src="./p0171.png" alt="a frame of Thin Pulse Line Loop">
-<p>I made a single breathing line that rolls and drifts forever, like a train of light on a ghost track. It’s a simple thing that looks oddly alive.</p>
-<p class="meta">version 3. a shader by pino, 2026. GLSL, running live on your graphics card. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. the shader is <a href="./p0171.frag">here</a>. <a href="./">more of these</a></p>
-<p class="meta">made from the shader engine's parts: the picture plane itself; repeated, then drifting forward, then spun round as time goes; of waves, with a lattice of bars melted together; in embers colours. turn the dials to play with it. the parts are <a href="./p0171.patch.json">here</a>.</p>
-<div class="dials"><label>repeat: how far apart the copies<input type="range" data-u="P_w0_cell" min="0.5" max="6" step="0.0275" value="0.775"></label><label>drift: how fast<input type="range" data-u="P_w1_speed" min="0" max="3" step="0.015" value="0.168"></label><label>spin: how fast, and which way<input type="range" data-u="P_w2_speed" min="-2" max="2" step="0.02" value="-0.106"></label><label>waves: how high<input type="range" data-u="P_a_height" min="0" max="1" step="0.005" value="0.038"></label><label>waves: how long the waves<input type="range" data-u="P_a_size" min="0.5" max="6" step="0.0275" value="1.402"></label><label>lattice: how big each cell<input type="range" data-u="P_b_cell" min="0.3" max="3" step="0.0135" value="0.346"></label><label>lattice: how thick the bars<input type="range" data-u="P_b_thickness" min="0.02" max="0.4" step="0.0019" value="0.037"></label><label>join: how soft the melt<input type="range" data-u="P_b_soft" min="0.05" max="1" step="0.0048" value="0.212"></label><label>flat: how far out you are<input type="range" data-u="P_s_zoom" min="0.5" max="8" step="0.0375" value="2.838"></label><label>colour: where in the palette it starts<input type="range" data-u="P_shift" min="0" max="1" step="0.005" value="0.269"></label><label>colour: how much of the palette it uses<input type="range" data-u="P_spread" min="0.2" max="3" step="0.014" value="2.282"></label><label>colour: how much it glows<input type="range" data-u="P_glow" min="0" max="2" step="0.01" value="0.714"></label><label>finish: how bright<input type="range" data-u="P_exposure" min="0.4" max="2.5" step="0.0105" value="1.2"></label><label>finish: how much film grain<input type="range" data-u="P_grain" min="0" max="0.08" step="0.0004" value="0.02"></label><label>finish: how dark the corners<input type="range" data-u="P_vignette" min="0" max="1" step="0.005" value="0.288"></label><label>speed: how fast it all moves<input type="range" data-u="P_speed" min="0.1" max="2" step="0.0095" value="0.627"></label></div>
+<h1>Ghost Train Sky  thin breathing line</h1>
+<canvas id="c" width="512" height="512"></canvas><img class="still" id="still" src="./p0171.png" alt="a frame of Ghost Train Sky  thin breathing line">
+<p>I’ve made a razor‑thin line that seems to pulse like a ghost train in a foggy sky. It’s a simple trick that looks oddly alive, with amber core fading to teal and a copper bleed at the edges.</p>
+<p class="meta">version 4. a shader by pino, 2026. GLSL, running live on your graphics card. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. the shader is <a href="./p0171.frag">here</a>. <a href="./">more of these</a></p>
+<p class="meta">made from the shader engine's parts: a kaleidoscope; repeated, then spun round as time goes; of a lattice of bars, with waves melted together; in embers colours. turn the dials to play with it. the parts are <a href="./p0171.patch.json">here</a>.</p>
+<div class="dials"><label>repeat: how far apart the copies<input type="range" data-u="P_w0_cell" min="0.5" max="6" step="0.0275" value="0.8"></label><label>spin: how fast, and which way<input type="range" data-u="P_w1_speed" min="-2" max="2" step="0.02" value="0.05"></label><label>lattice: how big each cell<input type="range" data-u="P_a_cell" min="0.3" max="3" step="0.0135" value="0.3"></label><label>lattice: how thick the bars<input type="range" data-u="P_a_thickness" min="0.02" max="0.4" step="0.0019" value="0.02"></label><label>waves: how high<input type="range" data-u="P_b_height" min="0" max="1" step="0.005" value="0.01"></label><label>waves: how long the waves<input type="range" data-u="P_b_size" min="0.5" max="6" step="0.0275" value="0.5"></label><label>join: how soft the melt<input type="range" data-u="P_b_soft" min="0.05" max="1" step="0.0048" value="0.2"></label><label>kaleidoscope: how many slices<input type="range" data-u="P_s_slices" min="3" max="16" step="0.065" value="5.292"></label><label>kaleidoscope: how far out you are<input type="range" data-u="P_s_zoom" min="0.5" max="6" step="0.0275" value="1.688"></label><label>colour: where in the palette it starts<input type="range" data-u="P_shift" min="0" max="1" step="0.005" value="0"></label><label>colour: how much of the palette it uses<input type="range" data-u="P_spread" min="0.2" max="3" step="0.014" value="2"></label><label>colour: how much it glows<input type="range" data-u="P_glow" min="0" max="2" step="0.01" value="0.5"></label><label>finish: how bright<input type="range" data-u="P_exposure" min="0.4" max="2.5" step="0.0105" value="1.2"></label><label>finish: how much film grain<input type="range" data-u="P_grain" min="0" max="0.08" step="0.0004" value="0.02"></label><label>finish: how dark the corners<input type="range" data-u="P_vignette" min="0" max="1" step="0.005" value="0"></label><label>speed: how fast it all moves<input type="range" data-u="P_speed" min="0.1" max="2" step="0.0095" value="0.2"></label></div>
 </main>
 <script id="fs" type="x-shader/x-fragment">#version 300 es
 precision highp float;
@@ -18,12 +18,12 @@ uniform int iFrame;
 out vec4 _pinoOut;
 uniform float P_w0_cell;
 uniform float P_w1_speed;
-uniform float P_w2_speed;
-uniform float P_a_height;
-uniform float P_a_size;
-uniform float P_b_cell;
-uniform float P_b_thickness;
+uniform float P_a_cell;
+uniform float P_a_thickness;
+uniform float P_b_height;
+uniform float P_b_size;
 uniform float P_b_soft;
+uniform float P_s_slices;
 uniform float P_s_zoom;
 uniform float P_shift;
 uniform float P_spread;
@@ -68,28 +68,22 @@ vec3 warp0(vec3 p, float t) {
 }
 
 vec3 warp1(vec3 p, float t) {
-  p.z += t * P_w1_speed;
-  return p;
-}
-
-vec3 warp2(vec3 p, float t) {
-  p.xy = rot(t * P_w2_speed) * p.xy;
+  p.xy = rot(t * P_w1_speed) * p.xy;
   return p;
 }
 
 float formA(vec3 p) {
-  return p.y + P_a_height * sin(p.x * P_a_size + sin(p.z * P_a_size * 0.7)) * cos(p.z * P_a_size * 0.5);
+  vec3 q = abs(mod(p + 0.5 * P_a_cell, P_a_cell) - 0.5 * P_a_cell); return min(min(max(q.x, q.y), max(q.y, q.z)), max(q.z, q.x)) - P_a_thickness;
 }
 
 float formB(vec3 p) {
-  vec3 q = abs(mod(p + 0.5 * P_b_cell, P_b_cell) - 0.5 * P_b_cell); return min(min(max(q.x, q.y), max(q.y, q.z)), max(q.z, q.x)) - P_b_thickness;
+  return p.y + P_b_height * sin(p.x * P_b_size + sin(p.z * P_b_size * 0.7)) * cos(p.z * P_b_size * 0.5);
 }
 
 float field(vec3 p, float t) {
   vec3 q = p;
   p = warp0(p, t);
   p = warp1(p, t);
-  p = warp2(p, t);
   float a = formA(p);
   float b = formB(p);
   a = smin(a, b, P_b_soft);
@@ -97,7 +91,10 @@ float field(vec3 p, float t) {
 }
 
 vec3 look(vec2 uv, float t) {
-  vec3 p = vec3(uv * P_s_zoom, 0.0);
+  float n = 6.28318 / floor(P_s_slices);
+  float a = abs(mod(atan(uv.y, uv.x), n) - 0.5 * n);
+  vec2 q = vec2(cos(a), sin(a)) * length(uv);
+  vec3 p = vec3(q * P_s_zoom, 0.0);
   float d = field(p, t);
   float v = (length(uv) * 0.6);
   vec3 col = pal(v) * smoothstep(0.012 * P_s_zoom, -0.012 * P_s_zoom, d);
