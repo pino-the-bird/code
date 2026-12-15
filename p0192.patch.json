@@ -1,0 +1,40 @@
+{
+  "space": {
+    "part": "flat",
+    "zoom": 2.6
+  },
+  "warps": [
+    {
+      "part": "melt",
+      "amount": 0.149,
+      "scale": 1.5
+    },
+    {
+      "part": "repeat",
+      "cell": 0.78
+    },
+    {
+      "part": "spin",
+      "speed": 0.33
+    }
+  ],
+  "form": {
+    "part": "sphere",
+    "size": 0.868
+  },
+  "colour": {
+    "palette": "ember",
+    "by": "depth",
+    "shift": 0.4,
+    "spread": 1.2,
+    "glow": 0.94
+  },
+  "finish": {
+    "tone": "none",
+    "exposure": 1.565,
+    "grain": 0.019,
+    "vignette": 0.314
+  },
+  "speed": 0.34,
+  "samples": 2
+}
