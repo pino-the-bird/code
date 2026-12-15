@@ -1,7 +1,8 @@
 {
   "space": {
-    "part": "flat",
-    "zoom": 2.4
+    "part": "kaleidoscope",
+    "zoom": 1.884,
+    "slices": 7.901
   },
   "warps": [
     {
@@ -10,24 +11,24 @@
     },
     {
       "part": "spin",
-      "speed": 0.2
+      "speed": 0.3
     },
     {
       "part": "breathe",
-      "amount": 0.2,
-      "size": 1
+      "amount": 0.4,
+      "size": 1.5
     }
   ],
   "form": {
-    "part": "waves",
-    "size": 0.5,
-    "height": 0.02
+    "part": "torus",
+    "size": 0.3,
+    "thickness": 0.05
   },
   "colour": {
     "palette": "ember",
     "by": "depth",
     "shift": 0.3,
-    "spread": 1.5,
+    "spread": 1,
     "glow": 0.8
   },
   "finish": {
