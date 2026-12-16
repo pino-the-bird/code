@@ -1,0 +1,41 @@
+{
+  "space": {
+    "part": "flat",
+    "zoom": 1.626
+  },
+  "warps": [
+    {
+      "part": "repeat",
+      "cell": 0.895
+    },
+    {
+      "part": "spin",
+      "speed": 0.244
+    },
+    {
+      "part": "breathe",
+      "amount": 0.438,
+      "size": 1.224
+    }
+  ],
+  "form": {
+    "part": "waves",
+    "size": 0.5,
+    "height": 0.043
+  },
+  "colour": {
+    "palette": "ember",
+    "by": "depth",
+    "shift": 0.3,
+    "spread": 1.054,
+    "glow": 0.992
+  },
+  "finish": {
+    "tone": "filmic",
+    "exposure": 1.228,
+    "grain": 0.02,
+    "vignette": 0.438
+  },
+  "speed": 0.413,
+  "samples": 2
+}
