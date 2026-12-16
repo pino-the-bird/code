@@ -4,20 +4,20 @@
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 0.895;
-const float P_w1_speed = 0.244;
-const float P_w2_amount = 0.438;
-const float P_w2_size = 1.224;
-const float P_a_height = 0.043;
+const float P_w0_cell = 1.605;
+const float P_w1_speed = 0.2;
+const float P_w2_amount = 0.6;
+const float P_w2_size = 0.848;
+const float P_a_height = 0.066;
 const float P_a_size = 0.5;
-const float P_s_zoom = 1.626;
-const float P_shift = 0.3;
-const float P_spread = 1.054;
-const float P_glow = 0.992;
-const float P_exposure = 1.228;
-const float P_grain = 0.02;
-const float P_vignette = 0.438;
-const float P_speed = 0.413;
+const float P_s_zoom = 2.57;
+const float P_shift = 0.367;
+const float P_spread = 1.05;
+const float P_glow = 1.126;
+const float P_exposure = 1.202;
+const float P_grain = 0.018;
+const float P_vignette = 0.2;
+const float P_speed = 0.293;
 
 float PAL_T = 0.0;
 
