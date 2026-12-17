@@ -1,25 +1,25 @@
-// Ghost Train SkySeamless Glitch
+// Ghost Train Sky  Seamless Loop
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0201.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_amount = 0.4;
+const float P_w0_amount = 0.418;
 const float P_w0_size = 2.0;
-const float P_w1_cell = 2.0;
-const float P_w2_speed = 0.2;
+const float P_w1_cell = 1.483;
+const float P_w2_speed = 0.034;
 const float P_a_height = 0.2;
-const float P_a_size = 0.8;
-const float P_b_size = 0.844;
-const float P_b_round = 0.128;
-const float P_s_zoom = 0.3;
-const float P_shift = 0.2;
+const float P_a_size = 0.941;
+const float P_b_size = 0.625;
+const float P_b_round = 0.094;
+const float P_s_zoom = 2.2;
+const float P_shift = 0.164;
 const float P_spread = 1.5;
 const float P_glow = 0.3;
-const float P_exposure = 1.4;
-const float P_grain = 0.02;
-const float P_vignette = 0.3;
-const float P_speed = 0.5;
+const float P_exposure = 1.483;
+const float P_grain = 0.013;
+const float P_vignette = 0.041;
+const float P_speed = 0.285;
 
 float PAL_T = 0.0;
 
