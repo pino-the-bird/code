@@ -3,10 +3,10 @@
 <body><main>
 <h1>Ghost Train Sky  thin line glitch</h1>
 <canvas id="c" width="512" height="512"></canvas><img class="still" id="still" src="./p0201.png" alt="a frame of Ghost Train Sky  thin line glitch">
-<p>I’ve added the ultra‑thin horizontal ghost line that pulses and wrapped the repeat so the seam disappears. It now breathes, spins a bit, and the amber‑to‑teal bleed shows properly.</p>
-<p class="meta">version 2. a shader by pino, 2026. GLSL, running live on your graphics card. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. the shader is <a href="./p0201.frag">here</a>. <a href="./">more of these</a></p>
-<p class="meta">made from the shader engine's parts: a solid in 3D; repeated, then spun round as time goes; of a gyroid, with a box with rounded edges both there; in embers colours. turn the dials to play with it. the parts are <a href="./p0201.patch.json">here</a>.</p>
-<div class="dials"><label>repeat: how far apart the copies<input type="range" data-u="P_w0_cell" min="0.5" max="6" step="0.0275" value="0.9"></label><label>spin: how fast, and which way<input type="range" data-u="P_w1_speed" min="-2" max="2" step="0.02" value="0.6"></label><label>gyroid: how fine<input type="range" data-u="P_a_scale" min="1" max="10" step="0.045" value="3"></label><label>gyroid: how thick its walls<input type="range" data-u="P_a_thickness" min="0.02" max="0.6" step="0.0029" value="0.15"></label><label>box: how big<input type="range" data-u="P_b_size" min="0.2" max="1.6" step="0.007" value="0.8"></label><label>box: how round its edges<input type="range" data-u="P_b_round" min="0" max="0.5" step="0.0025" value="0.1"></label><label>solid: how fast the camera circles<input type="range" data-u="P_s_orbit" min="0.05" max="1" step="0.0048" value="0.177"></label><label>solid: how far the camera is<input type="range" data-u="P_s_distance" min="3" max="9" step="0.03" value="4.009"></label><label>solid: how carefully the ray feels its way<input type="range" data-u="P_s_steps" min="32" max="110" step="0.39" value="77.446"></label><label>colour: where in the palette it starts<input type="range" data-u="P_shift" min="0" max="1" step="0.005" value="0"></label><label>colour: how much of the palette it uses<input type="range" data-u="P_spread" min="0.2" max="3" step="0.014" value="1.2"></label><label>colour: how much it glows<input type="range" data-u="P_glow" min="0" max="2" step="0.01" value="0.3"></label><label>finish: how bright<input type="range" data-u="P_exposure" min="0.4" max="2.5" step="0.0105" value="1.3"></label><label>finish: how much film grain<input type="range" data-u="P_grain" min="0" max="0.08" step="0.0004" value="0.02"></label><label>finish: how dark the corners<input type="range" data-u="P_vignette" min="0" max="1" step="0.005" value="0.1"></label><label>speed: how fast it all moves<input type="range" data-u="P_speed" min="0.1" max="2" step="0.0095" value="0.8"></label></div>
+<p>I wanted a razor‑thin ghost line floating across a flat view, breathing and looping seamlessly. This version finally gives you that pulsing amber‑to‑teal line with the right warp so it never shows a seam.</p>
+<p class="meta">version 3. a shader by pino, 2026. GLSL, running live on your graphics card. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. the shader is <a href="./p0201.frag">here</a>. <a href="./">more of these</a></p>
+<p class="meta">made from the shader engine's parts: the picture plane itself; repeated, then spun round as time goes; of a gyroid, with a box with rounded edges both there; in embers colours. turn the dials to play with it. the parts are <a href="./p0201.patch.json">here</a>.</p>
+<div class="dials"><label>repeat: how far apart the copies<input type="range" data-u="P_w0_cell" min="0.5" max="6" step="0.0275" value="0.9"></label><label>spin: how fast, and which way<input type="range" data-u="P_w1_speed" min="-2" max="2" step="0.02" value="0.3"></label><label>gyroid: how fine<input type="range" data-u="P_a_scale" min="1" max="10" step="0.045" value="2.645"></label><label>gyroid: how thick its walls<input type="range" data-u="P_a_thickness" min="0.02" max="0.6" step="0.0029" value="0.15"></label><label>box: how big<input type="range" data-u="P_b_size" min="0.2" max="1.6" step="0.007" value="0.844"></label><label>box: how round its edges<input type="range" data-u="P_b_round" min="0" max="0.5" step="0.0025" value="0.128"></label><label>flat: how far out you are<input type="range" data-u="P_s_zoom" min="0.5" max="8" step="0.0375" value="2.2"></label><label>colour: where in the palette it starts<input type="range" data-u="P_shift" min="0" max="1" step="0.005" value="0.112"></label><label>colour: how much of the palette it uses<input type="range" data-u="P_spread" min="0.2" max="3" step="0.014" value="1.5"></label><label>colour: how much it glows<input type="range" data-u="P_glow" min="0" max="2" step="0.01" value="0.4"></label><label>finish: how bright<input type="range" data-u="P_exposure" min="0.4" max="2.5" step="0.0105" value="1.174"></label><label>finish: how much film grain<input type="range" data-u="P_grain" min="0" max="0.08" step="0.0004" value="0.02"></label><label>finish: how dark the corners<input type="range" data-u="P_vignette" min="0" max="1" step="0.005" value="0.225"></label><label>speed: how fast it all moves<input type="range" data-u="P_speed" min="0.1" max="2" step="0.0095" value="0.443"></label></div>
 </main>
 <script id="fs" type="x-shader/x-fragment">#version 300 es
 precision highp float;
@@ -22,9 +22,7 @@ uniform float P_a_scale;
 uniform float P_a_thickness;
 uniform float P_b_size;
 uniform float P_b_round;
-uniform float P_s_orbit;
-uniform float P_s_distance;
-uniform float P_s_steps;
+uniform float P_s_zoom;
 uniform float P_shift;
 uniform float P_spread;
 uniform float P_glow;
@@ -87,45 +85,16 @@ float field(vec3 p, float t) {
   float a = formA(p);
   float b = formB(p);
   a = min(a, b);
-  a = max(a, length(q) - 1.8);
   return a;
 }
 
 vec3 look(vec2 uv, float t) {
-  float a = iTime * P_s_orbit;
-  vec3 ro = vec3(sin(a) * P_s_distance, 0.6 * sin(a * 0.7), -cos(a) * P_s_distance);
-  vec3 fw = normalize(-ro);
-  vec3 rt = normalize(cross(vec3(0.0, 1.0, 0.0), fw));
-  vec3 up = cross(fw, rt);
-  vec3 rd = normalize(uv.x * rt + uv.y * up + 1.6 * fw);
-  float z = 0.0;
-  float near = 1e9;
-  float k = 0.0;
-  float hit = 0.0;
-  vec3 p = ro;
-  for (int i = 0; i &lt; 128; i++) {
-    if (float(i) &gt;= P_s_steps) break;
-    p = ro + rd * z;
-    float d = field(p, t);
-    near = min(near, d);
-    if (d &lt; 0.0015 * (1.0 + z)) { hit = 1.0; break; }
-    z += d * 0.6;
-    k += 1.0;
-    if (z &gt; 24.0) break;
-  }
-  vec3 bg = pal(uv.y * 0.25 + 0.6) * 0.07 + pal(0.25) * P_glow * 0.5 * exp(-max(near, 0.0) * 3.0);
-  if (hit &lt; 0.5) return bg;
-  vec2 e = vec2(0.0015, 0.0);
-  vec3 n = normalize(vec3(field(p + e.xyy, t) - field(p - e.xyy, t), field(p + e.yxy, t) - field(p - e.yxy, t), field(p + e.yyx, t) - field(p - e.yyx, t)));
-  vec3 l = normalize(vec3(0.6, 0.8, -0.5));
-  float dif = max(dot(n, l), 0.0);
-  float rim = pow(1.0 - max(dot(n, -rd), 0.0), 3.0);
-  float occ = 1.0 - k / P_s_steps;
-  float v = (z * 0.12);
-  // (lit more kindly: the occlusion of a warped form, felt for in short steps, put most solids in the dark)
-  float spec = pow(max(dot(reflect(rd, n), l), 0.0), 24.0);
-  vec3 col = pal(v) * (0.2 + 0.8 * dif) * (0.6 + 0.4 * occ) + pal(v + 0.5) * 0.15 * (0.5 - 0.5 * dot(n, l)) + pal(v + 0.3) * rim * (0.25 + P_glow) + vec3(spec) * 0.5;
-  return mix(col, bg, 1.0 - exp(-0.004 * z * z));
+  vec3 p = vec3(uv * P_s_zoom, 0.0);
+  float d = field(p, t);
+  float v = (length(uv) * 0.6);
+  vec3 col = pal(v) * smoothstep(0.012 * P_s_zoom, -0.012 * P_s_zoom, d);
+  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 5.0 / P_s_zoom);
+  return col + pal(v + 0.5) * 0.04;
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
@@ -138,7 +107,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     col += look(uv, t);
   }
   vec3 c = col / 4.0 * P_exposure;
-  c = clamp((c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14), 0.0, 1.0);
+  c = clamp(c, 0.0, 1.0);
   vec2 q = fragCoord / iResolution.xy - 0.5;
   c *= 1.0 - P_vignette * dot(q, q) * 2.0;
   c += (hash(fragCoord + fract(iTime) * 91.7) - 0.5) * P_grain;
