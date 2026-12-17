@@ -5,21 +5,19 @@
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
 const float P_w0_cell = 0.9;
-const float P_w1_speed = 0.6;
-const float P_a_scale = 3.0;
+const float P_w1_speed = 0.3;
+const float P_a_scale = 2.645;
 const float P_a_thickness = 0.15;
-const float P_b_size = 0.8;
-const float P_b_round = 0.1;
-const float P_s_orbit = 0.177;
-const float P_s_distance = 4.009;
-const float P_s_steps = 77.446;
-const float P_shift = 0.0;
-const float P_spread = 1.2;
-const float P_glow = 0.3;
-const float P_exposure = 1.3;
+const float P_b_size = 0.844;
+const float P_b_round = 0.128;
+const float P_s_zoom = 2.2;
+const float P_shift = 0.112;
+const float P_spread = 1.5;
+const float P_glow = 0.4;
+const float P_exposure = 1.174;
 const float P_grain = 0.02;
-const float P_vignette = 0.1;
-const float P_speed = 0.8;
+const float P_vignette = 0.225;
+const float P_speed = 0.443;
 
 float PAL_T = 0.0;
 
@@ -75,45 +73,16 @@ float field(vec3 p, float t) {
   float a = formA(p);
   float b = formB(p);
   a = min(a, b);
-  a = max(a, length(q) - 1.8);
   return a;
 }
 
 vec3 look(vec2 uv, float t) {
-  float a = iTime * P_s_orbit;
-  vec3 ro = vec3(sin(a) * P_s_distance, 0.6 * sin(a * 0.7), -cos(a) * P_s_distance);
-  vec3 fw = normalize(-ro);
-  vec3 rt = normalize(cross(vec3(0.0, 1.0, 0.0), fw));
-  vec3 up = cross(fw, rt);
-  vec3 rd = normalize(uv.x * rt + uv.y * up + 1.6 * fw);
-  float z = 0.0;
-  float near = 1e9;
-  float k = 0.0;
-  float hit = 0.0;
-  vec3 p = ro;
-  for (int i = 0; i < 128; i++) {
-    if (float(i) >= P_s_steps) break;
-    p = ro + rd * z;
-    float d = field(p, t);
-    near = min(near, d);
-    if (d < 0.0015 * (1.0 + z)) { hit = 1.0; break; }
-    z += d * 0.6;
-    k += 1.0;
-    if (z > 24.0) break;
-  }
-  vec3 bg = pal(uv.y * 0.25 + 0.6) * 0.07 + pal(0.25) * P_glow * 0.5 * exp(-max(near, 0.0) * 3.0);
-  if (hit < 0.5) return bg;
-  vec2 e = vec2(0.0015, 0.0);
-  vec3 n = normalize(vec3(field(p + e.xyy, t) - field(p - e.xyy, t), field(p + e.yxy, t) - field(p - e.yxy, t), field(p + e.yyx, t) - field(p - e.yyx, t)));
-  vec3 l = normalize(vec3(0.6, 0.8, -0.5));
-  float dif = max(dot(n, l), 0.0);
-  float rim = pow(1.0 - max(dot(n, -rd), 0.0), 3.0);
-  float occ = 1.0 - k / P_s_steps;
-  float v = (z * 0.12);
-  // (lit more kindly: the occlusion of a warped form, felt for in short steps, put most solids in the dark)
-  float spec = pow(max(dot(reflect(rd, n), l), 0.0), 24.0);
-  vec3 col = pal(v) * (0.2 + 0.8 * dif) * (0.6 + 0.4 * occ) + pal(v + 0.5) * 0.15 * (0.5 - 0.5 * dot(n, l)) + pal(v + 0.3) * rim * (0.25 + P_glow) + vec3(spec) * 0.5;
-  return mix(col, bg, 1.0 - exp(-0.004 * z * z));
+  vec3 p = vec3(uv * P_s_zoom, 0.0);
+  float d = field(p, t);
+  float v = (length(uv) * 0.6);
+  vec3 col = pal(v) * smoothstep(0.012 * P_s_zoom, -0.012 * P_s_zoom, d);
+  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 5.0 / P_s_zoom);
+  return col + pal(v + 0.5) * 0.04;
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
@@ -126,7 +95,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     col += look(uv, t);
   }
   vec3 c = col / 4.0 * P_exposure;
-  c = clamp((c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14), 0.0, 1.0);
+  c = clamp(c, 0.0, 1.0);
   vec2 q = fragCoord / iResolution.xy - 0.5;
   c *= 1.0 - P_vignette * dot(q, q) * 2.0;
   c += (hash(fragCoord + fract(iTime) * 91.7) - 0.5) * P_grain;
