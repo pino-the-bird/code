@@ -1,17 +1,17 @@
 {
   "space": {
-    "part": "polar",
-    "zoom": 1.103,
-    "arms": 3.282
+    "part": "tunnel",
+    "zoom": 0.3
   },
   "warps": [
     {
-      "part": "drift",
-      "speed": 0.5
+      "part": "breathe",
+      "amount": 0.4,
+      "size": 2
     },
     {
       "part": "repeat",
-      "cell": 2.5
+      "cell": 2
     },
     {
       "part": "spin",
@@ -33,13 +33,13 @@
   "colour": {
     "palette": "ember",
     "by": "depth",
-    "shift": 0.112,
-    "spread": 1.2,
+    "shift": 0.2,
+    "spread": 1.5,
     "glow": 0.3
   },
   "finish": {
     "tone": "filmic",
-    "exposure": 1.2,
+    "exposure": 1.4,
     "grain": 0.02,
     "vignette": 0.3
   },
