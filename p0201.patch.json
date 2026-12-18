@@ -1,48 +1,48 @@
 {
   "space": {
-    "part": "tunnel",
+    "part": "flat",
     "zoom": 2.2
   },
   "warps": [
     {
       "part": "breathe",
-      "amount": 0.418,
-      "size": 2
-    },
-    {
-      "part": "repeat",
-      "cell": 1.483
+      "amount": 0.367,
+      "size": 2.3
     },
     {
       "part": "spin",
-      "speed": 0.034
+      "speed": 0.283
+    },
+    {
+      "part": "repeat",
+      "cell": 0.839
     }
   ],
   "form": {
     "part": "waves",
-    "size": 0.941,
+    "size": 0.931,
     "height": 0.2
   },
   "with": {
     "part": "box",
     "join": "add",
-    "size": 0.625,
-    "round": 0.094,
-    "soft": 0.234
+    "size": 0.741,
+    "round": 0.05,
+    "soft": 0.192
   },
   "colour": {
     "palette": "ember",
     "by": "depth",
-    "shift": 0.164,
-    "spread": 1.5,
-    "glow": 0.3
+    "shift": 0.034,
+    "spread": 1.474,
+    "glow": 0.882
   },
   "finish": {
     "tone": "filmic",
-    "exposure": 1.483,
-    "grain": 0.013,
-    "vignette": 0.041
+    "exposure": 1.235,
+    "grain": 0.029,
+    "vignette": 0.171
   },
-  "speed": 0.285,
+  "speed": 0.8,
   "samples": 2
 }
