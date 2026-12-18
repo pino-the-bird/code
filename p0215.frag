@@ -1,21 +1,21 @@
-// Ghost Train Sky  Part4 Glitch
+// Ghost Train Sky  glitch tweak v2
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0215.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_speed = 0.554;
-const float P_w1_cell = 0.9;
-const float P_a_height = 0.345;
-const float P_a_size = 2.0;
-const float P_s_zoom = 2.5;
-const float P_shift = 0.0;
-const float P_spread = 0.608;
-const float P_glow = 0.767;
-const float P_exposure = 0.977;
-const float P_grain = 0.022;
-const float P_vignette = 0.033;
-const float P_speed = 0.357;
+const float P_w0_cell = 0.898;
+const float P_w1_speed = 0.232;
+const float P_a_height = 0.32;
+const float P_a_size = 2.17;
+const float P_s_zoom = 2.172;
+const float P_shift = 0.33;
+const float P_spread = 0.438;
+const float P_glow = 0.381;
+const float P_exposure = 1.2;
+const float P_grain = 0.017;
+const float P_vignette = 0.191;
+const float P_speed = 0.291;
 
 float PAL_T = 0.0;
 
@@ -44,15 +44,15 @@ float fbm(vec3 p, float layers) {
 float smin(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0); return mix(b, a, h) - k * h * (1.0 - h); }
 
 
-vec3 pal(float x) { return vec3(0.45, 0.35, 0.3) + vec3(0.4, 0.3, 0.25) * cos(6.28318 * (vec3(1.0, 1.2, 1.5) * x * P_spread + vec3(0.0, 0.15, 0.4) + P_shift + PAL_T * 0.04)); }
+vec3 pal(float x) { return vec3(0.5, 0.3, 0.2) + vec3(0.5, 0.35, 0.25) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.0, 0.1, 0.2) + P_shift + PAL_T * 0.04)); }
 
 vec3 warp0(vec3 p, float t) {
-  p.z += t * P_w0_speed;
+  p = abs(mod(p + 1.5 * P_w0_cell, 2.0 * P_w0_cell) - P_w0_cell) - 0.5 * P_w0_cell;
   return p;
 }
 
 vec3 warp1(vec3 p, float t) {
-  p = abs(mod(p + 1.5 * P_w1_cell, 2.0 * P_w1_cell) - P_w1_cell) - 0.5 * P_w1_cell;
+  p.xy = rot(t * P_w1_speed) * p.xy;
   return p;
 }
 
@@ -81,12 +81,12 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   float t = iTime * P_speed;
   PAL_T = t;
   vec3 col = vec3(0.0);
-  for (int j = 0; j < 1; j++) {
-    vec2 o = vec2(float(j % 1), float(j / 1)) / 1.0 - 0.0;
+  for (int j = 0; j < 4; j++) {
+    vec2 o = vec2(float(j % 2), float(j / 2)) / 2.0 - 0.25;
     vec2 uv = (2.0 * (fragCoord + o) - iResolution.xy) / iResolution.y;
     col += look(uv, t);
   }
-  vec3 c = col / 1.0 * P_exposure;
+  vec3 c = col / 4.0 * P_exposure;
   c = clamp((c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14), 0.0, 1.0);
   vec2 q = fragCoord / iResolution.xy - 0.5;
   c *= 1.0 - P_vignette * dot(q, q) * 2.0;
