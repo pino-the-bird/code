@@ -1,21 +1,23 @@
-// Ghost Train Sky  glitchy breathing line
+// Ghost Train Sky  Part4 Glitch Tweak
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0215.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 0.986;
-const float P_w1_speed = 0.18;
-const float P_a_height = 0.351;
-const float P_a_size = 2.483;
-const float P_s_zoom = 2.51;
-const float P_shift = 0.3;
-const float P_spread = 0.433;
-const float P_glow = 0.38;
-const float P_exposure = 1.426;
-const float P_grain = 0.02;
-const float P_vignette = 0.274;
-const float P_speed = 0.418;
+const float P_w0_cell = 0.9;
+const float P_w1_speed = 0.078;
+const float P_w2_amount = 0.4;
+const float P_w2_size = 0.0;
+const float P_a_height = 0.403;
+const float P_a_size = 2.585;
+const float P_s_zoom = 2.29;
+const float P_shift = 0.125;
+const float P_spread = 1.5;
+const float P_glow = 0.3;
+const float P_exposure = 0.999;
+const float P_grain = 0.019;
+const float P_vignette = 0.168;
+const float P_speed = 0.2;
 
 float PAL_T = 0.0;
 
@@ -56,6 +58,11 @@ vec3 warp1(vec3 p, float t) {
   return p;
 }
 
+vec3 warp2(vec3 p, float t) {
+  p *= 1.0 + P_w2_amount * sin(t * 2.0 - length(p) * P_w2_size);
+  return p;
+}
+
 float formA(vec3 p) {
   return p.y + P_a_height * sin(p.x * P_a_size + sin(p.z * P_a_size * 0.7)) * cos(p.z * P_a_size * 0.5);
 }
@@ -64,6 +71,7 @@ float field(vec3 p, float t) {
   vec3 q = p;
   p = warp0(p, t);
   p = warp1(p, t);
+  p = warp2(p, t);
   float a = formA(p);
   return a;
 }
