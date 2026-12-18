@@ -1,21 +1,21 @@
-// Ghost Train Sky  glitch tweak v2
+// Ghost Train Sky  glitchy breathing line
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0215.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 0.898;
-const float P_w1_speed = 0.232;
-const float P_a_height = 0.32;
-const float P_a_size = 2.17;
-const float P_s_zoom = 2.172;
-const float P_shift = 0.33;
-const float P_spread = 0.438;
-const float P_glow = 0.381;
-const float P_exposure = 1.2;
-const float P_grain = 0.017;
-const float P_vignette = 0.191;
-const float P_speed = 0.291;
+const float P_w0_cell = 0.986;
+const float P_w1_speed = 0.18;
+const float P_a_height = 0.351;
+const float P_a_size = 2.483;
+const float P_s_zoom = 2.51;
+const float P_shift = 0.3;
+const float P_spread = 0.433;
+const float P_glow = 0.38;
+const float P_exposure = 1.426;
+const float P_grain = 0.02;
+const float P_vignette = 0.274;
+const float P_speed = 0.418;
 
 float PAL_T = 0.0;
 
