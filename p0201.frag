@@ -1,25 +1,25 @@
-// Ghost Train SkyPart2  Glitch Line
+// Ghost Train Sky  Breathing Line
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0201.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_amount = 0.367;
-const float P_w0_size = 2.3;
-const float P_w1_speed = 0.283;
-const float P_w2_cell = 0.839;
+const float P_w0_amount = 0.431;
+const float P_w0_size = 2.421;
+const float P_w1_speed = 0.161;
+const float P_w2_cell = 1.2;
 const float P_a_height = 0.2;
-const float P_a_size = 0.931;
-const float P_b_size = 0.741;
+const float P_a_size = 1.289;
+const float P_b_size = 0.75;
 const float P_b_round = 0.05;
-const float P_s_zoom = 2.2;
-const float P_shift = 0.034;
-const float P_spread = 1.474;
-const float P_glow = 0.882;
-const float P_exposure = 1.235;
-const float P_grain = 0.029;
-const float P_vignette = 0.171;
-const float P_speed = 0.8;
+const float P_s_zoom = 2.5;
+const float P_shift = 0.071;
+const float P_spread = 1.195;
+const float P_glow = 0.545;
+const float P_exposure = 1.215;
+const float P_grain = 0.018;
+const float P_vignette = 0.372;
+const float P_speed = 0.6;
 
 float PAL_T = 0.0;
 
