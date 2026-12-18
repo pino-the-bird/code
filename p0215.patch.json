@@ -1,0 +1,36 @@
+{
+  "space": {
+    "part": "flat",
+    "zoom": 2.5
+  },
+  "warps": [
+    {
+      "part": "drift",
+      "speed": 0.554
+    },
+    {
+      "part": "repeat",
+      "cell": 0.9
+    }
+  ],
+  "form": {
+    "part": "waves",
+    "size": 2,
+    "height": 0.345
+  },
+  "colour": {
+    "palette": "copper",
+    "by": "depth",
+    "shift": 0,
+    "spread": 0.608,
+    "glow": 0.767
+  },
+  "finish": {
+    "tone": "filmic",
+    "exposure": 0.977,
+    "grain": 0.022,
+    "vignette": 0.033
+  },
+  "speed": 0.357,
+  "samples": 1
+}
