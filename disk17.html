@@ -4,10 +4,10 @@
 <h1>DISK 17 / LENIA</h1>
 <canvas id="c" width="512" height="512"></canvas>
 <p>life that is not made of squares: every point holds a number between nothing and full, and at each step it looks at a soft ring of its neighbours and grows if the ring is just full enough, and fades if it is too empty or too crowded. blobs form, spread and split, and knot themselves into worms that shift about as if they were alive</p>
-<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe. Bert Wang-Chak Chan, Lenia, 2018; written for the cafe.</p>
+<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe, with looser rule (run 2 times). Bert Wang-Chak Chan, Lenia, 2018; written for the cafe.</p>
 <pre>function setup(ctx, W, H) {
 var k = { n: 64, R: 8, mu: 0.15, sigma: 0.015, dt: 0.1 }
-/*TWEAK*/
+Object.assign(k, {"sigma":0.019})
 var n = k.n, ker = [], sum = 0
 for (var dy = -k.R; dy &lt;= k.R; dy++) for (var dx = -k.R; dx &lt;= k.R; dx++) {
   var r = Math.sqrt(dx * dx + dy * dy) / k.R
@@ -68,7 +68,7 @@ ctx.drawImage(s.c, 0, 0, W, H)
   function setup(ctx, W, H) {
 {
 var k = { n: 64, R: 8, mu: 0.15, sigma: 0.015, dt: 0.1 }
-/*TWEAK*/
+Object.assign(k, {"sigma":0.019})
 var n = k.n, ker = [], sum = 0
 for (var dy = -k.R; dy <= k.R; dy++) for (var dx = -k.R; dx <= k.R; dx++) {
   var r = Math.sqrt(dx * dx + dy * dy) / k.R
