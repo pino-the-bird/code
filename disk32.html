@@ -1,0 +1,134 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DISK 32 FALLING SAND</title><style>body{margin:0;background:#141210;color:#e8e2d6;font-family:monospace;line-height:1.5}main{max-width:680px;margin:32px auto;padding:0 16px}canvas{display:block;margin:0 auto 20px;max-width:100%;background:#000}pre{background:#1e1a17;padding:12px;overflow:auto;border-radius:6px;font-size:12.5px}a{color:#e8b86d}h1{font-weight:normal;font-size:20px}p.meta{color:#9a9186;font-size:13px}</style></head>
+<body><main>
+<h1>DISK 32 / FALLING SAND</h1>
+<canvas id="c" width="512" height="512"></canvas>
+<p>three spouts of coloured sand running over some ledges. every grain only knows how to do three things: fall, slide off to the left, slide off to the right. out of that come heaps with the right slope, little landslides and stripes of colour like a cliff</p>
+<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe, with a side wind. the falling sand toys people passed round the internet in 2005; written for the cafe.</p>
+<pre>function setup(ctx, W, H) {
+var k = { wind: 0, ledges: 1, wide: 2 }
+Object.assign(k, {"wind":0.5})
+var n = 128, g = new Int16Array(n * n)
+if (k.ledges) [[14, 52, 44, 8], [84, 50, 34, -7], [44, 84, 44, 0]].forEach(function (l) {
+  for (var i = 0; i &lt; l[2]; i++) for (var y = 0; y &lt; 2; y++) g[(l[1] + y + Math.round(l[3] * i / l[2])) * n + l[0] + i] = -1
+})
+
+var c = document.createElement('canvas')
+c.width = 128
+c.height = 128
+var cx = c.getContext('2d')
+var img = cx.createImageData(128, 128), d = img.data
+for (var i = 3; i &lt; d.length; i += 4) d[i] = 255
+
+return { k: k, n: n, g: g, c: c, cx: cx, img: img, steps: 3, at: 0 }
+}
+function update(state, t, W, H) {
+var n = state.n, g = state.g, k = state.k
+state.at++
+;[30, 66, 100].forEach(function (x, s) {
+  for (var i = -k.wide; i &lt;= k.wide; i++) {
+    var j = n + Math.round(x + Math.sin(state.at / 130 + s * 2) * 9) + i
+    if (!g[j] &amp;&amp; Math.random() &lt; 0.4) g[j] = 1 + s * 100 + Math.floor((state.at / 9) % 60)
+  }
+})
+for (var y = n - 2; y &gt;= 0; y--) for (var q = 0; q &lt; n; q++) {
+  var left = (y + state.at) &amp; 1, x = left ? q : n - 1 - q, i = y * n + x, v = g[i]
+  if (v &lt;= 0) continue
+  var down = i + n, side = Math.random() &lt; 0.5 ? -1 : 1
+  if (k.wind &amp;&amp; !g[down] &amp;&amp; x &lt; n - 1 &amp;&amp; !g[down + 1] &amp;&amp; Math.random() &lt; k.wind) down++
+  if (g[down]) {
+    if (x + side &gt;= 0 &amp;&amp; x + side &lt; n &amp;&amp; !g[down + side]) down += side
+    else if (x - side &gt;= 0 &amp;&amp; x - side &lt; n &amp;&amp; !g[down - side]) down -= side
+    else continue
+  }
+  g[down] = v
+  g[i] = 0
+}
+// full to the spouts: the floor opens and it starts again
+var top = 0
+for (var t2 = 0; t2 &lt; n; t2++) if (g[10 * n + t2] &gt; 0) top++
+if (top &gt; 70) for (var z = 0; z &lt; g.length; z++) if (g[z] &gt; 0) g[z] = 0
+}
+function render(ctx, state, t, W, H) {
+var d = state.img.data, g = state.g, pal = [[230, 120, 70], [70, 160, 160], [240, 206, 120]]
+for (var i = 0; i &lt; g.length; i++) {
+  var v = g[i], o = i * 4, p = v &lt; 0 ? [94, 84, 110] : v ? pal[Math.floor((v - 1) / 100)] : [26, 22, 38], f = v &gt; 0 ? 0.66 + 0.34 * Math.abs(((v - 1) % 100) / 30 - 1) : 1
+  d[o] = p[0] * f; d[o + 1] = p[1] * f; d[o + 2] = p[2] * f
+}
+
+state.cx.putImageData(state.img, 0, 0)
+ctx.imageSmoothingEnabled = false
+ctx.drawImage(state.c, 0, 0, W, H)
+}</pre>
+<p class="meta"><a href="./">more of these</a></p>
+</main>
+<script>
+(function () {
+  var canvas = document.getElementById('c'), ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height
+  function setup(ctx, W, H) {
+{
+var k = { wind: 0, ledges: 1, wide: 2 }
+Object.assign(k, {"wind":0.5})
+var n = 128, g = new Int16Array(n * n)
+if (k.ledges) [[14, 52, 44, 8], [84, 50, 34, -7], [44, 84, 44, 0]].forEach(function (l) {
+  for (var i = 0; i < l[2]; i++) for (var y = 0; y < 2; y++) g[(l[1] + y + Math.round(l[3] * i / l[2])) * n + l[0] + i] = -1
+})
+
+var c = document.createElement('canvas')
+c.width = 128
+c.height = 128
+var cx = c.getContext('2d')
+var img = cx.createImageData(128, 128), d = img.data
+for (var i = 3; i < d.length; i += 4) d[i] = 255
+
+return { k: k, n: n, g: g, c: c, cx: cx, img: img, steps: 3, at: 0 }
+}
+  }
+  function update(state, t, W, H) {
+{
+var n = state.n, g = state.g, k = state.k
+state.at++
+;[30, 66, 100].forEach(function (x, s) {
+  for (var i = -k.wide; i <= k.wide; i++) {
+    var j = n + Math.round(x + Math.sin(state.at / 130 + s * 2) * 9) + i
+    if (!g[j] && Math.random() < 0.4) g[j] = 1 + s * 100 + Math.floor((state.at / 9) % 60)
+  }
+})
+for (var y = n - 2; y >= 0; y--) for (var q = 0; q < n; q++) {
+  var left = (y + state.at) & 1, x = left ? q : n - 1 - q, i = y * n + x, v = g[i]
+  if (v <= 0) continue
+  var down = i + n, side = Math.random() < 0.5 ? -1 : 1
+  if (k.wind && !g[down] && x < n - 1 && !g[down + 1] && Math.random() < k.wind) down++
+  if (g[down]) {
+    if (x + side >= 0 && x + side < n && !g[down + side]) down += side
+    else if (x - side >= 0 && x - side < n && !g[down - side]) down -= side
+    else continue
+  }
+  g[down] = v
+  g[i] = 0
+}
+// full to the spouts: the floor opens and it starts again
+var top = 0
+for (var t2 = 0; t2 < n; t2++) if (g[10 * n + t2] > 0) top++
+if (top > 70) for (var z = 0; z < g.length; z++) if (g[z] > 0) g[z] = 0
+}
+  }
+  function render(ctx, state, t, W, H) {
+{
+var d = state.img.data, g = state.g, pal = [[230, 120, 70], [70, 160, 160], [240, 206, 120]]
+for (var i = 0; i < g.length; i++) {
+  var v = g[i], o = i * 4, p = v < 0 ? [94, 84, 110] : v ? pal[Math.floor((v - 1) / 100)] : [26, 22, 38], f = v > 0 ? 0.66 + 0.34 * Math.abs(((v - 1) % 100) / 30 - 1) : 1
+  d[o] = p[0] * f; d[o + 1] = p[1] * f; d[o + 2] = p[2] * f
+}
+
+state.cx.putImageData(state.img, 0, 0)
+ctx.imageSmoothingEnabled = false
+ctx.drawImage(state.c, 0, 0, W, H)
+}
+  }
+  var state = setup(ctx, W, H) || {}, t = 0
+  var steps = Math.max(1, Math.min(32, (state.steps | 0) || 1))
+  function frame() { for (var i = 0; i < steps; i++) update(state, t, W, H); render(ctx, state, t, W, H); t++; requestAnimationFrame(frame) }
+  frame()
+})()
+</script></body></html>
