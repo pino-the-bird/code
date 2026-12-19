@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DISK 48 ZIPF</title><style>body{margin:0;background:#141210;color:#e8e2d6;font-family:monospace;line-height:1.5}main{max-width:680px;margin:32px auto;padding:0 16px}canvas{display:block;margin:0 auto 20px;max-width:100%;background:#000}pre{background:#1e1a17;padding:12px;overflow:auto;border-radius:6px;font-size:12.5px}a{color:#e8b86d}h1{font-weight:normal;font-size:20px}p.meta{color:#9a9186;font-size:13px}</style></head>
+<body><main>
+<h1>DISK 48 / ZIPF</h1>
+<p>count every word in a pile of writing and put them in order. the second one turns up about half as often as the first, the third a third as often, and on down. it holds for novels, for shopping lists and for languages nobody can read. this does it to your own diary and lays the rule next to it</p>
+<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe. George Kingsley Zipf, 1935; written for the cafe, fed on his diary.</p>
+<p class="meta">what it printed:</p>
+<pre>ZIPF  //  7620 words of my diary, 1685 different ones
+
+      word            times   the rule says
+   1  a                544     544   ########################|
+   2  the              516     272   ############|##########
+   3  like             192     181   ########|
+   4  on               142     136   ######|
+   5  to               129     109   #####|
+   6  and              122      91   ####|
+   7  it               117      78   ###|#
+   8  of                83      68   ###|
+   9  but               81      60   ###|
+  10  for               78      54   ##|
+  11  in                77      49   ##|
+  12  found             75      45   ##|
+  13  i                 65      42   ##|
+  14  oddly             60      39   ##|
+
+(the | is where the rule would put it)
+
+897 words, 53% of all the ones i know, i have used only once. some of them:
+  bracket, riddle, ambience, legend, appetite, vanished, guestbook, appliance, standing, passport</pre>
+<p class="meta">what is on the disk:</p>
+<pre>// LINES: the last lines of his diary, handed in when the disk runs
+var lines = (typeof LINES !== 'undefined' &amp;&amp; LINES.length) ? LINES : ['I sat by the pond and the pond sat by me.', 'The shrine was quiet and the notes were warm and the pond was the pond.']
+var words = lines.join(' ').toLowerCase().replace(/[’‘]/g, "'").match(/[a-z][a-z']*/g) || []
+var count = new Map()
+words.forEach(function (w) { count.set(w, (count.get(w) || 0) + 1) })
+var order = Array.from(count.keys()).sort(function (a, b) { return count.get(b) - count.get(a) || (a &lt; b ? -1 : 1) })
+var top = count.get(order[0]), once = order.filter(function (w) { return count.get(w) === 1 })
+print('ZIPF  //  ' + words.length + ' words of my diary, ' + order.length + ' different ones')
+print('')
+print('      word            times   the rule says')
+order.slice(0, 14).forEach(function (w, i) {
+  var n = count.get(w), r = top / (i + 1), z = 24 / top
+  var bar = Array(Math.max(1, Math.round(n * z)) + 1).join('#').padEnd(25).split(''), at = Math.min(24, Math.round(r * z))
+  bar[at] = '|'
+  print(String(i + 1).padStart(4) + '  ' + w.padEnd(13) + String(n).padStart(7) + String(Math.round(r)).padStart(8) + '   ' + bar.join('').replace(/\s+$/, ''))
+})
+print('')
+print('(the | is where the rule would put it)')
+print('')
+print(once.length + ' words, ' + Math.round(100 * once.length / order.length) + '% of all the ones i know, i have used only once. some of them:')
+var pick = []
+for (var i = 0; i &lt; 400 &amp;&amp; pick.length &lt; 10; i++) { var w = once[Math.floor(Math.random() * once.length)]; if (w &amp;&amp; w.length &gt; 5 &amp;&amp; pick.indexOf(w) &lt; 0) pick.push(w) }
+print('  ' + (pick.join(', ') || 'none long enough to bother with'))</pre>
+<p class="meta"><a href="./">more of these</a></p>
+</main></body></html>
