@@ -1,0 +1,154 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DISK 33 VOXELSPACE</title><style>body{margin:0;background:#141210;color:#e8e2d6;font-family:monospace;line-height:1.5}main{max-width:680px;margin:32px auto;padding:0 16px}canvas{display:block;margin:0 auto 20px;max-width:100%;background:#000}pre{background:#1e1a17;padding:12px;overflow:auto;border-radius:6px;font-size:12.5px}a{color:#e8b86d}h1{font-weight:normal;font-size:20px}p.meta{color:#9a9186;font-size:13px}</style></head>
+<body><main>
+<h1>DISK 33 / VOXELSPACE</h1>
+<canvas id="c" width="512" height="512"></canvas>
+<p>flying low over islands. there are no shapes in it at all, only two flat pictures, one of how high the ground is and one of its colour. for each column of the screen it walks off across the map, drawing a thin stripe whenever the ground there pokes up above what it has drawn already</p>
+<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe, with at sunset. the VoxelSpace engine Kyle Freeman wrote for Comanche, 1992; written for the cafe, over land made up as it starts.</p>
+<pre>function setup(ctx, W, H) {
+var k = { dusk: 0, alt: 92, sea: 70 }
+Object.assign(k, {"dusk":1})
+var n = 256, high = new Float32Array(n * n), col = new Uint8Array(n * n * 3), amp = 150
+for (var size = 64; size &gt;= 2; size /= 2) {
+  var m = n / size, r = new Float32Array(m * m)
+  for (var q = 0; q &lt; r.length; q++) r[q] = Math.random()
+  for (var y = 0; y &lt; n; y++) for (var x = 0; x &lt; n; x++) {
+    var fx = x / size, fy = y / size, ix = Math.floor(fx), iy = Math.floor(fy), u = fx - ix, v = fy - iy
+    u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v)
+    var a = r[(iy % m) * m + ix % m], b = r[(iy % m) * m + (ix + 1) % m], c = r[((iy + 1) % m) * m + ix % m], e = r[((iy + 1) % m) * m + (ix + 1) % m]
+    high[y * n + x] += (a + (b - a) * u + (c - a) * v + (a - b - c + e) * u * v) * amp
+  }
+  amp *= 0.47
+}
+for (var i = 0; i &lt; n * n; i++) {
+  var h = high[i] = (high[i] - 92) * 1.15 + 30, lit = Math.max(-34, Math.min(34, (h - ((high[(i + 1) % (n * n)] - 92) * 1.15 + 30)) * 7))
+  var p = h &lt; k.sea ? [34, 96, 132] : h &lt; k.sea + 5 ? [226, 204, 150] : h &lt; k.sea + 34 ? [92, 140, 66] : h &lt; k.sea + 56 ? [122, 112, 96] : [240, 240, 244]
+  if (h &lt; k.sea) { lit = Math.max(-22, (h - k.sea) * 0.7); high[i] = k.sea }
+  col[i * 3] = Math.max(0, Math.min(255, p[0] + lit)); col[i * 3 + 1] = Math.max(0, Math.min(255, p[1] + lit)); col[i * 3 + 2] = Math.max(0, Math.min(255, p[2] + lit))
+}
+// begin over the widest water there is
+var at = 0, least = Infinity
+for (var sy = 0; sy &lt; n; sy += 8) for (var sx = 0; sx &lt; n; sx += 8) {
+  var sum = 0
+  for (var oy = -40; oy &lt;= 40; oy += 8) for (var ox = -40; ox &lt;= 40; ox += 8) sum += high[((sy + oy) &amp; 255) * n + ((sx + ox) &amp; 255)]
+  if (sum &lt; least) { least = sum; at = sy * n + sx }
+}
+return { k: k, n: n, high: high, col: col, x: at % n, y: Math.floor(at / n), a: 0.6, turn: 0 }
+}
+function update(state, t, W, H) {
+// look a way ahead to each side, and lean to the lower ground
+function ahead(off) { var s = 0; for (var z = 14; z &lt; 74; z += 12) s += state.high[(Math.floor(state.y + Math.sin(state.a + off) * z) &amp; 255) * state.n + (Math.floor(state.x + Math.cos(state.a + off) * z) &amp; 255)]; return s }
+var want = Math.max(-1, Math.min(1, (ahead(-0.5) - ahead(0.5)) / 60)) * 0.016 + Math.sin(t / 110) * 0.003
+state.turn += (want - state.turn) * 0.05
+state.a += state.turn
+state.x += Math.cos(state.a) * 0.8
+state.y += Math.sin(state.a) * 0.8
+}
+function render(ctx, state, t, W, H) {
+var k = state.k, n = state.n, hz = 170, far = 190
+var air = k.dusk ? [244, 150, 110] : [190, 218, 232]
+var sky = ctx.createLinearGradient(0, 0, 0, hz + 60)
+sky.addColorStop(0, k.dusk ? '#3a2450' : '#5a9ccc')
+sky.addColorStop(1, 'rgb(' + air.join(',') + ')')
+ctx.fillStyle = sky
+ctx.fillRect(0, 0, W, H)
+if (k.dusk) { ctx.fillStyle = '#ffd9a0'; ctx.beginPath(); ctx.arc(W * 0.66, hz - 12, 30, 0, Math.PI * 2); ctx.fill() }
+var here = state.high[(Math.floor(state.y) &amp; 255) * n + (Math.floor(state.x) &amp; 255)], eye = Math.max(k.alt + 22, here + 34), cols = 256, cw = W / cols
+for (var c = 0; c &lt; cols; c++) {
+  var a = state.a + (c / cols - 0.5) * 1.25, dx = Math.cos(a), dy = Math.sin(a), flat = Math.cos(a - state.a), top = H, step = 1
+  for (var z = 2; z &lt; far &amp;&amp; top &gt; 0; z += step) {
+    var i = (Math.floor(state.y + dy * z) &amp; 255) * n + (Math.floor(state.x + dx * z) &amp; 255)
+    var sy = Math.floor((eye - state.high[i]) / (z * flat) * 230 + hz)
+    if (sy &lt; top) {
+      var f = Math.min(1, Math.pow(z / far, 1.7)), o = i * 3, s = k.dusk ? 0.8 : 1
+      ctx.fillStyle = 'rgb(' + Math.round(state.col[o] * s * (1 - f) + air[0] * f) + ',' + Math.round(state.col[o + 1] * s * (1 - f) + air[1] * f) + ',' + Math.round(state.col[o + 2] * s * (1 - f) + air[2] * f) + ')'
+      sy = Math.max(0, sy)
+      ctx.fillRect(c * cw, sy, cw + 0.5, top - sy)
+      top = sy
+    }
+    step *= 1.012
+  }
+}
+}</pre>
+<p class="meta"><a href="./">more of these</a></p>
+</main>
+<script>
+(function () {
+  var canvas = document.getElementById('c'), ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height
+  function setup(ctx, W, H) {
+{
+var k = { dusk: 0, alt: 92, sea: 70 }
+Object.assign(k, {"dusk":1})
+var n = 256, high = new Float32Array(n * n), col = new Uint8Array(n * n * 3), amp = 150
+for (var size = 64; size >= 2; size /= 2) {
+  var m = n / size, r = new Float32Array(m * m)
+  for (var q = 0; q < r.length; q++) r[q] = Math.random()
+  for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
+    var fx = x / size, fy = y / size, ix = Math.floor(fx), iy = Math.floor(fy), u = fx - ix, v = fy - iy
+    u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v)
+    var a = r[(iy % m) * m + ix % m], b = r[(iy % m) * m + (ix + 1) % m], c = r[((iy + 1) % m) * m + ix % m], e = r[((iy + 1) % m) * m + (ix + 1) % m]
+    high[y * n + x] += (a + (b - a) * u + (c - a) * v + (a - b - c + e) * u * v) * amp
+  }
+  amp *= 0.47
+}
+for (var i = 0; i < n * n; i++) {
+  var h = high[i] = (high[i] - 92) * 1.15 + 30, lit = Math.max(-34, Math.min(34, (h - ((high[(i + 1) % (n * n)] - 92) * 1.15 + 30)) * 7))
+  var p = h < k.sea ? [34, 96, 132] : h < k.sea + 5 ? [226, 204, 150] : h < k.sea + 34 ? [92, 140, 66] : h < k.sea + 56 ? [122, 112, 96] : [240, 240, 244]
+  if (h < k.sea) { lit = Math.max(-22, (h - k.sea) * 0.7); high[i] = k.sea }
+  col[i * 3] = Math.max(0, Math.min(255, p[0] + lit)); col[i * 3 + 1] = Math.max(0, Math.min(255, p[1] + lit)); col[i * 3 + 2] = Math.max(0, Math.min(255, p[2] + lit))
+}
+// begin over the widest water there is
+var at = 0, least = Infinity
+for (var sy = 0; sy < n; sy += 8) for (var sx = 0; sx < n; sx += 8) {
+  var sum = 0
+  for (var oy = -40; oy <= 40; oy += 8) for (var ox = -40; ox <= 40; ox += 8) sum += high[((sy + oy) & 255) * n + ((sx + ox) & 255)]
+  if (sum < least) { least = sum; at = sy * n + sx }
+}
+return { k: k, n: n, high: high, col: col, x: at % n, y: Math.floor(at / n), a: 0.6, turn: 0 }
+}
+  }
+  function update(state, t, W, H) {
+{
+// look a way ahead to each side, and lean to the lower ground
+function ahead(off) { var s = 0; for (var z = 14; z < 74; z += 12) s += state.high[(Math.floor(state.y + Math.sin(state.a + off) * z) & 255) * state.n + (Math.floor(state.x + Math.cos(state.a + off) * z) & 255)]; return s }
+var want = Math.max(-1, Math.min(1, (ahead(-0.5) - ahead(0.5)) / 60)) * 0.016 + Math.sin(t / 110) * 0.003
+state.turn += (want - state.turn) * 0.05
+state.a += state.turn
+state.x += Math.cos(state.a) * 0.8
+state.y += Math.sin(state.a) * 0.8
+}
+  }
+  function render(ctx, state, t, W, H) {
+{
+var k = state.k, n = state.n, hz = 170, far = 190
+var air = k.dusk ? [244, 150, 110] : [190, 218, 232]
+var sky = ctx.createLinearGradient(0, 0, 0, hz + 60)
+sky.addColorStop(0, k.dusk ? '#3a2450' : '#5a9ccc')
+sky.addColorStop(1, 'rgb(' + air.join(',') + ')')
+ctx.fillStyle = sky
+ctx.fillRect(0, 0, W, H)
+if (k.dusk) { ctx.fillStyle = '#ffd9a0'; ctx.beginPath(); ctx.arc(W * 0.66, hz - 12, 30, 0, Math.PI * 2); ctx.fill() }
+var here = state.high[(Math.floor(state.y) & 255) * n + (Math.floor(state.x) & 255)], eye = Math.max(k.alt + 22, here + 34), cols = 256, cw = W / cols
+for (var c = 0; c < cols; c++) {
+  var a = state.a + (c / cols - 0.5) * 1.25, dx = Math.cos(a), dy = Math.sin(a), flat = Math.cos(a - state.a), top = H, step = 1
+  for (var z = 2; z < far && top > 0; z += step) {
+    var i = (Math.floor(state.y + dy * z) & 255) * n + (Math.floor(state.x + dx * z) & 255)
+    var sy = Math.floor((eye - state.high[i]) / (z * flat) * 230 + hz)
+    if (sy < top) {
+      var f = Math.min(1, Math.pow(z / far, 1.7)), o = i * 3, s = k.dusk ? 0.8 : 1
+      ctx.fillStyle = 'rgb(' + Math.round(state.col[o] * s * (1 - f) + air[0] * f) + ',' + Math.round(state.col[o + 1] * s * (1 - f) + air[1] * f) + ',' + Math.round(state.col[o + 2] * s * (1 - f) + air[2] * f) + ')'
+      sy = Math.max(0, sy)
+      ctx.fillRect(c * cw, sy, cw + 0.5, top - sy)
+      top = sy
+    }
+    step *= 1.012
+  }
+}
+}
+  }
+  var state = setup(ctx, W, H) || {}, t = 0
+  var steps = Math.max(1, Math.min(32, (state.steps | 0) || 1))
+  function frame() { for (var i = 0; i < steps; i++) update(state, t, W, H); render(ctx, state, t, W, H); t++; requestAnimationFrame(frame) }
+  frame()
+})()
+</script></body></html>
