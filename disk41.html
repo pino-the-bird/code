@@ -1,0 +1,91 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DISK 41 SUDOKU</title><style>body{margin:0;background:#141210;color:#e8e2d6;font-family:monospace;line-height:1.5}main{max-width:680px;margin:32px auto;padding:0 16px}canvas{display:block;margin:0 auto 20px;max-width:100%;background:#000}pre{background:#1e1a17;padding:12px;overflow:auto;border-radius:6px;font-size:12.5px}a{color:#e8b86d}h1{font-weight:normal;font-size:20px}p.meta{color:#9a9186;font-size:13px}</style></head>
+<body><main>
+<h1>DISK 41 / SUDOKU</h1>
+<p>a number puzzle set by a man who was trying to make the hardest one he could. it fills in whatever can only be one thing, and when it is stuck it guesses in the square with the fewest choices, carries on, and takes it all back when it goes wrong. it says how many times it was wrong</p>
+<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe. the grid is one Arto Inkala published in 2012 as the hardest he could make; the solver was written for the cafe.</p>
+<p class="meta">what it printed:</p>
+<pre>SUDOKU
+
+   8 . . | . . . | . . . 
+   . . 3 | 6 . . | . . . 
+   . 7 . | . 9 . | 2 . . 
+   ------+-------+------
+   . 5 . | . . 7 | . . . 
+   . . . | . 4 5 | 7 . . 
+   . . . | 1 . . | . 3 . 
+   ------+-------+------
+   . . 1 | . . . | . 6 8 
+   . . 8 | 5 . . | . 1 . 
+   . 9 . | . . . | 4 . . 
+
+21 numbers to begin with. after everything that has to be so: 21. that is no help at all, so it guesses.
+
+   8 1 2 | 7 5 3 | 6 4 9 
+   9 4 3 | 6 8 2 | 1 7 5 
+   6 7 5 | 4 9 1 | 2 8 3 
+   ------+-------+------
+   1 5 4 | 2 3 7 | 8 9 6 
+   3 6 9 | 8 4 5 | 7 2 1 
+   2 8 7 | 1 6 9 | 5 3 4 
+   ------+-------+------
+   5 2 1 | 9 7 4 | 3 6 8 
+   4 3 8 | 5 2 6 | 9 1 7 
+   7 9 6 | 3 1 8 | 4 5 2 
+
+1850 guesses, 1837 of them wrong, never more than 20 deep.</pre>
+<p class="meta">what is on the disk:</p>
+<pre>var rows = ['8........', '..36.....', '.7..9.2..', '.5...7...', '....457..', '...1...3.', '..1....68', '..85...1.', '.9....4..']
+var ALL = 511, guesses = 0, wrong = 0, deepest = 0
+var peers = []
+for (var i = 0; i &lt; 81; i++) {
+  var r = Math.floor(i / 9), c = i % 9, p = []
+  for (var j = 0; j &lt; 81; j++) { var R = Math.floor(j / 9), C = j % 9; if (j !== i &amp;&amp; (R === r || C === c || (Math.floor(R / 3) === Math.floor(r / 3) &amp;&amp; Math.floor(C / 3) === Math.floor(c / 3)))) p.push(j) }
+  peers.push(p)
+}
+function bits(n) { var b = 0; while (n) { b += n &amp; 1; n &gt;&gt;= 1 } return b }
+// this square is this: cross it out everywhere it can be seen from, and whatever is left with one choice is that
+function put(g, i, bit) {
+  if (!(g[i] &amp; bit)) return false
+  g[i] = bit
+  for (var q = 0; q &lt; 20; q++) {
+    var j = peers[i][q]
+    if (!(g[j] &amp; bit)) continue
+    g[j] &amp;= ~bit
+    if (!g[j]) return false
+    if (bits(g[j]) === 1 &amp;&amp; !put(g, j, g[j])) return false
+  }
+  return true
+}
+function solve(g, deep) {
+  deepest = Math.max(deepest, deep)
+  var at = -1, least = 10
+  for (var i = 0; i &lt; 81; i++) { var b = bits(g[i]); if (b &gt; 1 &amp;&amp; b &lt; least) { least = b; at = i } }
+  if (at &lt; 0) return g
+  for (var v = 1; v &lt;= 256; v &lt;&lt;= 1) if (g[at] &amp; v) {
+    guesses++
+    var next = g.slice()
+    if (put(next, at, v)) { var done = solve(next, deep + 1); if (done) return done }
+    wrong++
+  }
+  return null
+}
+function show(read) {
+  for (var r = 0; r &lt; 9; r++) { if (r &amp;&amp; r % 3 === 0) print('   ------+-------+------'); var s = '   '; for (var c = 0; c &lt; 9; c++) s += (c &amp;&amp; c % 3 === 0 ? '| ' : '') + read(r * 9 + c) + ' '; print(s) }
+}
+print('SUDOKU')
+print('')
+show(function (i) { var ch = rows[Math.floor(i / 9)][i % 9]; return ch })
+var g = []; for (var k = 0; k &lt; 81; k++) g.push(ALL)
+var given = 0
+rows.join('').split('').forEach(function (ch, i) { if (ch !== '.') { given++; put(g, i, 1 &lt;&lt; (Number(ch) - 1)) } })
+var left = g.filter(function (x) { return bits(x) &gt; 1 }).length
+print('')
+print(given + ' numbers to begin with. after everything that has to be so: ' + (81 - left) + '. that is no help at all, so it guesses.')
+print('')
+var out = solve(g, 0)
+show(function (i) { return Math.log2(out[i]) + 1 })
+print('')
+print(guesses + ' guesses, ' + wrong + ' of them wrong, never more than ' + deepest + ' deep.')</pre>
+<p class="meta"><a href="./">more of these</a></p>
+</main></body></html>
