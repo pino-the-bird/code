@@ -4,10 +4,10 @@
 <h1>DISK 30 / TEXMAP</h1>
 <canvas id="c" width="512" height="512"></canvas>
 <p>falling down a tunnel that has no end and is not there. for every dot on the screen somebody worked out beforehand how far down the tunnel it would be and how far round, and after that each frame only slides a picture along. the trick let slow machines look like fast ones</p>
-<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe, with brick walls. the demo makers of the early nineties, on the Amiga and the PC; written for the cafe.</p>
+<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe, with with a twist (run 2 times). the demo makers of the early nineties, on the Amiga and the PC; written for the cafe.</p>
 <pre>function setup(ctx, W, H) {
 var k = { twist: 0, brick: 0, speed: 3 }
-Object.assign(k, {"brick":1})
+Object.assign(k, {"twist":1.6})
 var n = 256, big = n * 2, ang = new Float32Array(big * big), dep = new Float32Array(big * big)
 for (var y = 0; y &lt; big; y++) for (var x = 0; x &lt; big; x++) {
   var dx = x - n + 0.5, dy = y - n + 0.5, r = Math.hypot(dx, dy), i = y * big + x
@@ -57,7 +57,7 @@ ctx.drawImage(state.c, 0, 0, W, H)
   function setup(ctx, W, H) {
 {
 var k = { twist: 0, brick: 0, speed: 3 }
-Object.assign(k, {"brick":1})
+Object.assign(k, {"twist":1.6})
 var n = 256, big = n * 2, ang = new Float32Array(big * big), dep = new Float32Array(big * big)
 for (var y = 0; y < big; y++) for (var x = 0; x < big; x++) {
   var dx = x - n + 0.5, dy = y - n + 0.5, r = Math.hypot(dx, dy), i = y * big + x
