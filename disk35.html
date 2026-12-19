@@ -1,0 +1,130 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DISK 35 SIX SORTS</title><style>body{margin:0;background:#141210;color:#e8e2d6;font-family:monospace;line-height:1.5}main{max-width:680px;margin:32px auto;padding:0 16px}canvas{display:block;margin:0 auto 20px;max-width:100%;background:#000}pre{background:#1e1a17;padding:12px;overflow:auto;border-radius:6px;font-size:12.5px}a{color:#e8b86d}h1{font-weight:normal;font-size:20px}p.meta{color:#9a9186;font-size:13px}</style></head>
+<body><main>
+<h1>DISK 35 / SIX SORTS</h1>
+<canvas id="c" width="512" height="512"></canvas>
+<p>a race. the same shuffled row of colours six times over, put back in order six different ways, every one allowed the same number of moves a second. the top one is how most people would do it with a hand of cards. three of them are finished before it has got going</p>
+<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe. bubble, insertion, selection, shell (Donald Shell, 1959), heap (J. W. J. Williams, 1964) and quick (Tony Hoare, 1959); written for the cafe.</p>
+<pre>function setup(ctx, W, H) {
+var k = { mess: 1, back: 0, n: 72 }
+/*TWEAK*/
+function begin() {
+  var n = k.n, a0 = []
+  for (var i = 0; i &lt; n; i++) a0.push(k.back ? n - 1 - i : i)
+  if (!k.back) for (var j = n - 1; j &gt; 0; j--) if (Math.random() &lt; k.mess) { var o = Math.floor(Math.random() * (j + 1)), h = a0[j]; a0[j] = a0[o]; a0[o] = h }
+  // every look and every move is one go, written down as what is now where (a look changes nothing)
+  function taped(sort) {
+    var a = a0.slice(), tape = []
+    var less = function (i, j) { tape.push([i, -1]); return a[i] &lt; a[j] }
+    var swap = function (i, j) { var h = a[i]; a[i] = a[j]; a[j] = h; tape.push([i, a[i], j, a[j]]) }
+    sort(n, less, swap)
+    return { now: a0.slice(), tape: tape, at: 0 }
+  }
+  return [
+    function (n, less, swap) { for (var e = n - 1, hot = true; hot; e--) { hot = false; for (var i = 0; i &lt; e; i++) if (less(i + 1, i)) { swap(i, i + 1); hot = true } } },
+    function (n, less, swap) { for (var i = 1; i &lt; n; i++) for (var j = i; j &gt; 0 &amp;&amp; less(j, j - 1); j--) swap(j, j - 1) },
+    function (n, less, swap) { for (var i = 0; i &lt; n - 1; i++) { var m = i; for (var j = i + 1; j &lt; n; j++) if (less(j, m)) m = j; if (m !== i) swap(i, m) } },
+    function (n, less, swap) { for (var g = n &gt;&gt; 1; g; g &gt;&gt;= 1) for (var i = g; i &lt; n; i++) for (var j = i; j &gt;= g &amp;&amp; less(j, j - g); j -= g) swap(j, j - g) },
+    function (n, less, swap) {
+      function sink(i, e) { for (;;) { var c = 2 * i + 1; if (c &gt;= e) return; if (c + 1 &lt; e &amp;&amp; less(c, c + 1)) c++; if (!less(i, c)) return; swap(i, c); i = c } }
+      for (var i = (n &gt;&gt; 1) - 1; i &gt;= 0; i--) sink(i, n)
+      for (var e = n - 1; e &gt; 0; e--) { swap(0, e); sink(0, e) }
+    },
+    function (n, less, swap) {
+      (function go(l, r) { if (l &gt;= r) return; swap((l + r) &gt;&gt; 1, r); var s = l; for (var i = l; i &lt; r; i++) if (less(i, r)) { if (i !== s) swap(i, s); s++ } if (s !== r) swap(s, r); go(l, s - 1); go(s + 1, r) })(0, n - 1)
+    },
+  ].map(taped)
+}
+return { k: k, rows: begin(), begin: begin, wait: 0 }
+}
+function update(state, t, W, H) {
+var busy = false, goes = Math.ceil(state.k.n * state.k.n / 260)
+state.rows.forEach(function (r) {
+  for (var q = 0; q &lt; goes &amp;&amp; r.at &lt; r.tape.length; q++, r.at++) { var m = r.tape[r.at]; if (m[1] &gt;= 0) { r.now[m[0]] = m[1]; r.now[m[2]] = m[3] } }
+  if (r.at &lt; r.tape.length) busy = true
+})
+if (!busy &amp;&amp; ++state.wait &gt; 120) { state.rows = state.begin(); state.wait = 0 }
+}
+function render(ctx, state, t, W, H) {
+ctx.fillStyle = '#14131d'
+ctx.fillRect(0, 0, W, H)
+var n = state.k.n, z = W / n, h = H / 6
+state.rows.forEach(function (r, y) {
+  for (var i = 0; i &lt; n; i++) {
+    var v = r.now[i] / n, tall = (h - 12) * (0.25 + 0.75 * v)
+    ctx.fillStyle = 'hsl(' + (200 + v * 200) % 360 + ', 72%, ' + (r.at &gt;= r.tape.length ? 66 : 56) + '%)'
+    ctx.fillRect(i * z, (y + 1) * h - 4 - tall, z + 0.4, tall)
+  }
+  if (r.at &lt; r.tape.length) { ctx.fillStyle = '#fff'; ctx.fillRect(r.tape[r.at][0] * z, (y + 1) * h - 3, z + 1, 3) }
+})
+}</pre>
+<p class="meta"><a href="./">more of these</a></p>
+</main>
+<script>
+(function () {
+  var canvas = document.getElementById('c'), ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height
+  function setup(ctx, W, H) {
+{
+var k = { mess: 1, back: 0, n: 72 }
+/*TWEAK*/
+function begin() {
+  var n = k.n, a0 = []
+  for (var i = 0; i < n; i++) a0.push(k.back ? n - 1 - i : i)
+  if (!k.back) for (var j = n - 1; j > 0; j--) if (Math.random() < k.mess) { var o = Math.floor(Math.random() * (j + 1)), h = a0[j]; a0[j] = a0[o]; a0[o] = h }
+  // every look and every move is one go, written down as what is now where (a look changes nothing)
+  function taped(sort) {
+    var a = a0.slice(), tape = []
+    var less = function (i, j) { tape.push([i, -1]); return a[i] < a[j] }
+    var swap = function (i, j) { var h = a[i]; a[i] = a[j]; a[j] = h; tape.push([i, a[i], j, a[j]]) }
+    sort(n, less, swap)
+    return { now: a0.slice(), tape: tape, at: 0 }
+  }
+  return [
+    function (n, less, swap) { for (var e = n - 1, hot = true; hot; e--) { hot = false; for (var i = 0; i < e; i++) if (less(i + 1, i)) { swap(i, i + 1); hot = true } } },
+    function (n, less, swap) { for (var i = 1; i < n; i++) for (var j = i; j > 0 && less(j, j - 1); j--) swap(j, j - 1) },
+    function (n, less, swap) { for (var i = 0; i < n - 1; i++) { var m = i; for (var j = i + 1; j < n; j++) if (less(j, m)) m = j; if (m !== i) swap(i, m) } },
+    function (n, less, swap) { for (var g = n >> 1; g; g >>= 1) for (var i = g; i < n; i++) for (var j = i; j >= g && less(j, j - g); j -= g) swap(j, j - g) },
+    function (n, less, swap) {
+      function sink(i, e) { for (;;) { var c = 2 * i + 1; if (c >= e) return; if (c + 1 < e && less(c, c + 1)) c++; if (!less(i, c)) return; swap(i, c); i = c } }
+      for (var i = (n >> 1) - 1; i >= 0; i--) sink(i, n)
+      for (var e = n - 1; e > 0; e--) { swap(0, e); sink(0, e) }
+    },
+    function (n, less, swap) {
+      (function go(l, r) { if (l >= r) return; swap((l + r) >> 1, r); var s = l; for (var i = l; i < r; i++) if (less(i, r)) { if (i !== s) swap(i, s); s++ } if (s !== r) swap(s, r); go(l, s - 1); go(s + 1, r) })(0, n - 1)
+    },
+  ].map(taped)
+}
+return { k: k, rows: begin(), begin: begin, wait: 0 }
+}
+  }
+  function update(state, t, W, H) {
+{
+var busy = false, goes = Math.ceil(state.k.n * state.k.n / 260)
+state.rows.forEach(function (r) {
+  for (var q = 0; q < goes && r.at < r.tape.length; q++, r.at++) { var m = r.tape[r.at]; if (m[1] >= 0) { r.now[m[0]] = m[1]; r.now[m[2]] = m[3] } }
+  if (r.at < r.tape.length) busy = true
+})
+if (!busy && ++state.wait > 120) { state.rows = state.begin(); state.wait = 0 }
+}
+  }
+  function render(ctx, state, t, W, H) {
+{
+ctx.fillStyle = '#14131d'
+ctx.fillRect(0, 0, W, H)
+var n = state.k.n, z = W / n, h = H / 6
+state.rows.forEach(function (r, y) {
+  for (var i = 0; i < n; i++) {
+    var v = r.now[i] / n, tall = (h - 12) * (0.25 + 0.75 * v)
+    ctx.fillStyle = 'hsl(' + (200 + v * 200) % 360 + ', 72%, ' + (r.at >= r.tape.length ? 66 : 56) + '%)'
+    ctx.fillRect(i * z, (y + 1) * h - 4 - tall, z + 0.4, tall)
+  }
+  if (r.at < r.tape.length) { ctx.fillStyle = '#fff'; ctx.fillRect(r.tape[r.at][0] * z, (y + 1) * h - 3, z + 1, 3) }
+})
+}
+  }
+  var state = setup(ctx, W, H) || {}, t = 0
+  var steps = Math.max(1, Math.min(32, (state.steps | 0) || 1))
+  function frame() { for (var i = 0; i < steps; i++) update(state, t, W, H); render(ctx, state, t, W, H); t++; requestAnimationFrame(frame) }
+  frame()
+})()
+</script></body></html>
