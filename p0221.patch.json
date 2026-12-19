@@ -1,0 +1,45 @@
+{
+  "space": {
+    "part": "solid",
+    "distance": 4.31,
+    "orbit": 0.329,
+    "steps": 64.637
+  },
+  "warps": [
+    {
+      "part": "repeat",
+      "cell": 2.5
+    },
+    {
+      "part": "spin",
+      "speed": 0.3
+    }
+  ],
+  "form": {
+    "part": "box",
+    "size": 1.2,
+    "round": 0.2
+  },
+  "with": {
+    "part": "weave",
+    "join": "melt",
+    "scale": 3,
+    "cover": 0.8,
+    "soft": 0.3
+  },
+  "colour": {
+    "palette": "ember",
+    "by": "height",
+    "shift": 0.2,
+    "spread": 1.5,
+    "glow": 0.8
+  },
+  "finish": {
+    "tone": "filmic",
+    "exposure": 1.2,
+    "grain": 0.02,
+    "vignette": 0.3
+  },
+  "speed": 0.5,
+  "samples": 2
+}
