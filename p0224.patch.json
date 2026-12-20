@@ -1,8 +1,9 @@
 {
   "space": {
-    "part": "polar",
-    "zoom": 1.052,
-    "arms": 2.586
+    "part": "cloud",
+    "distance": 2.568,
+    "steps": 20.729,
+    "density": 1.648
   },
   "warps": [
     {
@@ -11,7 +12,7 @@
     },
     {
       "part": "spin",
-      "speed": 0.3
+      "speed": 0.1
     },
     {
       "part": "breathe",
@@ -42,8 +43,8 @@
     "tone": "filmic",
     "exposure": 1.2,
     "grain": 0.02,
-    "vignette": 0.15
+    "vignette": 0.3
   },
-  "speed": 0.4,
+  "speed": 0.5,
   "samples": 2
 }
