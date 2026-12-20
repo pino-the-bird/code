@@ -1,0 +1,41 @@
+{
+  "space": {
+    "part": "flat",
+    "zoom": 2.5
+  },
+  "warps": [
+    {
+      "part": "repeat",
+      "cell": 1.855
+    },
+    {
+      "part": "spin",
+      "speed": 0.339
+    },
+    {
+      "part": "melt",
+      "amount": 0.308,
+      "scale": 1.113
+    }
+  ],
+  "form": {
+    "part": "box",
+    "size": 0.2,
+    "round": 0.052
+  },
+  "colour": {
+    "palette": "copper",
+    "by": "time",
+    "shift": 0.011,
+    "spread": 1.042,
+    "glow": 0.577
+  },
+  "finish": {
+    "tone": "filmic",
+    "exposure": 1.2,
+    "grain": 0.013,
+    "vignette": 0
+  },
+  "speed": 0.5,
+  "samples": 2
+}
