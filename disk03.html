@@ -4,10 +4,10 @@
 <h1>DISK 03 / PLASMA</h1>
 <canvas id="c" width="512" height="512"></canvas>
 <p>plasma, the moving oil-on-water colour the demo makers of the early nineties showed off with: four sine waves added together at every pixel, and the colours cycled through a palette so it never stops flowing</p>
-<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe, with faster (run 7 times). a demoscene classic; written again for the cafe.</p>
+<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe, with colder colours (run 8 times). a demoscene classic; written again for the cafe.</p>
 <pre>function setup(ctx, W, H) {
 var k = { hue: 0, speed: 1, scale: 1 }
-Object.assign(k, {"speed":3})
+Object.assign(k, {"hue":2})
 var n = 128
 var c = document.createElement('canvas')
 c.width = n
@@ -45,7 +45,7 @@ ctx.drawImage(state.c, 0, 0, W, H)
   function setup(ctx, W, H) {
 {
 var k = { hue: 0, speed: 1, scale: 1 }
-Object.assign(k, {"speed":3})
+Object.assign(k, {"hue":2})
 var n = 128
 var c = document.createElement('canvas')
 c.width = n
