@@ -1,26 +1,27 @@
-// Ghost Train Sky  seamless glitch line
+// Ghost Train Sky  Seamless Glitch
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0224.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
 const float P_w0_cell = 2.5;
-const float P_w1_speed = 0.3;
+const float P_w1_speed = 0.1;
 const float P_w2_amount = 0.22;
 const float P_w2_size = 1.0;
 const float P_a_size = 0.33;
 const float P_a_round = 0.003;
 const float P_b_scale = 4.15;
 const float P_b_thickness = 0.12;
-const float P_s_zoom = 1.052;
-const float P_s_arms = 2.586;
+const float P_s_distance = 2.568;
+const float P_s_steps = 20.729;
+const float P_s_density = 1.648;
 const float P_shift = 0.3;
 const float P_spread = 1.5;
 const float P_glow = 0.2;
 const float P_exposure = 1.2;
 const float P_grain = 0.02;
-const float P_vignette = 0.15;
-const float P_speed = 0.4;
+const float P_vignette = 0.3;
+const float P_speed = 0.5;
 
 float PAL_T = 0.0;
 
@@ -82,20 +83,31 @@ float field(vec3 p, float t) {
   float a = formA(p);
   float b = formB(p);
   a = min(a, b);
+  a = max(a, length(q) - 1.6);
   return a;
 }
 
 vec3 look(vec2 uv, float t) {
-  float r = max(length(uv), 1e-4);
-  // (tiled, so a form recurs all the way in and round: one form at the middle was missed by nearly every pixel)
-  // (and each tile the mirror of the next, so they meet: cut off at the edge of each, his fourth from the engine, p0029,
-  // went up with a hard line out to the right and a ring at every tile)
-  vec3 p = vec3(abs(mod(log(r) * P_s_zoom - t * 0.3 + 2.0, 4.0) - 2.0) - 1.0, abs(mod(atan(uv.y, uv.x) / 3.14159 * floor(P_s_arms) + 2.0, 4.0) - 2.0) - 1.0, 0.0) * 1.5;
-  float d = field(p, t);
-  float v = (d * 2.0);
-  vec3 col = pal(v) * smoothstep(0.02, -0.02, d);
-  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 4.0);
-  return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.15, r);
+  vec3 ro = vec3(0.0, 0.0, -P_s_distance);
+  vec3 rd = normalize(vec3(uv, 1.4));
+  // (it turns slowly whatever else it does: a cloud of a gyroid with a twist in it held still, and every shader moves)
+  ro.xz = rot(t * 0.25) * ro.xz;
+  rd.xz = rot(t * 0.25) * rd.xz;
+  vec3 col = vec3(0.0);
+  float z = 0.0;
+  for (int i = 0; i < 96; i++) {
+    if (float(i) >= P_s_steps) break;
+    vec3 p = ro + rd * z;
+    float d = field(p, t);
+    float s = 0.006 + abs(d) * 0.45;
+    float v = (d * 1.5);
+    col += pal(v) * P_s_density / s;
+    z += s;
+  }
+  // (squared, so the light gathers in bright cores with dark between, the way glow through a volume looks: summed flat
+  // it came out a white wash)
+  col *= 0.0012 * (0.35 + 0.65 * P_glow) * 36.0 / P_s_steps;
+  return col * col * 1.6;
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
