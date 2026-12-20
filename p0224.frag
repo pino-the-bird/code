@@ -1,23 +1,25 @@
-// Ghost Train Sky glitch line
+// Ghost Train Sweep
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0224.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 1.855;
-const float P_w1_speed = 0.339;
-const float P_w2_scale = 1.113;
-const float P_w2_amount = 0.308;
-const float P_a_size = 0.2;
-const float P_a_round = 0.052;
+const float P_w0_cell = 2.5;
+const float P_w1_speed = -0.118;
+const float P_w2_amount = 0.217;
+const float P_w2_size = 1.0;
+const float P_a_size = 0.329;
+const float P_a_round = 0.003;
+const float P_b_scale = 4.149;
+const float P_b_thickness = 0.118;
 const float P_s_zoom = 2.5;
-const float P_shift = 0.011;
-const float P_spread = 1.042;
-const float P_glow = 0.577;
+const float P_shift = 0.244;
+const float P_spread = 1.5;
+const float P_glow = 0.5;
 const float P_exposure = 1.2;
-const float P_grain = 0.013;
-const float P_vignette = 0.0;
-const float P_speed = 0.5;
+const float P_grain = 0.019;
+const float P_vignette = 0.228;
+const float P_speed = 0.546;
 
 float PAL_T = 0.0;
 
@@ -46,7 +48,7 @@ float fbm(vec3 p, float layers) {
 float smin(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0); return mix(b, a, h) - k * h * (1.0 - h); }
 
 
-vec3 pal(float x) { return vec3(0.45, 0.35, 0.3) + vec3(0.4, 0.3, 0.25) * cos(6.28318 * (vec3(1.0, 1.2, 1.5) * x * P_spread + vec3(0.0, 0.15, 0.4) + P_shift + PAL_T * 0.04)); }
+vec3 pal(float x) { return vec3(0.55, 0.62, 0.7) + vec3(0.4, 0.35, 0.3) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.6, 0.65, 0.7) + P_shift + PAL_T * 0.04)); }
 
 vec3 warp0(vec3 p, float t) {
   p = abs(mod(p + 1.5 * P_w0_cell, 2.0 * P_w0_cell) - P_w0_cell) - 0.5 * P_w0_cell;
@@ -59,12 +61,16 @@ vec3 warp1(vec3 p, float t) {
 }
 
 vec3 warp2(vec3 p, float t) {
-  vec3 q = p * P_w2_scale + t * 0.3; p += P_w2_amount * (vec3(noise(q), noise(q + 17.1), noise(q - 9.3)) - 0.5);
+  p *= 1.0 + P_w2_amount * sin(t * 2.0 - length(p) * P_w2_size);
   return p;
 }
 
 float formA(vec3 p) {
   vec3 q = abs(p) - vec3(P_a_size); return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0) - P_a_round;
+}
+
+float formB(vec3 p) {
+  vec3 q = p * P_b_scale; return (abs(dot(sin(q), cos(q.zxy))) - P_b_thickness) / P_b_scale;
 }
 
 float field(vec3 p, float t) {
@@ -73,13 +79,15 @@ float field(vec3 p, float t) {
   p = warp1(p, t);
   p = warp2(p, t);
   float a = formA(p);
+  float b = formB(p);
+  a = min(a, b);
   return a;
 }
 
 vec3 look(vec2 uv, float t) {
   vec3 p = vec3(uv * P_s_zoom, 0.0);
   float d = field(p, t);
-  float v = (d + t * 0.1);
+  float v = (length(uv) * 0.6);
   vec3 col = pal(v) * smoothstep(0.012 * P_s_zoom, -0.012 * P_s_zoom, d);
   col += pal(v + 0.15) * P_glow * exp(-abs(d) * 5.0 / P_s_zoom);
   return col + pal(v + 0.5) * 0.04;
