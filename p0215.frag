@@ -4,22 +4,17 @@
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 2.743;
-const float P_w1_speed = 1.5;
-const float P_w2_amount = 0.3;
-const float P_w2_size = 2.543;
-const float P_a_scale = 2.339;
-const float P_a_edge = 0.103;
-const float P_b_scale = 3.725;
-const float P_b_edge = 0.065;
-const float P_s_zoom = 1.996;
-const float P_shift = 0.33;
-const float P_spread = 1.494;
-const float P_glow = 0.8;
-const float P_exposure = 1.6;
-const float P_grain = 0.031;
-const float P_vignette = 0.353;
-const float P_speed = 1.5;
+const float P_w0_cell = 1.819;
+const float P_w1_speed = 0.942;
+const float P_a_size = 0.918;
+const float P_s_zoom = 2.258;
+const float P_shift = 0.291;
+const float P_spread = 1.146;
+const float P_glow = 0.2;
+const float P_exposure = 1.279;
+const float P_grain = 0.015;
+const float P_vignette = 0.22;
+const float P_speed = 1.13;
 
 float PAL_T = 0.0;
 
@@ -60,27 +55,15 @@ vec3 warp1(vec3 p, float t) {
   return p;
 }
 
-vec3 warp2(vec3 p, float t) {
-  p *= 1.0 + P_w2_amount * sin(t * 2.0 - length(p) * P_w2_size);
-  return p;
-}
-
 float formA(vec3 p) {
-  vec2 g = p.xy * P_a_scale; vec2 i = floor(g); vec2 f = fract(g); float a = 8.0; float b = 8.0; for (int y = -1; y <= 1; y++) { for (int x = -1; x <= 1; x++) { vec2 o = vec2(float(x), float(y)); vec2 c = o + vec2(hash(i + o), hash(i + o + 19.7)); float e = length(c - f); if (e < a) { b = a; a = e; } else if (e < b) { b = e; } } } return (P_a_edge - (b - a)) / P_a_scale;
-}
-
-float formB(vec3 p) {
-  vec2 g = p.xy * P_b_scale; vec2 i = floor(g); vec2 f = fract(g); float a = 8.0; float b = 8.0; for (int y = -1; y <= 1; y++) { for (int x = -1; x <= 1; x++) { vec2 o = vec2(float(x), float(y)); vec2 c = o + vec2(hash(i + o), hash(i + o + 19.7)); float e = length(c - f); if (e < a) { b = a; a = e; } else if (e < b) { b = e; } } } return (P_b_edge - (b - a)) / P_b_scale;
+  return length(p) - P_a_size;
 }
 
 float field(vec3 p, float t) {
   vec3 q = p;
   p = warp0(p, t);
   p = warp1(p, t);
-  p = warp2(p, t);
   float a = formA(p);
-  float b = formB(p);
-  a = max(a, b);
   return a;
 }
 
