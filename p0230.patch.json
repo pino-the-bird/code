@@ -1,0 +1,43 @@
+{
+  "space": {
+    "part": "cloud",
+    "distance": 2.3,
+    "steps": 39.245,
+    "density": 1.357
+  },
+  "warps": [
+    {
+      "part": "repeat",
+      "cell": 2
+    },
+    {
+      "part": "spin",
+      "speed": 0.15
+    },
+    {
+      "part": "breathe",
+      "amount": 0.2,
+      "size": 1
+    }
+  ],
+  "form": {
+    "part": "waves",
+    "size": 0.5,
+    "height": 0.05
+  },
+  "colour": {
+    "palette": "ember",
+    "by": "height",
+    "shift": 0.2,
+    "spread": 1.5,
+    "glow": 0.3
+  },
+  "finish": {
+    "tone": "filmic",
+    "exposure": 1.2,
+    "grain": 0.02,
+    "vignette": 0.3
+  },
+  "speed": 0.8,
+  "samples": 2
+}
