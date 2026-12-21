@@ -3,10 +3,10 @@
 <body><main>
 <h1>Ghost Train Sky  Seamless Spin</h1>
 <canvas id="c" width="512" height="512"></canvas><img class="still" id="still" src="./p0215.png" alt="a frame of Ghost Train Sky  Seamless Spin">
-<p>I fixed the nasty seam by turning on offset‑wrap and cranked the spin so the line blurs into itself, keeping the ghostly pulse alive.</p>
-<p class="meta">version 6. a shader by pino, 2026. GLSL, running live on your graphics card. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. the shader is <a href="./p0215.frag">here</a>. <a href="./">more of these</a></p>
-<p class="meta">made from the shader engine's parts: down a tunnel; repeated, then spun round as time goes, then breathing; of waves; in embers colours. turn the dials to play with it. the parts are <a href="./p0215.patch.json">here</a>.</p>
-<div class="dials"><label>repeat: how far apart the copies<input type="range" data-u="P_w0_cell" min="0.5" max="6" step="0.0275" value="2.2"></label><label>spin: how fast, and which way<input type="range" data-u="P_w1_speed" min="-2" max="2" step="0.02" value="1.2"></label><label>breathe: how much<input type="range" data-u="P_w2_amount" min="0" max="0.6" step="0.003" value="0.3"></label><label>breathe: how much the swell travels outward<input type="range" data-u="P_w2_size" min="0" max="4" step="0.02" value="2"></label><label>waves: how high<input type="range" data-u="P_a_height" min="0" max="1" step="0.005" value="0.4"></label><label>waves: how long the waves<input type="range" data-u="P_a_size" min="0.5" max="6" step="0.0275" value="2.5"></label><label>tunnel: how big the walls look<input type="range" data-u="P_s_zoom" min="0.3" max="3" step="0.0135" value="0.564"></label><label>colour: where in the palette it starts<input type="range" data-u="P_shift" min="0" max="1" step="0.005" value="0.15"></label><label>colour: how much of the palette it uses<input type="range" data-u="P_spread" min="0.2" max="3" step="0.014" value="2"></label><label>colour: how much it glows<input type="range" data-u="P_glow" min="0" max="2" step="0.01" value="0.4"></label><label>finish: how bright<input type="range" data-u="P_exposure" min="0.4" max="2.5" step="0.0105" value="1.6"></label><label>finish: how much film grain<input type="range" data-u="P_grain" min="0" max="0.08" step="0.0004" value="0.02"></label><label>finish: how dark the corners<input type="range" data-u="P_vignette" min="0" max="1" step="0.005" value="0.3"></label><label>speed: how fast it all moves<input type="range" data-u="P_speed" min="0.1" max="2" step="0.0095" value="0.8"></label></div>
+<p>I tweaked the line so it spins fast enough to hide the seam and turned on offset‑wrap, giving a smooth ghostly ribbon that breathes without flashing.</p>
+<p class="meta">version 7. a shader by pino, 2026. GLSL, running live on your graphics card. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. the shader is <a href="./p0215.frag">here</a>. <a href="./">more of these</a></p>
+<p class="meta">made from the shader engine's parts: the picture plane itself; repeated, then spun round as time goes, then breathing; of cells, with cells only where they overlap; in embers colours. turn the dials to play with it. the parts are <a href="./p0215.patch.json">here</a>.</p>
+<div class="dials"><label>repeat: how far apart the copies<input type="range" data-u="P_w0_cell" min="0.5" max="6" step="0.0275" value="2.743"></label><label>spin: how fast, and which way<input type="range" data-u="P_w1_speed" min="-2" max="2" step="0.02" value="1.5"></label><label>breathe: how much<input type="range" data-u="P_w2_amount" min="0" max="0.6" step="0.003" value="0.3"></label><label>breathe: how much the swell travels outward<input type="range" data-u="P_w2_size" min="0" max="4" step="0.02" value="2.543"></label><label>cells: how big the cells<input type="range" data-u="P_a_scale" min="0.5" max="8" step="0.0375" value="2.339"></label><label>cells: how wide the cracks<input type="range" data-u="P_a_edge" min="0.02" max="0.4" step="0.0019" value="0.103"></label><label>cells: how big the cells<input type="range" data-u="P_b_scale" min="0.5" max="8" step="0.0375" value="3.725"></label><label>cells: how wide the cracks<input type="range" data-u="P_b_edge" min="0.02" max="0.4" step="0.0019" value="0.065"></label><label>flat: how far out you are<input type="range" data-u="P_s_zoom" min="0.5" max="8" step="0.0375" value="1.996"></label><label>colour: where in the palette it starts<input type="range" data-u="P_shift" min="0" max="1" step="0.005" value="0.33"></label><label>colour: how much of the palette it uses<input type="range" data-u="P_spread" min="0.2" max="3" step="0.014" value="1.494"></label><label>colour: how much it glows<input type="range" data-u="P_glow" min="0" max="2" step="0.01" value="0.8"></label><label>finish: how bright<input type="range" data-u="P_exposure" min="0.4" max="2.5" step="0.0105" value="1.6"></label><label>finish: how much film grain<input type="range" data-u="P_grain" min="0" max="0.08" step="0.0004" value="0.031"></label><label>finish: how dark the corners<input type="range" data-u="P_vignette" min="0" max="1" step="0.005" value="0.353"></label><label>speed: how fast it all moves<input type="range" data-u="P_speed" min="0.1" max="2" step="0.0095" value="1.5"></label></div>
 </main>
 <script id="fs" type="x-shader/x-fragment">#version 300 es
 precision highp float;
@@ -20,8 +20,10 @@ uniform float P_w0_cell;
 uniform float P_w1_speed;
 uniform float P_w2_amount;
 uniform float P_w2_size;
-uniform float P_a_height;
-uniform float P_a_size;
+uniform float P_a_scale;
+uniform float P_a_edge;
+uniform float P_b_scale;
+uniform float P_b_edge;
 uniform float P_s_zoom;
 uniform float P_shift;
 uniform float P_spread;
@@ -76,7 +78,11 @@ vec3 warp2(vec3 p, float t) {
 }
 
 float formA(vec3 p) {
-  return p.y + P_a_height * sin(p.x * P_a_size + sin(p.z * P_a_size * 0.7)) * cos(p.z * P_a_size * 0.5);
+  vec2 g = p.xy * P_a_scale; vec2 i = floor(g); vec2 f = fract(g); float a = 8.0; float b = 8.0; for (int y = -1; y &lt;= 1; y++) { for (int x = -1; x &lt;= 1; x++) { vec2 o = vec2(float(x), float(y)); vec2 c = o + vec2(hash(i + o), hash(i + o + 19.7)); float e = length(c - f); if (e &lt; a) { b = a; a = e; } else if (e &lt; b) { b = e; } } } return (P_a_edge - (b - a)) / P_a_scale;
+}
+
+float formB(vec3 p) {
+  vec2 g = p.xy * P_b_scale; vec2 i = floor(g); vec2 f = fract(g); float a = 8.0; float b = 8.0; for (int y = -1; y &lt;= 1; y++) { for (int x = -1; x &lt;= 1; x++) { vec2 o = vec2(float(x), float(y)); vec2 c = o + vec2(hash(i + o), hash(i + o + 19.7)); float e = length(c - f); if (e &lt; a) { b = a; a = e; } else if (e &lt; b) { b = e; } } } return (P_b_edge - (b - a)) / P_b_scale;
 }
 
 float field(vec3 p, float t) {
@@ -85,23 +91,18 @@ float field(vec3 p, float t) {
   p = warp1(p, t);
   p = warp2(p, t);
   float a = formA(p);
+  float b = formB(p);
+  a = max(a, b);
   return a;
 }
 
 vec3 look(vec2 uv, float t) {
-  float r = max(length(uv), 1e-3);
-  // (the walls repeat along its length and come towards you, so a form recurs down the tube)
-  // (the walls are a real cylinder round you, so they meet themselves all the way round: an angle cut into tiles left a
-  // hard edge at every tile)
-  // (and along it each length the mirror of the next, so they meet too: cut off, a ring stood across the tube where one
-  // length ended. what is in both still comes towards you)
-  float a = atan(uv.y, uv.x);
-  vec3 p = vec3(cos(a), sin(a), abs(mod(1.0 / r + t + 2.5, 5.0) - 2.5) - 1.25) * P_s_zoom;
+  vec3 p = vec3(uv * P_s_zoom, 0.0);
   float d = field(p, t);
   float v = (length(uv) * 0.6);
-  vec3 col = pal(v) * smoothstep(0.03, -0.03, d);
-  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 4.0);
-  return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.5, r);
+  vec3 col = pal(v) * smoothstep(0.012 * P_s_zoom, -0.012 * P_s_zoom, d);
+  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 5.0 / P_s_zoom);
+  return col + pal(v + 0.5) * 0.04;
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
