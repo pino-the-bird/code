@@ -4,20 +4,22 @@
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 2.2;
-const float P_w1_speed = 1.2;
+const float P_w0_cell = 2.743;
+const float P_w1_speed = 1.5;
 const float P_w2_amount = 0.3;
-const float P_w2_size = 2.0;
-const float P_a_height = 0.4;
-const float P_a_size = 2.5;
-const float P_s_zoom = 0.564;
-const float P_shift = 0.15;
-const float P_spread = 2.0;
-const float P_glow = 0.4;
+const float P_w2_size = 2.543;
+const float P_a_scale = 2.339;
+const float P_a_edge = 0.103;
+const float P_b_scale = 3.725;
+const float P_b_edge = 0.065;
+const float P_s_zoom = 1.996;
+const float P_shift = 0.33;
+const float P_spread = 1.494;
+const float P_glow = 0.8;
 const float P_exposure = 1.6;
-const float P_grain = 0.02;
-const float P_vignette = 0.3;
-const float P_speed = 0.8;
+const float P_grain = 0.031;
+const float P_vignette = 0.353;
+const float P_speed = 1.5;
 
 float PAL_T = 0.0;
 
@@ -64,7 +66,11 @@ vec3 warp2(vec3 p, float t) {
 }
 
 float formA(vec3 p) {
-  return p.y + P_a_height * sin(p.x * P_a_size + sin(p.z * P_a_size * 0.7)) * cos(p.z * P_a_size * 0.5);
+  vec2 g = p.xy * P_a_scale; vec2 i = floor(g); vec2 f = fract(g); float a = 8.0; float b = 8.0; for (int y = -1; y <= 1; y++) { for (int x = -1; x <= 1; x++) { vec2 o = vec2(float(x), float(y)); vec2 c = o + vec2(hash(i + o), hash(i + o + 19.7)); float e = length(c - f); if (e < a) { b = a; a = e; } else if (e < b) { b = e; } } } return (P_a_edge - (b - a)) / P_a_scale;
+}
+
+float formB(vec3 p) {
+  vec2 g = p.xy * P_b_scale; vec2 i = floor(g); vec2 f = fract(g); float a = 8.0; float b = 8.0; for (int y = -1; y <= 1; y++) { for (int x = -1; x <= 1; x++) { vec2 o = vec2(float(x), float(y)); vec2 c = o + vec2(hash(i + o), hash(i + o + 19.7)); float e = length(c - f); if (e < a) { b = a; a = e; } else if (e < b) { b = e; } } } return (P_b_edge - (b - a)) / P_b_scale;
 }
 
 float field(vec3 p, float t) {
@@ -73,23 +79,18 @@ float field(vec3 p, float t) {
   p = warp1(p, t);
   p = warp2(p, t);
   float a = formA(p);
+  float b = formB(p);
+  a = max(a, b);
   return a;
 }
 
 vec3 look(vec2 uv, float t) {
-  float r = max(length(uv), 1e-3);
-  // (the walls repeat along its length and come towards you, so a form recurs down the tube)
-  // (the walls are a real cylinder round you, so they meet themselves all the way round: an angle cut into tiles left a
-  // hard edge at every tile)
-  // (and along it each length the mirror of the next, so they meet too: cut off, a ring stood across the tube where one
-  // length ended. what is in both still comes towards you)
-  float a = atan(uv.y, uv.x);
-  vec3 p = vec3(cos(a), sin(a), abs(mod(1.0 / r + t + 2.5, 5.0) - 2.5) - 1.25) * P_s_zoom;
+  vec3 p = vec3(uv * P_s_zoom, 0.0);
   float d = field(p, t);
   float v = (length(uv) * 0.6);
-  vec3 col = pal(v) * smoothstep(0.03, -0.03, d);
-  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 4.0);
-  return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.5, r);
+  vec3 col = pal(v) * smoothstep(0.012 * P_s_zoom, -0.012 * P_s_zoom, d);
+  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 5.0 / P_s_zoom);
+  return col + pal(v + 0.5) * 0.04;
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
