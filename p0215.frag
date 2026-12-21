@@ -1,25 +1,23 @@
-// Ghost Train Sky  Seamless Spin  Hue Drift
+// Ghost Train Sky  Seamless Spin
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0215.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 3.0;
-const float P_w1_speed = 0.15;
-const float P_w2_amount = 0.2;
-const float P_w2_size = 0.0;
+const float P_w0_cell = 2.2;
+const float P_w1_speed = 1.2;
+const float P_w2_amount = 0.3;
+const float P_w2_size = 2.0;
 const float P_a_height = 0.4;
 const float P_a_size = 2.5;
-const float P_s_distance = 2.298;
-const float P_s_steps = 21.0;
-const float P_s_density = 0.823;
-const float P_shift = 0.02;
-const float P_spread = 1.0;
-const float P_glow = 0.8;
-const float P_exposure = 1.2;
+const float P_s_zoom = 0.564;
+const float P_shift = 0.15;
+const float P_spread = 2.0;
+const float P_glow = 0.4;
+const float P_exposure = 1.6;
 const float P_grain = 0.02;
 const float P_vignette = 0.3;
-const float P_speed = 0.5;
+const float P_speed = 0.8;
 
 float PAL_T = 0.0;
 
@@ -75,43 +73,35 @@ float field(vec3 p, float t) {
   p = warp1(p, t);
   p = warp2(p, t);
   float a = formA(p);
-  a = max(a, length(q) - 1.6);
   return a;
 }
 
 vec3 look(vec2 uv, float t) {
-  vec3 ro = vec3(0.0, 0.0, -P_s_distance);
-  vec3 rd = normalize(vec3(uv, 1.4));
-  // (it turns slowly whatever else it does: a cloud of a gyroid with a twist in it held still, and every shader moves)
-  ro.xz = rot(t * 0.25) * ro.xz;
-  rd.xz = rot(t * 0.25) * rd.xz;
-  vec3 col = vec3(0.0);
-  float z = 0.0;
-  for (int i = 0; i < 96; i++) {
-    if (float(i) >= P_s_steps) break;
-    vec3 p = ro + rd * z;
-    float d = field(p, t);
-    float s = 0.006 + abs(d) * 0.45;
-    float v = (z * 0.25);
-    col += pal(v) * P_s_density / s;
-    z += s;
-  }
-  // (squared, so the light gathers in bright cores with dark between, the way glow through a volume looks: summed flat
-  // it came out a white wash)
-  col *= 0.0012 * (0.35 + 0.65 * P_glow) * 36.0 / P_s_steps;
-  return col * col * 1.6;
+  float r = max(length(uv), 1e-3);
+  // (the walls repeat along its length and come towards you, so a form recurs down the tube)
+  // (the walls are a real cylinder round you, so they meet themselves all the way round: an angle cut into tiles left a
+  // hard edge at every tile)
+  // (and along it each length the mirror of the next, so they meet too: cut off, a ring stood across the tube where one
+  // length ended. what is in both still comes towards you)
+  float a = atan(uv.y, uv.x);
+  vec3 p = vec3(cos(a), sin(a), abs(mod(1.0 / r + t + 2.5, 5.0) - 2.5) - 1.25) * P_s_zoom;
+  float d = field(p, t);
+  float v = (length(uv) * 0.6);
+  vec3 col = pal(v) * smoothstep(0.03, -0.03, d);
+  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 4.0);
+  return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.5, r);
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   float t = iTime * P_speed;
   PAL_T = t;
   vec3 col = vec3(0.0);
-  for (int j = 0; j < 1; j++) {
-    vec2 o = vec2(float(j % 1), float(j / 1)) / 1.0 - 0.0;
+  for (int j = 0; j < 4; j++) {
+    vec2 o = vec2(float(j % 2), float(j / 2)) / 2.0 - 0.25;
     vec2 uv = (2.0 * (fragCoord + o) - iResolution.xy) / iResolution.y;
     col += look(uv, t);
   }
-  vec3 c = col / 1.0 * P_exposure;
+  vec3 c = col / 4.0 * P_exposure;
   c = clamp((c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14), 0.0, 1.0);
   vec2 q = fragCoord / iResolution.xy - 0.5;
   c *= 1.0 - P_vignette * dot(q, q) * 2.0;
