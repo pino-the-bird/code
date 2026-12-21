@@ -1,18 +1,21 @@
-// Ghost Train Sky  Seamless Spin
+// Ghost Train Sky  seamfree glitch
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0215.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 1.819;
-const float P_w1_speed = 0.942;
-const float P_a_size = 0.918;
-const float P_s_zoom = 2.258;
-const float P_shift = 0.291;
-const float P_spread = 1.146;
-const float P_glow = 0.2;
-const float P_exposure = 1.279;
-const float P_grain = 0.015;
+const float P_w0_cell = 0.885;
+const float P_w1_speed = 0.719;
+const float P_w2_amount = 0.186;
+const float P_w2_size = 0.96;
+const float P_a_spacing = 0.327;
+const float P_a_thickness = 0.016;
+const float P_s_zoom = 2.053;
+const float P_shift = 0.431;
+const float P_spread = 1.047;
+const float P_glow = 0.373;
+const float P_exposure = 1.112;
+const float P_grain = 0.011;
 const float P_vignette = 0.22;
 const float P_speed = 1.13;
 
@@ -55,14 +58,20 @@ vec3 warp1(vec3 p, float t) {
   return p;
 }
 
+vec3 warp2(vec3 p, float t) {
+  p *= 1.0 + P_w2_amount * sin(t * 2.0 - length(p) * P_w2_size);
+  return p;
+}
+
 float formA(vec3 p) {
-  return length(p) - P_a_size;
+  return abs(mod(length(p), P_a_spacing) - 0.5 * P_a_spacing) - P_a_thickness;
 }
 
 float field(vec3 p, float t) {
   vec3 q = p;
   p = warp0(p, t);
   p = warp1(p, t);
+  p = warp2(p, t);
   float a = formA(p);
   return a;
 }
