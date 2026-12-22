@@ -1,20 +1,22 @@
-// Ghost Train singlepixel line
+// Ghost Train Sky  Seamless Breathing Line
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0210.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 3.0;
-const float P_a_size = 1.0;
-const float P_s_slices = 3.51;
-const float P_s_zoom = 2.741;
+const float P_w0_amount = 0.452;
+const float P_w0_size = 1.827;
+const float P_w1_cell = 2.116;
+const float P_a_size = 0.2;
+const float P_a_round = 0.0;
+const float P_s_zoom = 2.929;
 const float P_shift = 0.3;
 const float P_spread = 1.2;
-const float P_glow = 0.6;
-const float P_exposure = 1.2;
-const float P_grain = 0.02;
+const float P_glow = 0.705;
+const float P_exposure = 1.272;
+const float P_grain = 0.019;
 const float P_vignette = 0.3;
-const float P_speed = 0.6;
+const float P_speed = 1.2;
 
 float PAL_T = 0.0;
 
@@ -46,26 +48,29 @@ float smin(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k,
 vec3 pal(float x) { return vec3(0.5, 0.3, 0.2) + vec3(0.5, 0.35, 0.25) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.0, 0.1, 0.2) + P_shift + PAL_T * 0.04)); }
 
 vec3 warp0(vec3 p, float t) {
-  p = abs(mod(p + 1.5 * P_w0_cell, 2.0 * P_w0_cell) - P_w0_cell) - 0.5 * P_w0_cell;
+  p *= 1.0 + P_w0_amount * sin(t * 2.0 - length(p) * P_w0_size);
+  return p;
+}
+
+vec3 warp1(vec3 p, float t) {
+  p = abs(mod(p + 1.5 * P_w1_cell, 2.0 * P_w1_cell) - P_w1_cell) - 0.5 * P_w1_cell;
   return p;
 }
 
 float formA(vec3 p) {
-  return length(p) - P_a_size;
+  vec3 q = abs(p) - vec3(P_a_size); return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0) - P_a_round;
 }
 
 float field(vec3 p, float t) {
   vec3 q = p;
   p = warp0(p, t);
+  p = warp1(p, t);
   float a = formA(p);
   return a;
 }
 
 vec3 look(vec2 uv, float t) {
-  float n = 6.28318 / floor(P_s_slices);
-  float a = abs(mod(atan(uv.y, uv.x), n) - 0.5 * n);
-  vec2 q = vec2(cos(a), sin(a)) * length(uv);
-  vec3 p = vec3(q * P_s_zoom, 0.0);
+  vec3 p = vec3(uv * P_s_zoom, 0.0);
   float d = field(p, t);
   float v = (d * 2.0);
   vec3 col = pal(v) * smoothstep(0.012 * P_s_zoom, -0.012 * P_s_zoom, d);
