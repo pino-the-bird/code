@@ -4,10 +4,10 @@
 <h1>DISK 34 / TREMAUX</h1>
 <canvas id="c" width="512" height="512"></canvas>
 <p>a maze digging itself. one digger wanders into any square it has not been in, and when it is boxed in it walks back along its own steps until there is somewhere new to go. then water is let in at one corner and spreads at the same speed down every passage, so the colour says how far the walk would be</p>
-<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe, with flood it faster. the depth-first search Charles Trémaux used for getting out of mazes, about 1880; written for the cafe.</p>
+<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe (run 2 times). the depth-first search Charles Trémaux used for getting out of mazes, about 1880; written for the cafe.</p>
 <pre>function setup(ctx, W, H) {
 var k = { straight: 0, n: 40, rush: 1 }
-Object.assign(k, {"rush":4})
+/*TWEAK*/
 var n = k.n, open = new Uint8Array(n * n), far = new Int32Array(n * n).fill(-1)
 return { k: k, n: n, open: open, been: new Uint8Array(n * n), way: [0], last: 0, far: far, edge: null, wait: 0, most: 1 }
 }
@@ -70,7 +70,7 @@ ctx.strokeRect(1, 1, W - 2, H - 2)
   function setup(ctx, W, H) {
 {
 var k = { straight: 0, n: 40, rush: 1 }
-Object.assign(k, {"rush":4})
+/*TWEAK*/
 var n = k.n, open = new Uint8Array(n * n), far = new Int32Array(n * n).fill(-1)
 return { k: k, n: n, open: open, been: new Uint8Array(n * n), way: [0], last: 0, far: far, edge: null, wait: 0, most: 1 }
 }
