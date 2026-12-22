@@ -1,0 +1,32 @@
+{
+  "space": {
+    "part": "kaleidoscope",
+    "zoom": 2.741,
+    "slices": 3.51
+  },
+  "warps": [
+    {
+      "part": "repeat",
+      "cell": 3
+    }
+  ],
+  "form": {
+    "part": "sphere",
+    "size": 1
+  },
+  "colour": {
+    "palette": "ember",
+    "by": "field",
+    "shift": 0.3,
+    "spread": 1.2,
+    "glow": 0.6
+  },
+  "finish": {
+    "tone": "filmic",
+    "exposure": 1.2,
+    "grain": 0.02,
+    "vignette": 0.3
+  },
+  "speed": 0.6,
+  "samples": 2
+}
