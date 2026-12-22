@@ -1,8 +1,8 @@
 {
   "space": {
     "part": "polar",
-    "zoom": 2.339,
-    "arms": 5.754
+    "zoom": 1.111,
+    "arms": 3.459
   },
   "warps": [
     {
@@ -12,11 +12,7 @@
     },
     {
       "part": "repeat",
-      "cell": 2
-    },
-    {
-      "part": "twist",
-      "amount": 0.5
+      "cell": 1
     }
   ],
   "form": {
@@ -29,7 +25,7 @@
     "by": "depth",
     "shift": 0.3,
     "spread": 1.2,
-    "glow": 0.8
+    "glow": 0.5
   },
   "finish": {
     "tone": "filmic",
@@ -37,6 +33,6 @@
     "grain": 0.02,
     "vignette": 0.3
   },
-  "speed": 0.4,
+  "speed": 0.6,
   "samples": 2
 }
