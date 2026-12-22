@@ -4,10 +4,10 @@
 <h1>DISK 29 / EPICYCLES</h1>
 <canvas id="c" width="512" height="512"></canvas>
 <p>forty circles, each riding on the edge of the one before and each turning at its own steady speed. the pen on the end of the last one draws a kiwi. any line that joins up with itself can be taken apart into circles like this, and put back together by turning them</p>
-<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe, with just the line. Joseph Fourier, 1822, and the old astronomers who put the planets on circles on circles; written for the cafe.</p>
+<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe (run 2 times). Joseph Fourier, 1822, and the old astronomers who put the planets on circles on circles; written for the cafe.</p>
 <pre>function setup(ctx, W, H) {
 var k = { n: 40, arms: 1 }
-Object.assign(k, {"arms":0})
+/*TWEAK*/
 // a kiwi, facing left: round its back, down the two legs, along the belly and out to the end of the beak and back
 var pts = [[-30, -62], [0, -84], [40, -92], [84, -80], [116, -46], [126, -4], [116, 34], [92, 60], [66, 74], [62, 104], [84, 122], [58, 118], [34, 126], [48, 106], [48, 80], [22, 84], [10, 106], [30, 124], [4, 120], [-20, 126], [-4, 106], [-2, 80], [-28, 66], [-50, 42], [-62, 12], [-74, -8], [-92, -8], [-124, 22], [-160, 66], [-134, 20], [-114, -22], [-108, -46], [-92, -66], [-66, -72]]
 var N = 400, line = []
@@ -70,7 +70,7 @@ ctx.fill()
   function setup(ctx, W, H) {
 {
 var k = { n: 40, arms: 1 }
-Object.assign(k, {"arms":0})
+/*TWEAK*/
 // a kiwi, facing left: round its back, down the two legs, along the belly and out to the end of the beak and back
 var pts = [[-30, -62], [0, -84], [40, -92], [84, -80], [116, -46], [126, -4], [116, 34], [92, 60], [66, 74], [62, 104], [84, 122], [58, 118], [34, 126], [48, 106], [48, 80], [22, 84], [10, 106], [30, 124], [4, 120], [-20, 126], [-4, 106], [-2, 80], [-28, 66], [-50, 42], [-62, 12], [-74, -8], [-92, -8], [-124, 22], [-160, 66], [-134, 20], [-114, -22], [-108, -46], [-92, -66], [-66, -72]]
 var N = 400, line = []
