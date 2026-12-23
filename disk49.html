@@ -1,0 +1,57 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DISK 49 BUFFON</title><style>body{margin:0;background:#141210;color:#e8e2d6;font-family:monospace;line-height:1.5}main{max-width:680px;margin:32px auto;padding:0 16px}canvas{display:block;margin:0 auto 20px;max-width:100%;background:#000}pre{background:#1e1a17;padding:12px;overflow:auto;border-radius:6px;font-size:12.5px}a{color:#e8b86d}h1{font-weight:normal;font-size:20px}p.meta{color:#9a9186;font-size:13px}</style></head>
+<body><main>
+<h1>DISK 49 / BUFFON</h1>
+<p>drop a needle on a floor of boards, over and over, and count how often it lands across a gap. out of nothing but that comes pi, the number that belongs to circles, and there is not a circle anywhere in the room. it drops a million of them and shows how slowly it homes in</p>
+<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe. the Comte de Buffon, 1777; written for the cafe.</p>
+<p class="meta">what it printed:</p>
+<pre>a floor with eleven needles on it:
+
+  :           :        ***:           : **        :           :
+  :           : **  ****  :           :  **    *  : *         :
+  :           :  ***    ****          :   **** *  :**         :
+  :           :** ******  :      ************  * ***          :
+  :           :  ******* ***          :     ** ***:           :
+  :           :   ****** *:******     :       *** :           :
+  :           *****     **:      ******     ***** :           :
+  :          **          *:           :    **   * :           :
+  :           :          *:           :           :           :
+
+dropped      crossed       so pi is about    out by
+      10           7           2.85714      0.28445
+     100          66           3.03030      0.11129
+    1000         625           3.20000      0.05841
+   10000        6387           3.13136      0.01023
+  100000       63823           3.13367      0.00793
+ 1000000      636694           3.14123      0.00037
+
+ten times the needles only gets you about three times closer. a tape measure round a plate is quicker.</pre>
+<p class="meta">what is on the disk:</p>
+<pre>// (no pi is used to find pi: the needle's direction comes from a point picked in a square and kept if it is near enough)
+function cross() {
+  var x, y, r
+  do { x = Math.random() * 2 - 1; y = Math.random() * 2 - 1; r = x * x + y * y } while (r &gt; 1 || r === 0)
+  var across = Math.abs(x) / Math.sqrt(r), from = Math.random()
+  return from + across &gt; 1
+}
+print('a floor with eleven needles on it:')
+print('')
+var floor = []
+for (var y = 0; y &lt; 9; y++) { var row = []; for (var x = 0; x &lt; 61; x++) row.push(x % 12 === 0 ? ':' : ' '); floor.push(row) }
+for (var n = 0; n &lt; 11; n++) {
+  var cx = 4 + Math.random() * 52, cy = 1 + Math.random() * 7, a = Math.random() * 6.2832
+  for (var s = -6; s &lt;= 6; s += 0.5) { var X = Math.round(cx + Math.cos(a) * s), Y = Math.round(cy + Math.sin(a) * s / 2); if (floor[Y] &amp;&amp; X &gt;= 0 &amp;&amp; X &lt; 61) floor[Y][X] = '*' }
+}
+floor.forEach(function (r) { print('  ' + r.join('').replace(/\s+$/, '')) })
+print('')
+print('dropped      crossed       so pi is about    out by')
+var N = 0, C = 0
+;[10, 100, 1000, 10000, 100000, 1000000].forEach(function (want) {
+  while (N &lt; want) { N++; if (cross()) C++ }
+  var pi = C ? 2 * N / C : 0
+  print(String(N).padStart(8) + String(C).padStart(12) + pi.toFixed(5).padStart(18) + Math.abs(pi - Math.PI).toFixed(5).padStart(13))
+})
+print('')
+print('ten times the needles only gets you about three times closer. a tape measure round a plate is quicker.')</pre>
+<p class="meta"><a href="./">more of these</a></p>
+</main></body></html>
