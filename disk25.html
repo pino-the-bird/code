@@ -4,10 +4,10 @@
 <h1>DISK 25 / LORENZ</h1>
 <canvas id="c" width="512" height="512"></canvas>
 <p>three small sums about warm air rising, drawn as a path that loops round one wing, then the other, and never the same way twice. twelve of them set off almost exactly together, less than a hair apart, and before long they are on different wings. it is why nobody can say what the weather will be in three weeks</p>
-<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe, with calmer air. Edward Lorenz, 1963, who found it by typing a number back in with three digits missing; written for the cafe.</p>
+<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe, with wilder air (run 2 times). Edward Lorenz, 1963, who found it by typing a number back in with three digits missing; written for the cafe.</p>
 <pre>function setup(ctx, W, H) {
 var k = { rho: 28, gap: 0.00001 }
-Object.assign(k, {"rho":22})
+Object.assign(k, {"rho":45})
 var ps = []
 for (var i = 0; i &lt; 12; i++) ps.push({ x: 2 + i * k.gap, y: 3, z: 20, tail: [] })
 return { k: k, ps: ps, steps: 14, seen: 0 }
@@ -57,7 +57,7 @@ state.ps.forEach(function (p, i) {
   function setup(ctx, W, H) {
 {
 var k = { rho: 28, gap: 0.00001 }
-Object.assign(k, {"rho":22})
+Object.assign(k, {"rho":45})
 var ps = []
 for (var i = 0; i < 12; i++) ps.push({ x: 2 + i * k.gap, y: 3, z: 20, tail: [] })
 return { k: k, ps: ps, steps: 14, seen: 0 }
