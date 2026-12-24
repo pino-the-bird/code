@@ -4,10 +4,10 @@
 <h1>DISK 21 / CONWAY</h1>
 <canvas id="c" width="512" height="512"></canvas>
 <p>the Game of Life: squares that are alive or not, where a square lives on with two or three live neighbours and is born with exactly three. thirty-six of them laid out just so make a gun that fires a glider every thirty steps and never runs out</p>
-<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe (run 2 times). John Conway, 1970, and the gun Bill Gosper found that November; written for the cafe.</p>
+<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe, with two guns facing (run 3 times). John Conway, 1970, and the gun Bill Gosper found that November; written for the cafe.</p>
 <pre>function setup(ctx, W, H) {
 var k = { twin: 0, soup: 0, fade: 0.94 }
-/*TWEAK*/
+Object.assign(k, {"twin":1})
 var n = 92, live = new Uint8Array(n * n), heat = new Float32Array(n * n)
 var gun = [[1, 5], [1, 6], [2, 5], [2, 6], [11, 5], [11, 6], [11, 7], [12, 4], [12, 8], [13, 3], [13, 9], [14, 3], [14, 9], [15, 6], [16, 4], [16, 8], [17, 5], [17, 6], [17, 7], [18, 6], [21, 3], [21, 4], [21, 5], [22, 3], [22, 4], [22, 5], [23, 2], [23, 6], [25, 1], [25, 2], [25, 6], [25, 7], [35, 3], [35, 4], [36, 3], [36, 4]]
 if (k.soup) for (var j = 0; j &lt; n * n; j++) live[j] = Math.random() &lt; 0.28 ? 1 : 0
@@ -56,7 +56,7 @@ ctx.drawImage(state.c, 0, 0, W, H)
   function setup(ctx, W, H) {
 {
 var k = { twin: 0, soup: 0, fade: 0.94 }
-/*TWEAK*/
+Object.assign(k, {"twin":1})
 var n = 92, live = new Uint8Array(n * n), heat = new Float32Array(n * n)
 var gun = [[1, 5], [1, 6], [2, 5], [2, 6], [11, 5], [11, 6], [11, 7], [12, 4], [12, 8], [13, 3], [13, 9], [14, 3], [14, 9], [15, 6], [16, 4], [16, 8], [17, 5], [17, 6], [17, 7], [18, 6], [21, 3], [21, 4], [21, 5], [22, 3], [22, 4], [22, 5], [23, 2], [23, 6], [25, 1], [25, 2], [25, 6], [25, 7], [35, 3], [35, 4], [36, 3], [36, 4]]
 if (k.soup) for (var j = 0; j < n * n; j++) live[j] = Math.random() < 0.28 ? 1 : 0
