@@ -1,21 +1,22 @@
-// glitchy ghost train flicker
+// Ghost Train Sky  glitchy flicker
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0233.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 2.0;
+const float P_w0_cell = 0.5;
 const float P_w1_scale = 2.0;
 const float P_w1_amount = 0.8;
 const float P_a_scale = 4.0;
 const float P_a_thickness = 0.15;
 const float P_b_height = 0.6;
-const float P_b_size = 1.2;
-const float P_s_zoom = 1.391;
+const float P_b_size = 2.0;
+const float P_s_zoom = 1.39;
+const float P_s_arms = 1.0;
 const float P_shift = 0.2;
-const float P_spread = 1.5;
-const float P_glow = 0.8;
-const float P_exposure = 1.4;
+const float P_spread = 2.0;
+const float P_glow = 0.5;
+const float P_exposure = 1.3;
 const float P_grain = 0.02;
 const float P_vignette = 0.3;
 const float P_speed = 1.2;
@@ -78,19 +79,16 @@ float field(vec3 p, float t) {
 }
 
 vec3 look(vec2 uv, float t) {
-  float r = max(length(uv), 1e-3);
-  // (the walls repeat along its length and come towards you, so a form recurs down the tube)
-  // (the walls are a real cylinder round you, so they meet themselves all the way round: an angle cut into tiles left a
-  // hard edge at every tile)
-  // (and along it each length the mirror of the next, so they meet too: cut off, a ring stood across the tube where one
-  // length ended. what is in both still comes towards you)
-  float a = atan(uv.y, uv.x);
-  vec3 p = vec3(cos(a), sin(a), abs(mod(1.0 / r + t + 2.5, 5.0) - 2.5) - 1.25) * P_s_zoom;
+  float r = max(length(uv), 1e-4);
+  // (tiled, so a form recurs all the way in and round: one form at the middle was missed by nearly every pixel)
+  // (and each tile the mirror of the next, so they meet: cut off at the edge of each, his fourth from the engine, p0029,
+  // went up with a hard line out to the right and a ring at every tile)
+  vec3 p = vec3(abs(mod(log(r) * P_s_zoom - t * 0.3 + 2.0, 4.0) - 2.0) - 1.0, abs(mod(atan(uv.y, uv.x) / 3.14159 * floor(P_s_arms) + 2.0, 4.0) - 2.0) - 1.0, 0.0) * 1.5;
   float d = field(p, t);
   float v = (length(uv) * 0.6);
-  vec3 col = pal(v) * smoothstep(0.03, -0.03, d);
+  vec3 col = pal(v) * smoothstep(0.02, -0.02, d);
   col += pal(v + 0.15) * P_glow * exp(-abs(d) * 4.0);
-  return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.5, r);
+  return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.15, r);
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
