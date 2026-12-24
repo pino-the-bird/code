@@ -4,10 +4,10 @@
 <h1>DISK 24 / SANDPILE</h1>
 <canvas id="c" width="512" height="512"></canvas>
 <p>grains dropped one at a time on the same square. when a square has four it topples, one grain to each side, and that can tip the next one over, so most grains do nothing and now and then one sets the whole pile off. what is left standing is a pattern nobody drew</p>
-<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe, with a heavier hand (run 2 times). Per Bak, Chao Tang and Kurt Wiesenfeld, 1987; written for the cafe.</p>
+<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe (run 3 times). Per Bak, Chao Tang and Kurt Wiesenfeld, 1987; written for the cafe.</p>
 <pre>function setup(ctx, W, H) {
 var k = { two: 0, floor: 0, pour: 130 }
-Object.assign(k, {"pour":400})
+/*TWEAK*/
 var n = 181, g = new Int32Array(n * n).fill(k.floor)
 
 var c = document.createElement('canvas')
@@ -53,7 +53,7 @@ ctx.drawImage(state.c, 0, 0, W, H)
   function setup(ctx, W, H) {
 {
 var k = { two: 0, floor: 0, pour: 130 }
-Object.assign(k, {"pour":400})
+/*TWEAK*/
 var n = 181, g = new Int32Array(n * n).fill(k.floor)
 
 var c = document.createElement('canvas')
