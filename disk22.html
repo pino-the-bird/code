@@ -4,10 +4,10 @@
 <h1>DISK 22 / GRAY SCOTT</h1>
 <canvas id="c" width="512" height="512"></canvas>
 <p>two chemicals in a dish, one eating the other. both spread out, one faster, and where the balance is right the edge of a spot pushes out and splits, so a few drops grow into something like brain coral. the same two sums with other numbers make the spots on a leopard</p>
-<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe, with spots that split. Alan Turing's 1952 paper on how animals get their spots, and the equations of Peter Gray and Stephen Scott; written for the cafe.</p>
+<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe (run 2 times). Alan Turing's 1952 paper on how animals get their spots, and the equations of Peter Gray and Stephen Scott; written for the cafe.</p>
 <pre>function setup(ctx, W, H) {
 var k = { feed: 0.0545, kill: 0.062, ink: 0 }
-Object.assign(k, {"feed":0.0367,"kill":0.0649})
+/*TWEAK*/
 var n = 128, u = new Float32Array(n * n).fill(1), v = new Float32Array(n * n)
 for (var s = 0; s &lt; 16; s++) {
   var px = 8 + Math.floor(Math.random() * (n - 16)), py = 8 + Math.floor(Math.random() * (n - 16))
@@ -63,7 +63,7 @@ ctx.drawImage(state.c, 0, 0, W, H)
   function setup(ctx, W, H) {
 {
 var k = { feed: 0.0545, kill: 0.062, ink: 0 }
-Object.assign(k, {"feed":0.0367,"kill":0.0649})
+/*TWEAK*/
 var n = 128, u = new Float32Array(n * n).fill(1), v = new Float32Array(n * n)
 for (var s = 0; s < 16; s++) {
   var px = 8 + Math.floor(Math.random() * (n - 16)), py = 8 + Math.floor(Math.random() * (n - 16))
