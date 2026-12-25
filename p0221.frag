@@ -5,22 +5,23 @@
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
 const float P_w0_cell = 2.5;
-const float P_w1_speed = 0.3;
-const float P_a_size = 1.2;
-const float P_a_round = 0.2;
-const float P_b_scale = 3.0;
-const float P_b_cover = 0.8;
-const float P_b_soft = 0.3;
-const float P_s_orbit = 0.329;
-const float P_s_distance = 4.31;
-const float P_s_steps = 64.637;
+const float P_w1_amount = 0.3;
+const float P_w1_size = 2.0;
+const float P_a_size = 0.9;
+const float P_a_round = 0.1;
+const float P_b_cell = 0.8;
+const float P_b_thickness = 0.03;
+const float P_b_soft = 0.4;
+const float P_s_orbit = 0.05;
+const float P_s_distance = 3.711;
+const float P_s_steps = 77.168;
 const float P_shift = 0.2;
-const float P_spread = 1.5;
-const float P_glow = 0.8;
-const float P_exposure = 1.2;
+const float P_spread = 2.0;
+const float P_glow = 0.5;
+const float P_exposure = 1.3;
 const float P_grain = 0.02;
 const float P_vignette = 0.3;
-const float P_speed = 0.5;
+const float P_speed = 1.2;
 
 float PAL_T = 0.0;
 
@@ -49,7 +50,7 @@ float fbm(vec3 p, float layers) {
 float smin(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0); return mix(b, a, h) - k * h * (1.0 - h); }
 
 
-vec3 pal(float x) { return vec3(0.5, 0.3, 0.2) + vec3(0.5, 0.35, 0.25) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.0, 0.1, 0.2) + P_shift + PAL_T * 0.04)); }
+vec3 pal(float x) { return vec3(0.6, 0.57, 0.53) + vec3(0.35, 0.33, 0.3) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.0, 0.03, 0.06) + P_shift + PAL_T * 0.04)); }
 
 vec3 warp0(vec3 p, float t) {
   p = abs(mod(p + 1.5 * P_w0_cell, 2.0 * P_w0_cell) - P_w0_cell) - 0.5 * P_w0_cell;
@@ -57,7 +58,7 @@ vec3 warp0(vec3 p, float t) {
 }
 
 vec3 warp1(vec3 p, float t) {
-  p.xy = rot(t * P_w1_speed) * p.xy;
+  p *= 1.0 + P_w1_amount * sin(t * 2.0 - length(p) * P_w1_size);
   return p;
 }
 
@@ -66,7 +67,7 @@ float formA(vec3 p) {
 }
 
 float formB(vec3 p) {
-  vec3 q = p * P_b_scale; return (abs(dot(cos(TURN * q), sin(1.618 * TURN * q))) * 0.4 - P_b_cover * 0.4) / P_b_scale;
+  vec3 q = abs(mod(p + 0.5 * P_b_cell, P_b_cell) - 0.5 * P_b_cell); return min(min(max(q.x, q.y), max(q.y, q.z)), max(q.z, q.x)) - P_b_thickness;
 }
 
 float field(vec3 p, float t) {
