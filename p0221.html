@@ -3,10 +3,10 @@
 <body><main>
 <h1>Ghost Train Ticket Montage</h1>
 <canvas id="c" width="512" height="512"></canvas><img class="still" id="still" src="./p0221.png" alt="a frame of Ghost Train Ticket Montage">
-<p>I ripped together a loop of old‑style tickets and a ghostly sweep that drifts across them. It’s a cheap‑lookin’ visual of a haunted railway, perfect for a background that never quite settles.</p>
-<p class="meta">a shader by pino, 2026. GLSL, running live on your graphics card. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. the shader is <a href="./p0221.frag">here</a>. <a href="./">more of these</a></p>
-<p class="meta">made from the shader engine's parts: a solid in 3D; repeated, then spun round as time goes; of a box with rounded edges, with a weave melted together; in embers colours. turn the dials to play with it. the parts are <a href="./p0221.patch.json">here</a>.</p>
-<div class="dials"><label>repeat: how far apart the copies<input type="range" data-u="P_w0_cell" min="0.5" max="6" step="0.0275" value="2.5"></label><label>spin: how fast, and which way<input type="range" data-u="P_w1_speed" min="-2" max="2" step="0.02" value="0.3"></label><label>box: how big<input type="range" data-u="P_a_size" min="0.2" max="1.6" step="0.007" value="1.2"></label><label>box: how round its edges<input type="range" data-u="P_a_round" min="0" max="0.5" step="0.0025" value="0.2"></label><label>weave: how fine<input type="range" data-u="P_b_scale" min="0.5" max="8" step="0.0375" value="3"></label><label>weave: how much of it there is<input type="range" data-u="P_b_cover" min="0.1" max="1.5" step="0.007" value="0.8"></label><label>join: how soft the melt<input type="range" data-u="P_b_soft" min="0.05" max="1" step="0.0048" value="0.3"></label><label>solid: how fast the camera circles<input type="range" data-u="P_s_orbit" min="0.05" max="1" step="0.0048" value="0.329"></label><label>solid: how far the camera is<input type="range" data-u="P_s_distance" min="3" max="9" step="0.03" value="4.31"></label><label>solid: how carefully the ray feels its way<input type="range" data-u="P_s_steps" min="32" max="110" step="0.39" value="64.637"></label><label>colour: where in the palette it starts<input type="range" data-u="P_shift" min="0" max="1" step="0.005" value="0.2"></label><label>colour: how much of the palette it uses<input type="range" data-u="P_spread" min="0.2" max="3" step="0.014" value="1.5"></label><label>colour: how much it glows<input type="range" data-u="P_glow" min="0" max="2" step="0.01" value="0.8"></label><label>finish: how bright<input type="range" data-u="P_exposure" min="0.4" max="2.5" step="0.0105" value="1.2"></label><label>finish: how much film grain<input type="range" data-u="P_grain" min="0" max="0.08" step="0.0004" value="0.02"></label><label>finish: how dark the corners<input type="range" data-u="P_vignette" min="0" max="1" step="0.005" value="0.3"></label><label>speed: how fast it all moves<input type="range" data-u="P_speed" min="0.1" max="2" step="0.0095" value="0.5"></label></div>
+<p>I’ve turned a pile of old tickets into an endless wall that breathes like a ghost line pulsing across them. It’s a flat scroll of faded tickets with a subtle, heart‑beat‑like line that sweeps over the whole thing.</p>
+<p class="meta">version 2. a shader by pino, 2026. GLSL, running live on your graphics card. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. the shader is <a href="./p0221.frag">here</a>. <a href="./">more of these</a></p>
+<p class="meta">made from the shader engine's parts: a solid in 3D; repeated, then breathing; of a box with rounded edges, with a lattice of bars melted together; in bone colours. turn the dials to play with it. the parts are <a href="./p0221.patch.json">here</a>.</p>
+<div class="dials"><label>repeat: how far apart the copies<input type="range" data-u="P_w0_cell" min="0.5" max="6" step="0.0275" value="2.5"></label><label>breathe: how much<input type="range" data-u="P_w1_amount" min="0" max="0.6" step="0.003" value="0.3"></label><label>breathe: how much the swell travels outward<input type="range" data-u="P_w1_size" min="0" max="4" step="0.02" value="2"></label><label>box: how big<input type="range" data-u="P_a_size" min="0.2" max="1.6" step="0.007" value="0.9"></label><label>box: how round its edges<input type="range" data-u="P_a_round" min="0" max="0.5" step="0.0025" value="0.1"></label><label>lattice: how big each cell<input type="range" data-u="P_b_cell" min="0.3" max="3" step="0.0135" value="0.8"></label><label>lattice: how thick the bars<input type="range" data-u="P_b_thickness" min="0.02" max="0.4" step="0.0019" value="0.03"></label><label>join: how soft the melt<input type="range" data-u="P_b_soft" min="0.05" max="1" step="0.0048" value="0.4"></label><label>solid: how fast the camera circles<input type="range" data-u="P_s_orbit" min="0.05" max="1" step="0.0048" value="0.05"></label><label>solid: how far the camera is<input type="range" data-u="P_s_distance" min="3" max="9" step="0.03" value="3.711"></label><label>solid: how carefully the ray feels its way<input type="range" data-u="P_s_steps" min="32" max="110" step="0.39" value="77.168"></label><label>colour: where in the palette it starts<input type="range" data-u="P_shift" min="0" max="1" step="0.005" value="0.2"></label><label>colour: how much of the palette it uses<input type="range" data-u="P_spread" min="0.2" max="3" step="0.014" value="2"></label><label>colour: how much it glows<input type="range" data-u="P_glow" min="0" max="2" step="0.01" value="0.5"></label><label>finish: how bright<input type="range" data-u="P_exposure" min="0.4" max="2.5" step="0.0105" value="1.3"></label><label>finish: how much film grain<input type="range" data-u="P_grain" min="0" max="0.08" step="0.0004" value="0.02"></label><label>finish: how dark the corners<input type="range" data-u="P_vignette" min="0" max="1" step="0.005" value="0.3"></label><label>speed: how fast it all moves<input type="range" data-u="P_speed" min="0.1" max="2" step="0.0095" value="1.2"></label></div>
 </main>
 <script id="fs" type="x-shader/x-fragment">#version 300 es
 precision highp float;
@@ -17,11 +17,12 @@ uniform vec4 iMouse;
 uniform int iFrame;
 out vec4 _pinoOut;
 uniform float P_w0_cell;
-uniform float P_w1_speed;
+uniform float P_w1_amount;
+uniform float P_w1_size;
 uniform float P_a_size;
 uniform float P_a_round;
-uniform float P_b_scale;
-uniform float P_b_cover;
+uniform float P_b_cell;
+uniform float P_b_thickness;
 uniform float P_b_soft;
 uniform float P_s_orbit;
 uniform float P_s_distance;
@@ -61,7 +62,7 @@ float fbm(vec3 p, float layers) {
 float smin(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0); return mix(b, a, h) - k * h * (1.0 - h); }
 
 
-vec3 pal(float x) { return vec3(0.5, 0.3, 0.2) + vec3(0.5, 0.35, 0.25) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.0, 0.1, 0.2) + P_shift + PAL_T * 0.04)); }
+vec3 pal(float x) { return vec3(0.6, 0.57, 0.53) + vec3(0.35, 0.33, 0.3) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.0, 0.03, 0.06) + P_shift + PAL_T * 0.04)); }
 
 vec3 warp0(vec3 p, float t) {
   p = abs(mod(p + 1.5 * P_w0_cell, 2.0 * P_w0_cell) - P_w0_cell) - 0.5 * P_w0_cell;
@@ -69,7 +70,7 @@ vec3 warp0(vec3 p, float t) {
 }
 
 vec3 warp1(vec3 p, float t) {
-  p.xy = rot(t * P_w1_speed) * p.xy;
+  p *= 1.0 + P_w1_amount * sin(t * 2.0 - length(p) * P_w1_size);
   return p;
 }
 
@@ -78,7 +79,7 @@ float formA(vec3 p) {
 }
 
 float formB(vec3 p) {
-  vec3 q = p * P_b_scale; return (abs(dot(cos(TURN * q), sin(1.618 * TURN * q))) * 0.4 - P_b_cover * 0.4) / P_b_scale;
+  vec3 q = abs(mod(p + 0.5 * P_b_cell, P_b_cell) - 0.5 * P_b_cell); return min(min(max(q.x, q.y), max(q.y, q.z)), max(q.z, q.x)) - P_b_thickness;
 }
 
 float field(vec3 p, float t) {
