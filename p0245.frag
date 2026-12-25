@@ -1,25 +1,25 @@
-// glitch train ticker
+// Glitch Train Ticker v2
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0245.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
 const float P_w0_cell = 2.0;
-const float P_w1_amount = 1.264;
-const float P_w2_scale = 2.0;
-const float P_w2_amount = 0.764;
-const float P_a_size = 0.562;
-const float P_a_thickness = 0.193;
-const float P_b_cell = 0.75;
-const float P_b_thickness = 0.05;
-const float P_s_zoom = 0.981;
-const float P_shift = 0.3;
-const float P_spread = 1.429;
-const float P_glow = 0.877;
-const float P_exposure = 1.2;
-const float P_grain = 0.03;
-const float P_vignette = 0.276;
-const float P_speed = 1.569;
+const float P_w1_amount = 0.7;
+const float P_w2_scale = 1.2;
+const float P_w2_amount = 0.3;
+const float P_a_size = 1.2;
+const float P_a_thickness = 0.2;
+const float P_b_height = 0.6;
+const float P_b_size = 3.0;
+const float P_s_zoom = 3.0;
+const float P_shift = 0.2;
+const float P_spread = 1.5;
+const float P_glow = 1.2;
+const float P_exposure = 1.6;
+const float P_grain = 0.02;
+const float P_vignette = 0.3;
+const float P_speed = 1.2;
 
 float PAL_T = 0.0;
 
@@ -70,7 +70,7 @@ float formA(vec3 p) {
 }
 
 float formB(vec3 p) {
-  vec3 q = abs(mod(p + 0.5 * P_b_cell, P_b_cell) - 0.5 * P_b_cell); return min(min(max(q.x, q.y), max(q.y, q.z)), max(q.z, q.x)) - P_b_thickness;
+  return p.y + P_b_height * sin(p.x * P_b_size + sin(p.z * P_b_size * 0.7)) * cos(p.z * P_b_size * 0.5);
 }
 
 float field(vec3 p, float t) {
@@ -110,7 +110,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     col += look(uv, t);
   }
   vec3 c = col / 4.0 * P_exposure;
-  c = clamp(c, 0.0, 1.0);
+  c = clamp((c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14), 0.0, 1.0);
   vec2 q = fragCoord / iResolution.xy - 0.5;
   c *= 1.0 - P_vignette * dot(q, q) * 2.0;
   c += (hash(fragCoord + fract(iTime) * 91.7) - 0.5) * P_grain;
