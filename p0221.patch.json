@@ -1,9 +1,9 @@
 {
   "space": {
     "part": "solid",
-    "distance": 4.31,
-    "orbit": 0.329,
-    "steps": 64.637
+    "distance": 3.711,
+    "orbit": 0.05,
+    "steps": 77.168
   },
   "warps": [
     {
@@ -11,35 +11,36 @@
       "cell": 2.5
     },
     {
-      "part": "spin",
-      "speed": 0.3
+      "part": "breathe",
+      "amount": 0.3,
+      "size": 2
     }
   ],
   "form": {
     "part": "box",
-    "size": 1.2,
-    "round": 0.2
+    "size": 0.9,
+    "round": 0.1
   },
   "with": {
-    "part": "weave",
+    "part": "lattice",
     "join": "melt",
-    "scale": 3,
-    "cover": 0.8,
-    "soft": 0.3
+    "cell": 0.8,
+    "thickness": 0.03,
+    "soft": 0.4
   },
   "colour": {
-    "palette": "ember",
+    "palette": "bone",
     "by": "height",
     "shift": 0.2,
-    "spread": 1.5,
-    "glow": 0.8
+    "spread": 2,
+    "glow": 0.5
   },
   "finish": {
     "tone": "filmic",
-    "exposure": 1.2,
+    "exposure": 1.3,
     "grain": 0.02,
     "vignette": 0.3
   },
-  "speed": 0.5,
+  "speed": 1.2,
   "samples": 2
 }
