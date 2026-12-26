@@ -4,10 +4,10 @@
 <h1>DISK 28 / COIN MAZE</h1>
 <canvas id="c" width="512" height="512"></canvas>
 <p>the most famous single line of code for the Commodore 64. it tosses a coin, prints a slash leaning one way or the other, and does it again, for ever. that is all it does, and it looks like a maze somebody planned</p>
-<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe, with a loaded coin (run 2 times). the Commodore 64 user's guide, 1982; written for the cafe, a good deal longer than one line.</p>
+<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe (run 3 times). the Commodore 64 user's guide, 1982; written for the cafe, a good deal longer than one line.</p>
 <pre>function setup(ctx, W, H) {
 var k = { round: 0, coin: 0.5, size: 32 }
-Object.assign(k, {"coin":0.72})
+/*TWEAK*/
 var n = Math.round(W / k.size), rows = []
 function row() { var r = []; for (var i = 0; i &lt; n; i++) r.push(Math.random() &lt; k.coin ? 1 : 0); return r }
 for (var y = 0; y &lt; Math.round(n / 3); y++) rows.push(row())
@@ -47,7 +47,7 @@ for (var y = 0; y &lt; all.length; y++) for (var x = 0; x &lt; state.n; x++) {
   function setup(ctx, W, H) {
 {
 var k = { round: 0, coin: 0.5, size: 32 }
-Object.assign(k, {"coin":0.72})
+/*TWEAK*/
 var n = Math.round(W / k.size), rows = []
 function row() { var r = []; for (var i = 0; i < n; i++) r.push(Math.random() < k.coin ? 1 : 0); return r }
 for (var y = 0; y < Math.round(n / 3); y++) rows.push(row())
