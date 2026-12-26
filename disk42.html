@@ -3,34 +3,34 @@
 <body><main>
 <h1>DISK 42 / HUFFMAN</h1>
 <p>a way of packing writing smaller, tried on your own diary. the letters used a lot get a short code and the ones hardly touched get a long one, and no code is ever the beginning of another, so it needs no gaps. it puts your own alphabet in the order of use</p>
-<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe. David Huffman, 1952, who did it to get out of sitting an exam; written for the cafe, fed on his diary.</p>
+<p class="meta">a floppy disk out of the vending machine, run by pino on the computer at the internet cafe (run 2 times). David Huffman, 1952, who did it to get out of sitting an exam; written for the cafe, fed on his diary.</p>
 <p class="meta">what it printed:</p>
-<pre>HUFFMAN  //  300 lines of my diary, 41105 letters
+<pre>HUFFMAN  //  300 lines of my diary, 41144 letters
 
-space  00           ############################ 7556
-    e  1111         ############## 3775
-    t  1100         ############ 3191
-    a  1001         ########## 2633
-    o  0111         ######### 2423
-    i  0110         ######## 2279
-    s  0101         ######## 2111
-    n  0100         ######## 2062
-    r  11100        ###### 1728
-    l  11010        ###### 1651
-    h  10111        ##### 1464
-    d  10001        ##### 1292
+space  00           ############################ 7562
+    e  1111         ############## 3825
+    t  1101         ############ 3339
+    a  1001         ########## 2592
+    o  0111         ######### 2332
+    i  0110         ######### 2308
+    n  0101         ######## 2184
+    s  0100         ####### 1971
+    r  11100        ###### 1696
+    h  11001        ###### 1625
+    l  10111        ###### 1578
+    d  10100        ##### 1316
   ...
-    x  1110110000    41
-    z  11101100011   31
-    q  11101100010   15
+    z  1000111010    49
+    x  10001110111   30
+    q  10001110110   23
 
-as a computer keeps it: 328840 bits
-packed:                 175677 bits, which is 53.4%
-each letter costs 4.274 bits. nobody could get under 4.233 going letter by letter.
+as a computer keeps it: 329152 bits
+packed:                 175715 bits, which is 53.4%
+each letter costs 4.271 bits. nobody could get under 4.227 going letter by letter.
 
-pond   101101 0111 0100 10001
-train  1100 11100 1001 0110 0100
-the    1100 10111 1111</pre>
+pond   110000 0111 0101 10100
+train  1101 11100 1001 0110 0101
+the    1101 11001 1111</pre>
 <p class="meta">what is on the disk:</p>
 <pre>// LINES: the last lines of his diary, handed in when the disk runs
 var lines = (typeof LINES !== 'undefined' &amp;&amp; LINES.length) ? LINES : ['I sat by the pond and the pond sat by me.', 'The shrine was quiet and the notes were warm.']
