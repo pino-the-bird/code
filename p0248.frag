@@ -1,25 +1,25 @@
-// Ghost Train Sky v2  seamless neon loop
+// Ghost Train Sky v2  seamless bloom
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0248.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
 const float P_w0_speed = 1.2;
-const float P_w1_cell = 2.8;
-const float P_a_height = 0.6;
-const float P_a_size = 2.3;
-const float P_b_size = 0.4;
-const float P_b_soft = 0.2;
-const float P_s_distance = 3.354;
-const float P_s_steps = 36.501;
-const float P_s_density = 1.166;
-const float P_shift = 0.3;
+const float P_a_height = 0.558;
+const float P_a_size = 4.013;
+const float P_b_size = 0.6;
+const float P_b_thickness = 0.162;
+const float P_b_soft = 0.342;
+const float P_s_distance = 3.084;
+const float P_s_steps = 37.51;
+const float P_s_density = 1.225;
+const float P_shift = 0.2;
 const float P_spread = 1.5;
-const float P_glow = 0.8;
+const float P_glow = 1.152;
 const float P_exposure = 1.4;
-const float P_grain = 0.02;
+const float P_grain = 0.022;
 const float P_vignette = 0.3;
-const float P_speed = 0.6;
+const float P_speed = 1.2;
 
 float PAL_T = 0.0;
 
@@ -55,23 +55,17 @@ vec3 warp0(vec3 p, float t) {
   return p;
 }
 
-vec3 warp1(vec3 p, float t) {
-  p = abs(mod(p + 1.5 * P_w1_cell, 2.0 * P_w1_cell) - P_w1_cell) - 0.5 * P_w1_cell;
-  return p;
-}
-
 float formA(vec3 p) {
   return p.y + P_a_height * sin(p.x * P_a_size + sin(p.z * P_a_size * 0.7)) * cos(p.z * P_a_size * 0.5);
 }
 
 float formB(vec3 p) {
-  return length(p) - P_b_size;
+  vec2 q = vec2(length(p.xz) - P_b_size, p.y); return length(q) - P_b_thickness;
 }
 
 float field(vec3 p, float t) {
   vec3 q = p;
   p = warp0(p, t);
-  p = warp1(p, t);
   float a = formA(p);
   float b = formB(p);
   a = smin(a, b, P_b_soft);
@@ -92,7 +86,7 @@ vec3 look(vec2 uv, float t) {
     vec3 p = ro + rd * z;
     float d = field(p, t);
     float s = 0.006 + abs(d) * 0.45;
-    float v = (d * 1.5);
+    float v = (abs(atan(p.y, p.x)) / 6.28318);
     col += pal(v) * P_s_density / s;
     z += s;
   }
