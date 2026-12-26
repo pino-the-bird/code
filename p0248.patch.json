@@ -1,44 +1,41 @@
 {
   "space": {
     "part": "cloud",
-    "distance": 3.354,
-    "steps": 36.501,
-    "density": 1.166
+    "distance": 3.084,
+    "steps": 37.51,
+    "density": 1.225
   },
   "warps": [
     {
       "part": "drift",
       "speed": 1.2
-    },
-    {
-      "part": "repeat",
-      "cell": 2.8
     }
   ],
   "form": {
     "part": "waves",
-    "size": 2.3,
-    "height": 0.6
+    "size": 4.013,
+    "height": 0.558
   },
   "with": {
-    "part": "sphere",
+    "part": "torus",
     "join": "melt",
-    "size": 0.4,
-    "soft": 0.2
+    "size": 0.6,
+    "thickness": 0.162,
+    "soft": 0.342
   },
   "colour": {
     "palette": "neon",
-    "by": "field",
-    "shift": 0.3,
+    "by": "angle",
+    "shift": 0.2,
     "spread": 1.5,
-    "glow": 0.8
+    "glow": 1.152
   },
   "finish": {
     "tone": "filmic",
     "exposure": 1.4,
-    "grain": 0.02,
+    "grain": 0.022,
     "vignette": 0.3
   },
-  "speed": 0.6,
+  "speed": 1.2,
   "samples": 2
 }
