@@ -4,20 +4,24 @@
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 0.934;
-const float P_w1_speed = 0.02;
-const float P_w2_amount = 0.449;
-const float P_w2_size = 0.85;
-const float P_a_height = 0.054;
-const float P_a_size = 2.983;
-const float P_s_zoom = 2.345;
-const float P_shift = 0.3;
-const float P_spread = 1.2;
-const float P_glow = 0.513;
-const float P_exposure = 1.297;
-const float P_grain = 0.018;
-const float P_vignette = 0.069;
-const float P_speed = 0.169;
+const float P_w0_cell = 3.0;
+const float P_w1_speed = 0.45;
+const float P_w2_scale = 1.2;
+const float P_w2_amount = 0.2;
+const float P_a_scale = 3.0;
+const float P_a_edge = 0.08;
+const float P_b_height = 0.5;
+const float P_b_size = 2.0;
+const float P_b_soft = 0.3;
+const float P_s_zoom = 1.355;
+const float P_s_arms = 1.792;
+const float P_shift = 0.2;
+const float P_spread = 1.5;
+const float P_glow = 0.8;
+const float P_exposure = 1.6;
+const float P_grain = 0.02;
+const float P_vignette = 0.3;
+const float P_speed = 0.8;
 
 float PAL_T = 0.0;
 
@@ -59,12 +63,16 @@ vec3 warp1(vec3 p, float t) {
 }
 
 vec3 warp2(vec3 p, float t) {
-  p *= 1.0 + P_w2_amount * sin(t * 2.0 - length(p) * P_w2_size);
+  vec3 q = p * P_w2_scale + t * 0.3; p += P_w2_amount * (vec3(noise(q), noise(q + 17.1), noise(q - 9.3)) - 0.5);
   return p;
 }
 
 float formA(vec3 p) {
-  return p.y + P_a_height * sin(p.x * P_a_size + sin(p.z * P_a_size * 0.7)) * cos(p.z * P_a_size * 0.5);
+  vec2 g = p.xy * P_a_scale; vec2 i = floor(g); vec2 f = fract(g); float a = 8.0; float b = 8.0; for (int y = -1; y <= 1; y++) { for (int x = -1; x <= 1; x++) { vec2 o = vec2(float(x), float(y)); vec2 c = o + vec2(hash(i + o), hash(i + o + 19.7)); float e = length(c - f); if (e < a) { b = a; a = e; } else if (e < b) { b = e; } } } return (P_a_edge - (b - a)) / P_a_scale;
+}
+
+float formB(vec3 p) {
+  return p.y + P_b_height * sin(p.x * P_b_size + sin(p.z * P_b_size * 0.7)) * cos(p.z * P_b_size * 0.5);
 }
 
 float field(vec3 p, float t) {
@@ -73,16 +81,22 @@ float field(vec3 p, float t) {
   p = warp1(p, t);
   p = warp2(p, t);
   float a = formA(p);
+  float b = formB(p);
+  a = smin(a, b, P_b_soft);
   return a;
 }
 
 vec3 look(vec2 uv, float t) {
-  vec3 p = vec3(uv * P_s_zoom, 0.0);
+  float r = max(length(uv), 1e-4);
+  // (tiled, so a form recurs all the way in and round: one form at the middle was missed by nearly every pixel)
+  // (and each tile the mirror of the next, so they meet: cut off at the edge of each, his fourth from the engine, p0029,
+  // went up with a hard line out to the right and a ring at every tile)
+  vec3 p = vec3(abs(mod(log(r) * P_s_zoom - t * 0.3 + 2.0, 4.0) - 2.0) - 1.0, abs(mod(atan(uv.y, uv.x) / 3.14159 * floor(P_s_arms) + 2.0, 4.0) - 2.0) - 1.0, 0.0) * 1.5;
   float d = field(p, t);
-  float v = (length(uv) * 0.6);
-  vec3 col = pal(v) * smoothstep(0.012 * P_s_zoom, -0.012 * P_s_zoom, d);
-  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 5.0 / P_s_zoom);
-  return col + pal(v + 0.5) * 0.04;
+  float v = (d + t * 0.1);
+  vec3 col = pal(v) * smoothstep(0.02, -0.02, d);
+  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 4.0);
+  return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.15, r);
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
