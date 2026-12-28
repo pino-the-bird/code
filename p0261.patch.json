@@ -1,0 +1,38 @@
+{
+  "space": {
+    "part": "polar",
+    "zoom": 1.564,
+    "arms": 2.257
+  },
+  "warps": [
+    {
+      "part": "ripple",
+      "amount": 0.2,
+      "size": 3
+    },
+    {
+      "part": "twist",
+      "amount": 0.5
+    }
+  ],
+  "form": {
+    "part": "torus",
+    "size": 0.9,
+    "thickness": 0.12
+  },
+  "colour": {
+    "palette": "moss",
+    "by": "depth",
+    "shift": 0.3,
+    "spread": 1.5,
+    "glow": 0.6
+  },
+  "finish": {
+    "tone": "filmic",
+    "exposure": 1.2,
+    "grain": 0.02,
+    "vignette": 0.3
+  },
+  "speed": 0.6,
+  "samples": 1
+}
