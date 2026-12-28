@@ -1,25 +1,25 @@
-// Kinetic Ember Kaleidoscope
+// Missed Train Kinetic v2
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0260.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_scale = 2.131;
+const float P_w0_scale = 2.0;
 const float P_w0_amount = 0.8;
-const float P_w1_speed = 0.005;
-const float P_a_spacing = 0.691;
+const float P_w1_speed = 0.3;
+const float P_a_spacing = 0.6;
 const float P_a_thickness = 0.12;
-const float P_b_height = 0.446;
-const float P_b_size = 2.615;
-const float P_s_slices = 6.385;
-const float P_s_zoom = 2.231;
-const float P_shift = 0.333;
-const float P_spread = 2.357;
-const float P_glow = 0.449;
-const float P_exposure = 1.723;
-const float P_grain = 0.021;
-const float P_vignette = 0.216;
-const float P_speed = 1.114;
+const float P_b_height = 0.4;
+const float P_b_size = 1.2;
+const float P_s_slices = 8.0;
+const float P_s_zoom = 2.5;
+const float P_shift = 0.1;
+const float P_spread = 1.8;
+const float P_glow = 0.3;
+const float P_exposure = 1.2;
+const float P_grain = 0.02;
+const float P_vignette = 0.3;
+const float P_speed = 1.0;
 
 float PAL_T = 0.0;
 
