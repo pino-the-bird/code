@@ -1,28 +1,27 @@
-// Flower Map Fusion
+// Flower Map Fusion v2
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0269.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_speed = 1.525;
-const float P_w1_scale = 1.685;
-const float P_w1_amount = 0.9;
-const float P_w2_amount = 0.4;
-const float P_w2_size = 2.839;
-const float P_w3_cell = 2.278;
-const float P_a_height = 0.238;
-const float P_a_size = 1.542;
-const float P_b_scale = 4.696;
-const float P_b_thickness = 0.061;
-const float P_s_zoom = 2.88;
-const float P_s_arms = 8.0;
-const float P_shift = 0.127;
-const float P_spread = 1.86;
-const float P_glow = 0.657;
-const float P_exposure = 1.424;
+const float P_w0_speed = 0.855;
+const float P_w1_speed = 0.973;
+const float P_w2_amount = 0.3;
+const float P_w2_size = 2.557;
+const float P_w3_cell = 2.8;
+const float P_a_height = 0.649;
+const float P_a_size = 2.0;
+const float P_b_cell = 0.786;
+const float P_b_thickness = 0.029;
+const float P_s_zoom = 3.876;
+const float P_s_arms = 10.296;
+const float P_shift = 0.2;
+const float P_spread = 1.684;
+const float P_glow = 0.513;
+const float P_exposure = 1.172;
 const float P_grain = 0.02;
-const float P_vignette = 0.3;
-const float P_speed = 1.0;
+const float P_vignette = 0.263;
+const float P_speed = 0.7;
 
 float PAL_T = 0.0;
 
@@ -51,7 +50,7 @@ float fbm(vec3 p, float layers) {
 float smin(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0); return mix(b, a, h) - k * h * (1.0 - h); }
 
 
-vec3 pal(float x) { return vec3(0.35, 0.45, 0.25) + vec3(0.3, 0.35, 0.2) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.1, 0.2, 0.4) + P_shift + PAL_T * 0.04)); }
+vec3 pal(float x) { return vec3(0.5, 0.3, 0.2) + vec3(0.5, 0.35, 0.25) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.0, 0.1, 0.2) + P_shift + PAL_T * 0.04)); }
 
 vec3 warp0(vec3 p, float t) {
   p.xy = rot(t * P_w0_speed) * p.xy;
@@ -59,7 +58,7 @@ vec3 warp0(vec3 p, float t) {
 }
 
 vec3 warp1(vec3 p, float t) {
-  vec3 q = p * P_w1_scale + t * 0.3; p += P_w1_amount * (vec3(noise(q), noise(q + 17.1), noise(q - 9.3)) - 0.5);
+  p.z += t * P_w1_speed;
   return p;
 }
 
@@ -78,7 +77,7 @@ float formA(vec3 p) {
 }
 
 float formB(vec3 p) {
-  vec3 q = p * P_b_scale; return (abs(dot(sin(q), cos(q.zxy))) - P_b_thickness) / P_b_scale;
+  vec3 q = abs(mod(p + 0.5 * P_b_cell, P_b_cell) - 0.5 * P_b_cell); return min(min(max(q.x, q.y), max(q.y, q.z)), max(q.z, q.x)) - P_b_thickness;
 }
 
 float field(vec3 p, float t) {
