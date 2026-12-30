@@ -1,26 +1,25 @@
-// Ghost Train Sky  intro loop
+// Ghost Train Sky  ultra thin intro
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0191.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 1.5;
-const float P_w1_amount = 0.2;
-const float P_w1_size = 1.0;
-const float P_w2_amount = 0.2;
-const float P_w2_size = 2.0;
-const float P_w3_speed = 0.15;
-const float P_a_cell = 0.6;
-const float P_a_thickness = 0.05;
-const float P_s_zoom = 2.825;
-const float P_s_arms = 4.07;
-const float P_shift = 0.4;
-const float P_spread = 1.5;
-const float P_glow = 0.8;
-const float P_exposure = 1.2;
-const float P_grain = 0.02;
-const float P_vignette = 0.0;
-const float P_speed = 0.3;
+const float P_w0_cell = 0.768;
+const float P_w1_amount = 0.0;
+const float P_w1_size = 2.61;
+const float P_w2_amount = 0.4;
+const float P_w2_size = 1.134;
+const float P_a_cell = 0.961;
+const float P_a_thickness = 0.031;
+const float P_s_zoom = 1.046;
+const float P_s_arms = 8.04;
+const float P_shift = 0.317;
+const float P_spread = 1.653;
+const float P_glow = 1.5;
+const float P_exposure = 1.682;
+const float P_grain = 0.025;
+const float P_vignette = 0.3;
+const float P_speed = 0.53;
 
 float PAL_T = 0.0;
 
@@ -57,17 +56,12 @@ vec3 warp0(vec3 p, float t) {
 }
 
 vec3 warp1(vec3 p, float t) {
-  p *= 1.0 + P_w1_amount * sin(t * 2.0 - length(p) * P_w1_size);
+  p += P_w1_amount * sin(p.yzx * P_w1_size + t);
   return p;
 }
 
 vec3 warp2(vec3 p, float t) {
-  p += P_w2_amount * sin(p.yzx * P_w2_size + t);
-  return p;
-}
-
-vec3 warp3(vec3 p, float t) {
-  p.xy = rot(t * P_w3_speed) * p.xy;
+  p *= 1.0 + P_w2_amount * sin(t * 2.0 - length(p) * P_w2_size);
   return p;
 }
 
@@ -80,7 +74,6 @@ float field(vec3 p, float t) {
   p = warp0(p, t);
   p = warp1(p, t);
   p = warp2(p, t);
-  p = warp3(p, t);
   float a = formA(p);
   return a;
 }
