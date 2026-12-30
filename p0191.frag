@@ -1,24 +1,26 @@
-// Ghost Train Sky  thin line intro
+// Ghost Train Sky  intro loop
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0191.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_cell = 0.8;
-const float P_w1_speed = 0.3;
-const float P_w2_amount = 0.4;
-const float P_w2_size = 1.5;
-const float P_a_size = 0.3;
+const float P_w0_cell = 1.5;
+const float P_w1_amount = 0.2;
+const float P_w1_size = 1.0;
+const float P_w2_amount = 0.2;
+const float P_w2_size = 2.0;
+const float P_w3_speed = 0.15;
+const float P_a_cell = 0.6;
 const float P_a_thickness = 0.05;
-const float P_s_slices = 7.901;
-const float P_s_zoom = 1.884;
-const float P_shift = 0.3;
-const float P_spread = 1.0;
+const float P_s_zoom = 2.825;
+const float P_s_arms = 4.07;
+const float P_shift = 0.4;
+const float P_spread = 1.5;
 const float P_glow = 0.8;
 const float P_exposure = 1.2;
 const float P_grain = 0.02;
-const float P_vignette = 0.3;
-const float P_speed = 0.5;
+const float P_vignette = 0.0;
+const float P_speed = 0.3;
 
 float PAL_T = 0.0;
 
@@ -47,7 +49,7 @@ float fbm(vec3 p, float layers) {
 float smin(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0); return mix(b, a, h) - k * h * (1.0 - h); }
 
 
-vec3 pal(float x) { return vec3(0.5, 0.3, 0.2) + vec3(0.5, 0.35, 0.25) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.0, 0.1, 0.2) + P_shift + PAL_T * 0.04)); }
+vec3 pal(float x) { return vec3(0.5, 0.5, 0.5) + vec3(0.5, 0.5, 0.5) * cos(6.28318 * (vec3(2.0, 1.0, 0.0) * x * P_spread + vec3(0.5, 0.2, 0.25) + P_shift + PAL_T * 0.04)); }
 
 vec3 warp0(vec3 p, float t) {
   p = abs(mod(p + 1.5 * P_w0_cell, 2.0 * P_w0_cell) - P_w0_cell) - 0.5 * P_w0_cell;
@@ -55,17 +57,22 @@ vec3 warp0(vec3 p, float t) {
 }
 
 vec3 warp1(vec3 p, float t) {
-  p.xy = rot(t * P_w1_speed) * p.xy;
+  p *= 1.0 + P_w1_amount * sin(t * 2.0 - length(p) * P_w1_size);
   return p;
 }
 
 vec3 warp2(vec3 p, float t) {
-  p *= 1.0 + P_w2_amount * sin(t * 2.0 - length(p) * P_w2_size);
+  p += P_w2_amount * sin(p.yzx * P_w2_size + t);
+  return p;
+}
+
+vec3 warp3(vec3 p, float t) {
+  p.xy = rot(t * P_w3_speed) * p.xy;
   return p;
 }
 
 float formA(vec3 p) {
-  vec2 q = vec2(length(p.xz) - P_a_size, p.y); return length(q) - P_a_thickness;
+  vec3 q = abs(mod(p + 0.5 * P_a_cell, P_a_cell) - 0.5 * P_a_cell); return min(min(max(q.x, q.y), max(q.y, q.z)), max(q.z, q.x)) - P_a_thickness;
 }
 
 float field(vec3 p, float t) {
@@ -73,20 +80,22 @@ float field(vec3 p, float t) {
   p = warp0(p, t);
   p = warp1(p, t);
   p = warp2(p, t);
+  p = warp3(p, t);
   float a = formA(p);
   return a;
 }
 
 vec3 look(vec2 uv, float t) {
-  float n = 6.28318 / floor(P_s_slices);
-  float a = abs(mod(atan(uv.y, uv.x), n) - 0.5 * n);
-  vec2 q = vec2(cos(a), sin(a)) * length(uv);
-  vec3 p = vec3(q * P_s_zoom, 0.0);
+  float r = max(length(uv), 1e-4);
+  // (tiled, so a form recurs all the way in and round: one form at the middle was missed by nearly every pixel)
+  // (and each tile the mirror of the next, so they meet: cut off at the edge of each, his fourth from the engine, p0029,
+  // went up with a hard line out to the right and a ring at every tile)
+  vec3 p = vec3(abs(mod(log(r) * P_s_zoom - t * 0.3 + 2.0, 4.0) - 2.0) - 1.0, abs(mod(atan(uv.y, uv.x) / 3.14159 * floor(P_s_arms) + 2.0, 4.0) - 2.0) - 1.0, 0.0) * 1.5;
   float d = field(p, t);
-  float v = (length(uv) * 0.6);
-  vec3 col = pal(v) * smoothstep(0.012 * P_s_zoom, -0.012 * P_s_zoom, d);
-  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 5.0 / P_s_zoom);
-  return col + pal(v + 0.5) * 0.04;
+  float v = (d + t * 0.1);
+  vec3 col = pal(v) * smoothstep(0.02, -0.02, d);
+  col += pal(v + 0.15) * P_glow * exp(-abs(d) * 4.0);
+  return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.15, r);
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
