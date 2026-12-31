@@ -1,27 +1,27 @@
-// Winding Light Ribbon
+// Forgotten Ticket Loop
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0277.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_speed = 0.855;
-const float P_w1_amount = 1.5;
-const float P_w2_scale = 1.526;
+const float P_w0_scale = 2.177;
+const float P_w0_amount = 0.744;
+const float P_w1_amount = 0.386;
+const float P_w1_size = 2.74;
 const float P_w2_amount = 0.5;
-const float P_a_size = 0.9;
-const float P_a_thickness = 0.2;
-const float P_b_height = 0.3;
-const float P_b_size = 2.64;
-const float P_b_soft = 0.276;
-const float P_s_zoom = 3.2;
-const float P_s_arms = 6.208;
-const float P_shift = 0.214;
-const float P_spread = 1.5;
-const float P_glow = 0.312;
-const float P_exposure = 1.531;
-const float P_grain = 0.017;
-const float P_vignette = 0.3;
-const float P_speed = 0.6;
+const float P_a_scale = 4.0;
+const float P_a_thickness = 0.136;
+const float P_b_height = 0.339;
+const float P_b_size = 2.374;
+const float P_b_soft = 0.38;
+const float P_s_zoom = 1.743;
+const float P_shift = 0.205;
+const float P_spread = 1.465;
+const float P_glow = 0.764;
+const float P_exposure = 1.121;
+const float P_grain = 0.02;
+const float P_vignette = 0.186;
+const float P_speed = 1.431;
 
 float PAL_T = 0.0;
 
@@ -50,25 +50,25 @@ float fbm(vec3 p, float layers) {
 float smin(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0); return mix(b, a, h) - k * h * (1.0 - h); }
 
 
-vec3 pal(float x) { return vec3(0.2, 0.4, 0.5) + vec3(0.3, 0.3, 0.35) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.5, 0.6, 0.7) + P_shift + PAL_T * 0.04)); }
+vec3 pal(float x) { return vec3(0.5, 0.3, 0.2) + vec3(0.5, 0.35, 0.25) * cos(6.28318 * (vec3(1.0, 1.0, 1.0) * x * P_spread + vec3(0.0, 0.1, 0.2) + P_shift + PAL_T * 0.04)); }
 
 vec3 warp0(vec3 p, float t) {
-  p.xy = rot(t * P_w0_speed) * p.xy;
+  vec3 q = p * P_w0_scale + t * 0.3; p += P_w0_amount * (vec3(noise(q), noise(q + 17.1), noise(q - 9.3)) - 0.5);
   return p;
 }
 
 vec3 warp1(vec3 p, float t) {
-  p.xy = rot(p.z * P_w1_amount) * p.xy;
+  p += P_w1_amount * sin(p.yzx * P_w1_size + t);
   return p;
 }
 
 vec3 warp2(vec3 p, float t) {
-  vec3 q = p * P_w2_scale + t * 0.3; p += P_w2_amount * (vec3(noise(q), noise(q + 17.1), noise(q - 9.3)) - 0.5);
+  p.xy = rot(p.z * P_w2_amount) * p.xy;
   return p;
 }
 
 float formA(vec3 p) {
-  vec2 q = vec2(length(p.xz) - P_a_size, p.y); return length(q) - P_a_thickness;
+  vec3 q = p * P_a_scale; return (abs(dot(sin(q), cos(q.zxy))) - P_a_thickness) / P_a_scale;
 }
 
 float formB(vec3 p) {
@@ -87,16 +87,19 @@ float field(vec3 p, float t) {
 }
 
 vec3 look(vec2 uv, float t) {
-  float r = max(length(uv), 1e-4);
-  // (tiled, so a form recurs all the way in and round: one form at the middle was missed by nearly every pixel)
-  // (and each tile the mirror of the next, so they meet: cut off at the edge of each, his fourth from the engine, p0029,
-  // went up with a hard line out to the right and a ring at every tile)
-  vec3 p = vec3(abs(mod(log(r) * P_s_zoom - t * 0.3 + 2.0, 4.0) - 2.0) - 1.0, abs(mod(atan(uv.y, uv.x) / 3.14159 * floor(P_s_arms) + 2.0, 4.0) - 2.0) - 1.0, 0.0) * 1.5;
+  float r = max(length(uv), 1e-3);
+  // (the walls repeat along its length and come towards you, so a form recurs down the tube)
+  // (the walls are a real cylinder round you, so they meet themselves all the way round: an angle cut into tiles left a
+  // hard edge at every tile)
+  // (and along it each length the mirror of the next, so they meet too: cut off, a ring stood across the tube where one
+  // length ended. what is in both still comes towards you)
+  float a = atan(uv.y, uv.x);
+  vec3 p = vec3(cos(a), sin(a), abs(mod(1.0 / r + t + 2.5, 5.0) - 2.5) - 1.25) * P_s_zoom;
   float d = field(p, t);
-  float v = (d * 2.0);
-  vec3 col = pal(v) * smoothstep(0.02, -0.02, d);
+  float v = (length(uv) * 0.6);
+  vec3 col = pal(v) * smoothstep(0.03, -0.03, d);
   col += pal(v + 0.15) * P_glow * exp(-abs(d) * 4.0);
-  return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.15, r);
+  return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.5, r);
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
