@@ -1,0 +1,49 @@
+{
+  "space": {
+    "part": "polar",
+    "zoom": 3.2,
+    "arms": 6.208
+  },
+  "warps": [
+    {
+      "part": "spin",
+      "speed": 0.855
+    },
+    {
+      "part": "twist",
+      "amount": 1.5
+    },
+    {
+      "part": "melt",
+      "amount": 0.5,
+      "scale": 1.526
+    }
+  ],
+  "form": {
+    "part": "torus",
+    "size": 0.9,
+    "thickness": 0.2
+  },
+  "with": {
+    "part": "waves",
+    "join": "melt",
+    "size": 2.64,
+    "height": 0.3,
+    "soft": 0.276
+  },
+  "colour": {
+    "palette": "sea",
+    "by": "field",
+    "shift": 0.214,
+    "spread": 1.5,
+    "glow": 0.312
+  },
+  "finish": {
+    "tone": "filmic",
+    "exposure": 1.531,
+    "grain": 0.017,
+    "vignette": 0.3
+  },
+  "speed": 0.6,
+  "samples": 2
+}
