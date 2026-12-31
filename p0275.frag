@@ -1,24 +1,25 @@
-// Sea Spray Paint Simulation v3
+// Sea Spray Tunnel
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 pino (https://pino-the-bird.github.io/code/p0275.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_speed = 1.2;
-const float P_w1_amount = 0.5;
+const float P_w0_speed = 1.5;
+const float P_w1_amount = 0.494;
 const float P_w1_size = 2.0;
-const float P_w2_speed = 0.8;
-const float P_a_size = 1.2;
-const float P_a_round = 0.2;
-const float P_b_size = 0.6;
-const float P_s_zoom = 0.995;
-const float P_shift = 0.3;
-const float P_spread = 1.5;
-const float P_glow = 0.4;
-const float P_exposure = 1.2;
+const float P_w2_speed = 1.3;
+const float P_a_scale = 4.246;
+const float P_a_thickness = 0.175;
+const float P_b_height = 0.472;
+const float P_b_size = 2.176;
+const float P_s_zoom = 0.653;
+const float P_shift = 0.214;
+const float P_spread = 2.043;
+const float P_glow = 1.083;
+const float P_exposure = 1.442;
 const float P_grain = 0.02;
-const float P_vignette = 0.3;
-const float P_speed = 0.8;
+const float P_vignette = 0.308;
+const float P_speed = 1.3;
 
 float PAL_T = 0.0;
 
@@ -65,11 +66,11 @@ vec3 warp2(vec3 p, float t) {
 }
 
 float formA(vec3 p) {
-  vec3 q = abs(p) - vec3(P_a_size); return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0) - P_a_round;
+  vec3 q = p * P_a_scale; return (abs(dot(sin(q), cos(q.zxy))) - P_a_thickness) / P_a_scale;
 }
 
 float formB(vec3 p) {
-  return length(p) - P_b_size;
+  return p.y + P_b_height * sin(p.x * P_b_size + sin(p.z * P_b_size * 0.7)) * cos(p.z * P_b_size * 0.5);
 }
 
 float field(vec3 p, float t) {
@@ -79,7 +80,7 @@ float field(vec3 p, float t) {
   p = warp2(p, t);
   float a = formA(p);
   float b = formB(p);
-  a = max(a, -b);
+  a = max(a, b);
   return a;
 }
 
@@ -93,7 +94,7 @@ vec3 look(vec2 uv, float t) {
   float a = atan(uv.y, uv.x);
   vec3 p = vec3(cos(a), sin(a), abs(mod(1.0 / r + t + 2.5, 5.0) - 2.5) - 1.25) * P_s_zoom;
   float d = field(p, t);
-  float v = (d * 2.0);
+  float v = (length(uv) * 0.6);
   vec3 col = pal(v) * smoothstep(0.03, -0.03, d);
   col += pal(v + 0.15) * P_glow * exp(-abs(d) * 4.0);
   return (col + pal(v + 0.5) * 0.04) * smoothstep(0.0, 0.5, r);
