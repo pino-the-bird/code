@@ -1,30 +1,32 @@
-// Ticket Trails Day2 Visual
+// Ticket Trails Loop  Day2
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2027 pino (https://pino-the-bird.github.io/code/p0282.html)
 // https://creativecommons.org/licenses/by-nc-sa/4.0/
 // uniforms: vec3 iResolution, float iTime, vec4 iMouse, int iFrame
 
-const float P_w0_size = 2.0;
-const float P_w0_layers = 4.0;
-const float P_w0_amount = 0.35;
-const float P_w1_amount = 0.2;
-const float P_w1_size = 3.5;
-const float P_w2_cell = 1.8;
-const float P_w3_speed = 1.2;
-const float P_a_scale = 6.0;
+const float P_w0_size = 1.789;
+const float P_w0_layers = 2.807;
+const float P_w0_amount = 0.816;
+const float P_w1_scale = 1.5;
+const float P_w1_amount = 0.703;
+const float P_w2_amount = 1.681;
+const float P_w3_size = 1.01;
+const float P_w3_layers = 3.683;
+const float P_w3_amount = 0.531;
+const float P_a_scale = 5.718;
 const float P_a_thickness = 0.12;
-const float P_b_scale = 2.5;
-const float P_b_cover = 0.9;
-const float P_b_soft = 0.4;
+const float P_b_scale = 1.786;
+const float P_b_cover = 1.123;
+const float P_b_soft = 0.3;
 const float P_s_slices = 12.0;
-const float P_s_zoom = 3.2;
-const float P_shift = 0.2;
-const float P_spread = 2.0;
-const float P_glow = 0.8;
-const float P_exposure = 1.6;
-const float P_grain = 0.02;
-const float P_vignette = 0.3;
-const float P_speed = 1.0;
+const float P_s_zoom = 3.315;
+const float P_shift = 0.162;
+const float P_spread = 2.325;
+const float P_glow = 0.5;
+const float P_exposure = 1.37;
+const float P_grain = 0.019;
+const float P_vignette = 0.256;
+const float P_speed = 1.2;
 
 float PAL_T = 0.0;
 
@@ -61,17 +63,17 @@ vec3 warp0(vec3 p, float t) {
 }
 
 vec3 warp1(vec3 p, float t) {
-  p += P_w1_amount * sin(p.yzx * P_w1_size + t);
+  vec3 q = p * P_w1_scale + t * 0.3; p += P_w1_amount * (vec3(noise(q), noise(q + 17.1), noise(q - 9.3)) - 0.5);
   return p;
 }
 
 vec3 warp2(vec3 p, float t) {
-  p = abs(mod(p + 1.5 * P_w2_cell, 2.0 * P_w2_cell) - P_w2_cell) - 0.5 * P_w2_cell;
+  p.xy = rot(p.z * P_w2_amount) * p.xy;
   return p;
 }
 
 vec3 warp3(vec3 p, float t) {
-  p.z += t * P_w3_speed;
+  float f = P_w3_size; for (int i = 0; i < 6; i++) { if (float(i) >= P_w3_layers) break; p += P_w3_amount * sin(p.zxy * f + t + float(i)) / f; p.xy = rot(0.7) * p.xy; f *= 1.7; }
   return p;
 }
 
