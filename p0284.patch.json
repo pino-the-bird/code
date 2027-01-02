@@ -1,0 +1,44 @@
+{
+  "space": {
+    "part": "tunnel",
+    "zoom": 2.096
+  },
+  "warps": [
+    {
+      "part": "melt",
+      "amount": 0.686,
+      "scale": 1.168
+    },
+    {
+      "part": "spin",
+      "speed": 0.6
+    }
+  ],
+  "form": {
+    "part": "weave",
+    "scale": 3.11,
+    "cover": 1
+  },
+  "with": {
+    "part": "gyroid",
+    "join": "mix",
+    "scale": 5.158,
+    "thickness": 0.15,
+    "soft": 0.336
+  },
+  "colour": {
+    "palette": "dusk",
+    "by": "depth",
+    "shift": 0.2,
+    "spread": 2.16,
+    "glow": 0.559
+  },
+  "finish": {
+    "tone": "filmic",
+    "exposure": 1.308,
+    "grain": 0.019,
+    "vignette": 0.3
+  },
+  "speed": 1.2,
+  "samples": 2
+}
